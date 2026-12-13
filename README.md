@@ -8,7 +8,15 @@ The repository now also includes a **single-user local pilot workspace** for fie
 python -m nexus.farm_app.operations --port 8080 --database nexus-farm.sqlite3
 ```
 
-Open [Operations](http://127.0.0.1:8080/workbench), [Produce & Market](http://127.0.0.1:8080/market), or [Help Centre](http://127.0.0.1:8080/help-centre). The local workspace uses Python's standard library; the simulation has separate dependencies.
+**Public showcase:** [Explore the NEXUS demo](https://nexus-ydtech-showcase.onrender.com). This is an interactive product showcase with illustrative sample data; it does not connect to a live farm database or expose the local workspace.
+
+After starting the command above, open these addresses **on the same computer where the server is running**:
+
+- Operations: `http://127.0.0.1:8080/workbench`
+- Produce & Market: `http://127.0.0.1:8080/market`
+- Help Centre: `http://127.0.0.1:8080/help-centre`
+
+These are local-only addresses, not public website links. The local workspace uses Python's standard library; the simulation has separate dependencies.
 
 - [Local workspace setup, data boundaries and testing](docs/FARM_WORKSPACE.md)
 - [Produce & Market release: 50 capabilities](docs/releases/produce-market-2026-11-01.md)
@@ -353,7 +361,7 @@ NEXUS aims to become an intelligent operating layer for agriculture:
 
 **What this work demonstrates to a hiring team:** The ability to connect a real user problem to a technical plan, implement and evaluate a solution, document limitations honestly, and prioritize the next engineering milestones.
 
-**[Source repository](https://github.com/Yaqini-Duniya-Technology/nexus-intelligent-farm)** · No public MVP URL confirmed for this repository.
+**[Source repository](https://github.com/Yaqini-Duniya-Technology/nexus-intelligent-farm)** · **[Public NEXUS showcase](https://nexus-ydtech-showcase.onrender.com)** (illustrative demo; the local farm workspace is not publicly hosted).
 
 
 **Developer:** Inda Obanyi · AI/ML Engineer & Software Developer · Founder, Yaqini & Duniya Technology  
