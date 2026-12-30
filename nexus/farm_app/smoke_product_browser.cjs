@@ -36,13 +36,18 @@ const fixture=JSON.parse(process.env.NEXUS_BROWSER_FIXTURE);
   await page.waitForFunction(()=>document.getElementById('resource-records').textContent.includes('DEMO browser sacks'));
   await page.locator('#entry-kind').selectOption('movement');await page.locator('#entry-field').selectOption('1');
   await page.locator('#resource-value-supply_id').selectOption({index:1});await page.locator('#resource-value-direction').selectOption('receipt');
-  await page.locator('#resource-value-quantity').fill('5');await page.locator('#resource-value-occurred_at').fill('2020-01-01T12:00:00');
+  await page.locator('#resource-value-quantity').fill('5');await page.locator('#resource-value-occurred_at').fill('2020-01-01T12:00');
   await page.locator('#resource-value-reference').fill('DEMO browser receipt');await page.locator('#resource-value-notes').fill('DEMO counted five pieces');
   await page.locator('#entry-reason').fill('DEMO browser receipt test');await page.locator('#resource-save').click();
   await page.waitForFunction(()=>document.getElementById('resource-balances').textContent.includes('5 piece'));
   await page.locator('#resource-source').selectOption('actual');
   await page.waitForFunction(()=>document.getElementById('resource-scope').textContent.startsWith('Actual records only'));
   assert.equal(await page.locator('.resource-record').count(),0,'Test records must not appear in Actual');
+  for(const width of [360,390,768]){
+   await page.setViewportSize({width,height:844});
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,`Resource workspace overflow at ${width}`);
+  }
+  await page.setViewportSize({width:1440,height:1000});
   await page.goto(fixture.base+'/app');
   await page.getByRole('button',{name:'Sign out',exact:true}).click();await page.waitForURL('**/signin');
   const privateResult=await context.request.get(fixture.base+'/api/workspace');assert.equal(privateResult.status(),401);

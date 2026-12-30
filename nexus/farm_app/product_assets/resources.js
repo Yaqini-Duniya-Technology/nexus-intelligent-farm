@@ -2,7 +2,7 @@
 /* Shared selection rules are exported for focused Node tests; no DOM in tests. */
 const NexusResourceRules={
  references(rows,kind,field,source){return rows.filter(r=>r.kind===kind&&r.field_id===Number(field)&&r.payload.source===source);},
- localInput(iso){if(!iso)return '';const d=new Date(iso);if(!Number.isFinite(d.getTime()))return '';const pad=x=>String(x).padStart(2,'0');return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;},
+ localInput(iso){if(!iso)return '';const d=new Date(iso);if(!Number.isFinite(d.getTime()))return '';const pad=x=>String(x).padStart(2,'0');let value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;if(d.getSeconds()||d.getMilliseconds())value+=':'+pad(d.getSeconds());if(d.getMilliseconds())value+='.'+String(d.getMilliseconds()).padStart(3,'0').replace(/0+$/,'');return value;},
  timestamp(value){if(!value)return null;const d=new Date(value);if(!Number.isFinite(d.getTime()))throw Error('Use a valid date and time');return d.toISOString();},
  payload(spec,values,original={}){const result={};for(const f of spec.fields){const value=values[f.key];result[f.key]=value===''?null:f.type==='reference'?Number(value):f.type==='datetime'?(original[f.key]&&this.localInput(original[f.key])===value?original[f.key]:this.timestamp(value)):value;}return result;}
 };
@@ -43,7 +43,7 @@ if(typeof document!=='undefined')(()=>{
    if(f.type==='select'||f.type==='reference'){
     c=node('select');if(f.type==='select')c.replaceChildren(new Option('Choose…',''),...f.options.map(x=>new Option(x,x)));
    }else if(f.type==='textarea'){c=node('textarea');c.rows=3;c.maxLength=3000;}
-   else{c=node('input');c.type=f.type==='datetime'?'datetime-local':f.type==='date'?'date':'text';if(f.type==='datetime')c.step='1';if(f.type==='quantity'||f.type==='signed_quantity'||f.type==='money')c.inputMode='decimal';c.maxLength=300;}
+   else{c=node('input');c.type=f.type==='datetime'?'datetime-local':f.type==='date'?'date':'text';if(f.type==='datetime')c.step='any';if(f.type==='quantity'||f.type==='signed_quantity'||f.type==='money')c.inputMode='decimal';c.maxLength=300;}
    c.id='resource-value-'+f.key;c.name=f.key;c.required=f.required;
    if(f.type!=='reference')c.value=f.type==='datetime'?NexusResourceRules.localInput(specValues[f.key]):specValues[f.key]??'';
    label.append(c);fields.push(label);

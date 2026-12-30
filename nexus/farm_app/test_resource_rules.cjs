@@ -12,4 +12,6 @@ const original='2020-01-01T12:30:45.123456+00:00';
 assert.equal(rules.payload({fields:[{key:'at',type:'datetime'}]},{at:rules.localInput(original)},{at:original}).at,original,'An untouched historical timestamp must retain original precision');
 assert.equal(rules.timestamp(''),null);assert.throws(()=>rules.timestamp('not a date'));
 assert.equal(rules.localInput('invalid'),'');
+assert.match(rules.localInput('2020-01-01T12:00:00Z'),/T\d{2}:\d{2}$/,'Zero seconds use the browser-canonical minute format');
+assert.match(rules.localInput('2020-01-01T12:00:01.100Z'),/:01\.1$/,'Browser-canonical fractional seconds omit trailing zeroes');
 console.log('Resource reference separation, exact decimal strings, optional values and timestamp preservation passed.');
