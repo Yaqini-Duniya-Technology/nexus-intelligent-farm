@@ -15,3 +15,5 @@ The favicon is original project-authored SVG lettering. Pages display the exact 
 ## Protected resources
 
 A shared resource form renders the twelve reviewed server specifications. It uses text-only insertion for stored values, clear Actual/Test view separation, current/history labels, correction reasons, field/source-filtered references and explicit pagination. The source of a new entry follows the selected view. The hidden attribute takes precedence over component display styles. No new external asset, tracker or dependency was introduced.
+
+The GitHub-hosted Chromium acceptance job later verified selected public/product flows and the authenticated resources page at 360/390/768 px without horizontal overflow. This is automated viewport evidence, not physical-device or full WCAG conformance. Complete screen-reader and remaining role/workflow acceptance remain outstanding.

@@ -43,3 +43,7 @@ The pipeline now includes the new permission tests and JavaScript rules, plus a 
 Launch remains `python -m nexus.farm_app.product_gateway --database <existing verified database path> --port 8080`, with `http://127.0.0.1:8080/protected-resources` on that computer. Do not type angle-bracket placeholders in PowerShell; use the real quoted path. The command `python -m nexus.farm_app.product_gateway --version` reports this source release.
 
 No Render settings, public service branch, production account, genuine farm data or billing configuration were changed. Internet release remains held pending complete source reconciliation and the cloud/browser/security gates in DEPLOYMENT.md.
+
+## Verified browser follow-up
+
+GitHub-hosted Chromium subsequently passed the product/resource journey at functional commit `7f06099e9f634228db074d5b1fc2e0a475896dd5`, including catalogue/receipt persistence, Actual/Test separation and 360/390/768 px resource/public viewport checks. The inspection-browser regression and product-foundation jobs also passed. See TESTING.md for the run and coverage limits. This supersedes the earlier blanket browser-blocked status for those specific journeys; remaining workflow, accessibility and physical-device acceptance is still required.
