@@ -22,6 +22,7 @@ const base=process.env.NEXUS_PUBLIC_BROWSER_URL;
   assert.equal((await owner.request.get(base+'/admin')).status(),404);
   await page.goto(base+'/protected-resources');await page.locator('#resource-farm').selectOption('1');await page.locator('#resource-editor').waitFor({state:'visible'});
   await page.waitForFunction(()=>document.getElementById('resource-balances').textContent.includes('20 piece'));
+  assert.equal(await page.locator('#entry-kind').inputValue(),'supply','Default workflow must not depend on JSON object key ordering');
   await page.locator('#resource-source').selectOption('test');await page.waitForFunction(()=>document.getElementById('resource-scope').textContent.startsWith('Test records only'));
   await page.locator('#entry-field').selectOption('1');await page.locator('#resource-value-name').fill('DEMO public browser supply');await page.locator('#resource-value-unit').selectOption('piece');
   await page.locator('#resource-value-storage').fill('DEMO store');await page.locator('#resource-value-notes').fill('DEMO fictional browser check');await page.locator('#entry-reason').fill('DEMO sample only');await page.locator('#resource-save').click();

@@ -95,7 +95,7 @@ if(typeof document!=='undefined')(()=>{
   const result=await api('/api/protected-resources?'+q);state=result;csrf=result.csrf;
   options($('resource-farm'),result.farms.map(f=>({value:f.id,label:f.name+' · '+f.role})),'Choose a farm',farm);
   options($('resource-field'),result.fields.map(f=>({value:f.id,label:f.name+' · '+f.crop})),'All fields',field);
-  if(!$('entry-kind').options.length){$('entry-kind').replaceChildren(...Object.entries(result.specs).map(([key,s])=>new Option(s.title,key)));options($('resource-kind'),Object.entries(result.specs).map(([key,s])=>({value:key,label:s.title})),'All enabled types',$('resource-kind').value);}
+  if(!$('entry-kind').options.length){$('entry-kind').replaceChildren(...Object.entries(result.specs).map(([key,s])=>new Option(s.title,key)));$('entry-kind').value='supply';options($('resource-kind'),Object.entries(result.specs).map(([key,s])=>({value:key,label:s.title})),'All enabled types',$('resource-kind').value);}
   const previous=$('entry-field').value;
   options($('entry-field'),result.fields.map(f=>({value:f.id,label:f.name+' · '+f.crop})),'Choose the record field',preserve?previous:field);
   if(!preserve){$('entry-source').value=result.source;startNew();}else refreshReferences();
