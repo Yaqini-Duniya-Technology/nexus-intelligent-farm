@@ -21,6 +21,7 @@ PY
 # Keep dependency manifests versioned
 !requirements.txt
 !requirements-dev.txt
+!requirements-demo.txt
 
 # Local farm pilot data and environments
 .venv*/

@@ -5,11 +5,13 @@ on:
       - 'nexus/farm_app/**'
       - 'docs/development/**'
       - '.github/workflows/farm-workspace.yml'
+      - 'requirements-demo.txt'
   pull_request:
     paths:
       - 'nexus/farm_app/**'
       - 'docs/development/**'
       - '.github/workflows/farm-workspace.yml'
+      - 'requirements-demo.txt'
   workflow_dispatch:
 permissions:
   contents: read
@@ -129,3 +131,24 @@ jobs:
           "$RUNNER_TEMP/nexus-browser/node_modules/.bin/playwright" install --with-deps chromium --only-shell
       - name: Verify product and resource workflows using synthetic records
         run: NODE_PATH="$RUNNER_TEMP/nexus-browser/node_modules" python -m nexus.farm_app.smoke_product_browser
+
+  isolated-public-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install public-demo runtime and browser dependencies
+        run: |
+          python -m pip install -r requirements-demo.txt
+          npm install --prefix "$RUNNER_TEMP/nexus-browser" --no-audit --no-fund playwright@1.62.1
+          "$RUNNER_TEMP/nexus-browser/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+      - name: Verify full workspace and public-session isolation
+        run: python -m unittest discover -s nexus/farm_app -t .
+      - name: Verify independent owner and viewer browser sessions
+        run: NODE_PATH="$RUNNER_TEMP/nexus-browser/node_modules" python -m nexus.farm_app.smoke_public_demo

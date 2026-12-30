@@ -1,0 +1,36 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const base=process.env.NEXUS_PUBLIC_BROWSER_URL;
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try{
+  const owner=await browser.newContext({viewport:{width:1440,height:1000}}),viewer=await browser.newContext();
+  const page=await owner.newPage(),review=await viewer.newPage(),errors=[];
+  page.on('pageerror',error=>errors.push(error.message));review.on('pageerror',error=>errors.push(error.message));
+  async function start(p,role){await p.goto(base+'/demo');await p.locator('#demo-role').selectOption(role);await p.locator('#demo-fictional').check();await p.getByRole('button',{name:'Start Live Demo'}).click();await p.waitForURL('**/app');}
+  await page.goto(base);assert.equal(await page.locator('.demo-banner').isVisible(),true);
+  await start(page,'owner');await page.locator('#dashboard-farm').selectOption('1');await page.waitForFunction(()=>document.getElementById('field-count').textContent==='2');
+  const mine=await (await owner.request.get(base+'/api/session')).json();
+  const write=await owner.request.post(base+'/api/workspace',{headers:{Origin:base,'X-Nexus-CSRF':mine.csrf},data:{operation:'observation',farm_id:1,field_id:1,note:'DEMO BROWSER PRIVATE SESSION MARKER'}});assert.equal(write.status(),200);
+  await start(review,'viewer');
+  const other=await (await viewer.request.get(base+'/api/session')).json();
+  const data=await (await viewer.request.get(base+'/api/workspace?farm_id=1')).json();
+  assert.equal(JSON.stringify(data).includes('DEMO BROWSER PRIVATE SESSION MARKER'),false,'Separate browser sessions must not share visitor records');
+  assert.equal((await viewer.request.post(base+'/api/workspace',{headers:{Origin:base,'X-Nexus-CSRF':other.csrf},data:{operation:'observation',farm_id:1,field_id:1,note:'DEMO forbidden viewer write'}})).status(),403);
+  assert.equal((await owner.request.get(base+'/api/workspace?farm_id=2')).status(),403);
+  assert.equal((await owner.request.get(base+'/admin')).status(),404);
+  await page.goto(base+'/protected-resources');await page.locator('#resource-farm').selectOption('1');await page.locator('#resource-editor').waitFor({state:'visible'});
+  await page.waitForFunction(()=>document.getElementById('resource-balances').textContent.includes('20 piece'));
+  await page.locator('#resource-source').selectOption('test');await page.waitForFunction(()=>document.getElementById('resource-scope').textContent.startsWith('Test records only'));
+  await page.locator('#entry-field').selectOption('1');await page.locator('#resource-value-name').fill('DEMO public browser supply');await page.locator('#resource-value-unit').selectOption('piece');
+  await page.locator('#resource-value-storage').fill('DEMO store');await page.locator('#resource-value-notes').fill('DEMO fictional browser check');await page.locator('#entry-reason').fill('DEMO sample only');await page.locator('#resource-save').click();
+  await page.waitForFunction(()=>document.getElementById('resource-records').textContent.includes('DEMO public browser supply'));
+  await review.goto(base+'/protected-resources');await review.locator('#resource-farm').selectOption('1');await review.waitForFunction(()=>document.getElementById('resource-scope').textContent.includes('Viewer: read only'));assert.equal(await review.locator('#resource-editor').isVisible(),false);
+  for(const width of [360,390,768]){await page.setViewportSize({width,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Public resource overflow at '+width);}
+  await page.goto(base+'/app');await page.getByRole('button',{name:'Sign out',exact:true}).click();await page.waitForURL('**/signin');assert.equal((await owner.request.get(base+'/api/workspace')).status(),401);
+  await viewer.request.post(base+'/api/logout',{headers:{Origin:base,'X-Nexus-CSRF':other.csrf},data:{}});
+  assert.deepEqual(errors,[]);await owner.close();await viewer.close();
+  console.log('Public demo browser passed: isolated owner/viewer sessions, record persistence, denied viewer/cross-farm/admin access, real resource save, 360/390/768 px layouts and logout.');
+ }finally{await browser.close();}
+})().catch(error=>{console.error(error.message);process.exitCode=1;});
