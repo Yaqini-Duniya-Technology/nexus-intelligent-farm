@@ -1,0 +1,4151 @@
+[
+  {
+    "path": "nexus/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/agents/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/core/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/core/state.py",
+    "functions": [
+      "__init__",
+      "build"
+    ],
+    "imports": [
+      "dataclasses",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/intelligence/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/evaluation/decision_quality.py",
+    "functions": [
+      "decision_quality_from_records",
+      "high_confidence_rate",
+      "medium_confidence_rate",
+      "low_confidence_rate",
+      "from_traces"
+    ],
+    "imports": [
+      "dataclasses",
+      "nexus.core.decision.trace",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/evaluation/metrics.py",
+    "functions": [
+      "calculate_inventory_value",
+      "calculate_net_profit",
+      "calculate_roi",
+      "evaluate_episode"
+    ],
+    "imports": [
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/evaluation/test_experiment.py",
+    "functions": [
+      "make_intelligence_record",
+      "test_experiment_compares_baseline_and_nexus",
+      "test_experiment_contains_comparable_metrics",
+      "test_experiment_summary_calculates_statistics",
+      "test_experiment_accepts_explicit_seeds",
+      "test_experiment_rejects_mismatched_seed_count",
+      "test_decision_intelligence_summary_counts_not_matched_as_mismatch",
+      "test_decision_intelligence_summary_supports_legacy_mismatch_label",
+      "test_decision_intelligence_summary_returns_zero_metrics_without_reports"
+    ],
+    "imports": [
+      "nexus.evaluation.experiment",
+      "types"
+    ]
+  },
+  {
+    "path": "nexus/evaluation/experiment.py",
+    "functions": [
+      "_opponent_action",
+      "_run_baseline_episode",
+      "_summarize_decision_intelligence",
+      "_run_nexus_episode",
+      "run_experiment",
+      "_summarize_agent_results",
+      "_has_decision_quality_metrics",
+      "_summarize_nexus_decision_quality",
+      "_has_decision_intelligence_metrics",
+      "_summarize_nexus_decision_intelligence",
+      "summarize_experiment",
+      "mean",
+      "median",
+      "standard_deviation",
+      "mean",
+      "mean"
+    ],
+    "imports": [
+      "nexus.agents.baseline.agent",
+      "nexus.agents.nexus.runner",
+      "nexus.environments.kaggriculture.environment",
+      "nexus.evaluation.decision_quality",
+      "nexus.evaluation.metrics",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/evaluation/test_metrics.py",
+    "functions": [
+      "test_calculate_inventory_value",
+      "test_calculate_inventory_value_ignores_unknown_items",
+      "test_calculate_net_profit_includes_inventory_value",
+      "test_calculate_roi",
+      "test_calculate_roi_zero_starting_money",
+      "test_evaluate_episode_returns_expected_metrics",
+      "test_evaluate_episode_includes_remaining_inventory",
+      "test_evaluate_episode_uses_roi_percent_contract"
+    ],
+    "imports": [
+      "nexus.evaluation.metrics"
+    ]
+  },
+  {
+    "path": "nexus/evaluation/test_decision_quality.py",
+    "functions": [
+      "make_trace",
+      "test_empty_traces_return_zero_metrics",
+      "test_metrics_count_confidence_categories",
+      "test_metrics_calculate_score_margin_statistics",
+      "test_metrics_calculate_confidence_rates",
+      "test_metrics_calculate_average_candidate_count",
+      "test_metrics_accept_generator_input",
+      "test_decision_quality_from_records_uses_traces",
+      "test_decision_quality_from_records_ignores_records_without_trace",
+      "test_real_nexus_episode_produces_decision_quality_metrics"
+    ],
+    "imports": [
+      "dataclasses",
+      "nexus.agents.nexus.agent",
+      "nexus.agents.nexus.test_agent",
+      "nexus.core.decision.trace",
+      "nexus.evaluation.decision_quality"
+    ]
+  },
+  {
+    "path": "nexus/evaluation/strategy_analysis.py",
+    "functions": [
+      "analyze_strategy",
+      "ambiguous_rate",
+      "as_dict",
+      "ambiguous_decision_count",
+      "decision_type_count",
+      "as_dict",
+      "analyze",
+      "_build_decision_summaries"
+    ],
+    "imports": [
+      "dataclasses",
+      "nexus.core.memory.experience",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/evaluation/test_decision_intelligence.py",
+    "functions": [
+      "explain_decision",
+      "is_ambiguous",
+      "alternative_count",
+      "as_dict",
+      "build",
+      "_build_alternatives"
+    ],
+    "imports": [
+      "dataclasses",
+      "nexus.core.decision.trace",
+      "nexus.core.memory.decision",
+      "nexus.evaluation.outcomes",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/evaluation/test_strategy_analysis.py",
+    "functions": [
+      "make_experience",
+      "test_empty_experience_collection_returns_empty_report",
+      "test_analyzer_counts_experiences_and_decision_types",
+      "test_effect_match_rate_is_calculated",
+      "test_decision_summary_is_created_for_each_decision",
+      "test_decision_summary_contains_correct_statistics",
+      "test_ambiguous_rate_is_based_on_low_confidence",
+      "test_partial_effects_are_preserved",
+      "test_report_serialization_is_available",
+      "test_convenience_function_matches_analyzer"
+    ],
+    "imports": [
+      "nexus.core.memory.experience",
+      "nexus.evaluation.strategy_analysis"
+    ]
+  },
+  {
+    "path": "nexus/evaluation/decision_intelligence.py",
+    "functions": [
+      "explain_decision",
+      "is_ambiguous",
+      "alternative_count",
+      "as_dict",
+      "build",
+      "_build_alternatives"
+    ],
+    "imports": [
+      "dataclasses",
+      "nexus.core.decision.trace",
+      "nexus.core.memory.decision",
+      "nexus.evaluation.outcomes",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/evaluation/outcomes.py",
+    "functions": [
+      "as_dict",
+      "evaluate",
+      "_executed",
+      "_farmer_actions",
+      "_market_actions",
+      "_farmer_action_name",
+      "_market_action_name",
+      "_is_terminal_farmer_action",
+      "_execution_effect",
+      "_economic_effect",
+      "_operational_effect",
+      "_expected_effect",
+      "_observed_effect",
+      "_agent_effect",
+      "_environment_effect",
+      "_day_boundary",
+      "_weed_lifecycle_change",
+      "_unrelated_crop_change",
+      "_tile_coordinates",
+      "_crop_at_position",
+      "_target_crop_change",
+      "_target_crop_removed",
+      "_target_weed_change",
+      "_weed_at_position",
+      "_target_weed_removed",
+      "_effect_match",
+      "_has_tracked_change",
+      "_seed_deltas",
+      "_shed_deltas",
+      "_current_crop_water_state"
+    ],
+    "imports": [
+      "dataclasses",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/evaluation/runner.py",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "nexus.agents.baseline.agent",
+      "nexus.environments.kaggriculture.environment",
+      "nexus.evaluation.metrics"
+    ]
+  },
+  {
+    "path": "nexus/evaluation/test_outcomes.py",
+    "functions": [
+      "make_outcome",
+      "test_evaluator_records_negative_cash_effect",
+      "test_buy_seed_effect_matches",
+      "test_evaluator_detects_position_change",
+      "test_evaluator_detects_crop_increase",
+      "test_plant_effect_matches",
+      "test_plant_navigation_is_partial_not_not_matched",
+      "test_evaluator_detects_weed_reduction",
+      "test_dig_weed_effect_matches",
+      "test_water_effect_matches",
+      "test_harvest_effect_matches_shed_and_crop_removal",
+      "test_harvest_with_immediate_inventory_gain_matches_without_shed",
+      "test_harvest_with_immediate_inventory_gain_matches_without_shed",
+      "test_harvest_without_shed_change_is_partial",
+      "test_harvest_navigation_is_partial_not_not_matched",
+      "test_pass_effect_matches_when_state_is_unchanged",
+      "test_pass_effect_fails_when_state_changes",
+      "test_evaluator_detects_execution",
+      "test_evaluator_detects_missing_execution",
+      "test_evaluator_exports_dictionary",
+      "test_observed_effect_does_not_report_generic_inventory_delta"
+    ],
+    "imports": [
+      "nexus.evaluation.outcomes"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_store.py",
+    "functions": [
+      "setUp",
+      "tearDown",
+      "setup_records",
+      "test_workflow_survives_restart",
+      "test_completion_requires_approval_and_outcome",
+      "test_invalid_parents_and_empty_records"
+    ],
+    "imports": [
+      "nexus.farm_app.store",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/resource_logistics.py",
+    "functions": [
+      "external",
+      "normalize",
+      "freeze",
+      "check_captures",
+      "validate",
+      "options",
+      "report",
+      "capture"
+    ],
+    "imports": [
+      "datetime",
+      "decimal",
+      "nexus.farm_app.farm_resources",
+      "nexus.farm_app.operations_common"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/deployment_controls.py",
+    "functions": [
+      "checksum",
+      "inspect",
+      "migrate",
+      "configure",
+      "prepare",
+      "main"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "nexus.farm_app.backup",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_decision_report_evidence.py",
+    "functions": [
+      "setUp",
+      "test_original_bundle_preserved_and_review_reference_rendered",
+      "test_mismatch_shown",
+      "test_missing_reference_target_shown",
+      "test_older_review_without_reference",
+      "test_hash_text_escaped"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "html",
+      "nexus.farm_app.decision_report",
+      "pathlib",
+      "types"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/account_admin.py",
+    "functions": [
+      "event",
+      "operator",
+      "authenticated_operator",
+      "protect_owner",
+      "bootstrap",
+      "state",
+      "change",
+      "issue_reset",
+      "redeem",
+      "record_denial",
+      "main"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "nexus.farm_app",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/scheduling.py",
+    "functions": [
+      "initialize_scheduling",
+      "timestamp",
+      "positive_id",
+      "schedule_state",
+      "save_schedule",
+      "close_schedule"
+    ],
+    "imports": [
+      "datetime"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/seasons.py",
+    "functions": [
+      "initialize_seasons",
+      "season_state",
+      "save_season"
+    ],
+    "imports": [
+      "datetime"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/import_voice_response.py",
+    "functions": [
+      "canonical",
+      "digest",
+      "unique_object",
+      "reject_constant",
+      "parse_json",
+      "check_hash",
+      "check_uuid",
+      "check_time",
+      "validate_extraction",
+      "validate_response",
+      "import_response",
+      "main"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/decision_cycles.py",
+    "functions": [
+      "read_cycles",
+      "page",
+      "records",
+      "render_check_findings",
+      "render_check_summary",
+      "render_evidence_summary",
+      "render_frozen_review_evidence",
+      "render_cycle",
+      "cycles_handler",
+      "main",
+      "make_handler",
+      "do_GET"
+    ],
+    "imports": [
+      "contextlib",
+      "nexus.farm_app",
+      "nexus.farm_app.capture_decision_cycle",
+      "nexus.farm_app.evidence_quality",
+      "nexus.farm_app.review_bundles",
+      "pathlib",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/confirm_voice_review.py",
+    "functions": [
+      "positive_id",
+      "confirm_review",
+      "main"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app.atomic",
+      "nexus.farm_app.audit",
+      "nexus.farm_app.import_voice_response",
+      "nexus.farm_app.store",
+      "nexus.farm_app.voice_confirm",
+      "nexus.farm_app.voice_response_review",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/decision_review.py",
+    "functions": [
+      "review_handler",
+      "main",
+      "make_handler",
+      "do_GET"
+    ],
+    "imports": [
+      "nexus.farm_app",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/capture_review.py",
+    "functions": [
+      "clarification_history",
+      "linked_decision_records",
+      "capture_review",
+      "main",
+      "one",
+      "many"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "nexus.farm_app.field_inspections",
+      "nexus.farm_app.resource_logistics",
+      "nexus.farm_app.season_context",
+      "nexus.farm_app.studio_reports",
+      "nexus.farm_app.work_orders",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/voice_clarifications.py",
+    "functions": [
+      "canonical",
+      "initialize",
+      "frozen_link",
+      "state",
+      "save",
+      "make_handler",
+      "main",
+      "start_with_clarifications",
+      "do_GET",
+      "do_POST",
+      "combined"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_studio_cases_links.py",
+    "functions": [
+      "test_case_save_and_answer_revision_preserve_original",
+      "test_answered_requires_text",
+      "test_active_case_requires_review_date",
+      "test_closed_case_does_not_complete_task",
+      "test_case_queue_lagos_timing",
+      "test_stale_case_revision_rejected",
+      "test_tags_are_bounded_and_filtered",
+      "test_note_revisions_and_pinned_sorting",
+      "test_note_cannot_change_field_on_revision",
+      "test_views_are_local_and_query_encoded",
+      "test_case_and_note_frozen_in_bundle",
+      "test_new_record_types_searchable",
+      "link_data",
+      "test_link_freezes_source_and_hash",
+      "test_preview_hash_required",
+      "test_cross_field_evidence_rejected",
+      "test_test_measurement_cannot_link_as_farm_evidence",
+      "test_correction_marks_reference_superseded_without_rewrite",
+      "test_withdrawal_preserves_old_link",
+      "test_link_capture_is_frozen",
+      "test_missing_target_flagged_and_can_withdraw",
+      "test_unknown_link_type_rejected",
+      "test_quality_keeps_tests_out_of_farm_count",
+      "test_changed_mutable_source_is_flagged_without_replacing_snapshot"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.advisers",
+      "nexus.farm_app.capture_review",
+      "nexus.farm_app.operations_common",
+      "nexus.farm_app.operations_records",
+      "nexus.farm_app.studio_test_support"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_review_bundle_clarifications.py",
+    "functions": [
+      "entry",
+      "test_older_bundle_and_empty_history_distinct",
+      "test_questions_answers_and_lagos_time_displayed",
+      "test_html_text_escaped",
+      "test_bundle_render_preserves_saved_payload",
+      "test_malformed_history_shows_message"
+    ],
+    "imports": [
+      "nexus.farm_app.review_bundles",
+      "review_bundles"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/capture_decision_cycle.py",
+    "functions": [
+      "canonical",
+      "capture_review_evidence",
+      "capture",
+      "main",
+      "time"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/smoke_workspace.py",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "pathlib",
+      "urllib.request"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/observation_report.py",
+    "functions": [
+      "escape",
+      "paragraph",
+      "create_report",
+      "main"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/resource_formtypes.py",
+    "functions": [
+      "f",
+      "choice",
+      "spec"
+    ],
+    "imports": []
+  },
+  {
+    "path": "nexus/farm_app/decision_report.py",
+    "functions": [
+      "reviewed_evidence",
+      "render_review_evidence",
+      "read_report",
+      "page",
+      "details",
+      "review_tracking",
+      "render_reviews",
+      "render_report",
+      "report_handler",
+      "main",
+      "make_handler",
+      "do_GET"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.field_inspections",
+      "nexus.farm_app.review_bundles",
+      "nexus.farm_app.season_context",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_studio_http.py",
+    "functions": [
+      "setUp",
+      "get",
+      "post",
+      "test_studio_page_and_script",
+      "test_metric_registry_metadata",
+      "test_measurement_roundtrip",
+      "test_case_and_notebook_roundtrip",
+      "test_source_preview_and_link_roundtrip",
+      "test_csv_preview_then_commit_http",
+      "test_csv_template_download",
+      "test_unknown_values_return_400",
+      "test_cross_origin_write_rejected",
+      "test_backup_create_requires_confirmation",
+      "test_quality_endpoint_and_export",
+      "test_saved_view_roundtrip"
+    ],
+    "imports": [
+      "http.server",
+      "nexus.farm_app",
+      "nexus.farm_app.studio_test_support",
+      "urllib.error",
+      "urllib.request"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/authenticated_workspace.py",
+    "functions": [
+      "make_handler",
+      "main",
+      "server_bind",
+      "do_GET",
+      "do_POST"
+    ],
+    "imports": [
+      "contextlib",
+      "http.server",
+      "nexus.farm_app",
+      "nexus.farm_app.audit",
+      "nexus.farm_app.field_inspections",
+      "nexus.farm_app.store",
+      "pathlib",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/hausa_transcribe.py",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "pathlib",
+      "transformers"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/evidence_studio.py",
+    "functions": [
+      "initialize",
+      "metadata",
+      "number",
+      "get",
+      "post"
+    ],
+    "imports": [
+      "nexus.farm_app",
+      "nexus.farm_app.operations_common",
+      "nexus.farm_app.operations_exports",
+      "nexus.farm_app.operations_records",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_install_authenticated.py",
+    "functions": [
+      "setUp",
+      "write_manifest",
+      "test_check_only_changes_no_database_or_source",
+      "test_changed_hash_and_unsafe_path_rejected",
+      "test_install_preserves_database_and_checked_backup",
+      "test_copy_failure_restores_original_source"
+    ],
+    "imports": [
+      "nexus.farm_app",
+      "nexus.farm_app.store",
+      "pathlib",
+      "unittest.mock"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/export_voice_request.py",
+    "functions": [
+      "canonical",
+      "export_request",
+      "main"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/voice_review.py",
+    "functions": [
+      "transcribe",
+      "make_handler",
+      "main",
+      "do_GET",
+      "do_POST"
+    ],
+    "imports": [
+      "nexus.farm_app",
+      "pathlib",
+      "transformers",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/decision_review_completion.py",
+    "functions": [
+      "initialize_reviews",
+      "read_review_state",
+      "save_review",
+      "completion_handler",
+      "main",
+      "make_handler",
+      "do_GET",
+      "do_POST"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.decision_events",
+      "nexus.farm_app.decision_reviews",
+      "nexus.farm_app.human_decisions",
+      "urllib.parse",
+      "uuid"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_observation_seasons.py",
+    "functions": [
+      "__init__",
+      "connect",
+      "setUp",
+      "data",
+      "test_persistence_freezes_season_and_preserves_original_records",
+      "test_retry_reuses_and_correction_appends",
+      "test_stale_form_rejected",
+      "test_stale_observation_and_season_rejected",
+      "test_cross_field_and_missing_season_rejected",
+      "test_validation_saves_nothing",
+      "test_corrupt_history_rejected",
+      "data_from_raw",
+      "test_insert_failure_rolls_back",
+      "test_initialize_is_idempotent",
+      "test_server_routes_use_existing_origin_and_size_checks",
+      "request"
+    ],
+    "imports": [
+      "contextlib",
+      "nexus.farm_app",
+      "pathlib",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/review_readiness.py",
+    "functions": [
+      "summarize",
+      "main"
+    ],
+    "imports": [
+      "contextlib",
+      "nexus.farm_app.field_inspections",
+      "nexus.farm_app.season_context",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/workspace_access.py",
+    "functions": [
+      "selected_id",
+      "read",
+      "save_inspection",
+      "change",
+      "read_inspections",
+      "read_seasons",
+      "__init__",
+      "execute",
+      "__init__",
+      "connect"
+    ],
+    "imports": [
+      "contextlib",
+      "nexus.farm_app",
+      "nexus.farm_app.account_admin",
+      "nexus.farm_app.atomic",
+      "nexus.farm_app.store"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_advisers.py",
+    "functions": [
+      "__init__",
+      "connect",
+      "setUp",
+      "data",
+      "test_save_survives_reopening",
+      "test_invalid_inputs_save_nothing",
+      "test_invalid_review_times_save_nothing",
+      "test_new_review_preserves_earlier_review"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "nexus.farm_app.advisers",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/restore_isolated.py",
+    "functions": [
+      "restore",
+      "main"
+    ],
+    "imports": [
+      "contextlib",
+      "nexus.farm_app",
+      "nexus.farm_app.backup",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/install_authenticated.py",
+    "functions": [
+      "validate",
+      "install",
+      "main"
+    ],
+    "imports": [
+      "datetime",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/request_inputs.py",
+    "functions": [
+      "parse_object",
+      "read_request",
+      "__init__",
+      "pairs",
+      "constant"
+    ],
+    "imports": [
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/field_measurements.py",
+    "functions": [
+      "initialize",
+      "normalize",
+      "save_in_transaction",
+      "save",
+      "readings",
+      "template",
+      "preview",
+      "commit"
+    ],
+    "imports": [
+      "datetime",
+      "decimal",
+      "nexus.farm_app",
+      "nexus.farm_app.operations_common",
+      "nexus.farm_app.operations_records",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/season_context.py",
+    "functions": [
+      "validate_entry",
+      "capture_history",
+      "assess",
+      "render_history",
+      "text"
+    ],
+    "imports": [
+      "html",
+      "nexus.farm_app.observation_seasons"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_evidence_bundle_checks.py",
+    "functions": [
+      "bundle",
+      "saved",
+      "codes",
+      "test_each_bundle_has_id_and_distinct_checks",
+      "test_no_mutation_and_repeat_is_stable",
+      "test_legacy_snapshot_without_bundle_capture",
+      "test_empty_new_capture_and_missing_reference",
+      "test_tampered_bundle_and_reference_detected",
+      "test_wrong_observation_detected",
+      "test_existing_outcome_time_checks_preserved",
+      "test_snapshot_mismatch_and_orphan_outcome"
+    ],
+    "imports": [
+      "nexus.farm_app",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/operations.py",
+    "functions": [
+      "bootstrap_optional",
+      "metadata",
+      "make_handler",
+      "main",
+      "start",
+      "host_valid",
+      "trace_id",
+      "log_message",
+      "respond",
+      "download",
+      "do_GET",
+      "do_POST",
+      "dispatch_post",
+      "combined"
+    ],
+    "imports": [
+      "nexus.farm_app",
+      "nexus.farm_app.authenticated_workspace",
+      "nexus.farm_app.operations_common",
+      "nexus.farm_app.operations_recovery",
+      "pathlib",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_observations.py",
+    "functions": [
+      "test_missing_moisture_is_not_zero",
+      "test_timezones_freshness_and_reported_priority",
+      "test_invalid_measurements_and_enums",
+      "test_legacy_database_migrates_without_losing_records"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "nexus.farm_app.observations",
+      "nexus.farm_app.store",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/natlas_review.py",
+    "functions": [
+      "escape",
+      "read_records",
+      "render_page",
+      "make_handler",
+      "main",
+      "respond",
+      "do_GET"
+    ],
+    "imports": [
+      "contextlib",
+      "http.server",
+      "nexus.farm_app.import_natlas",
+      "pathlib",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/decision_reviews.py",
+    "functions": [
+      "review_timing",
+      "render_queue",
+      "queue_handler",
+      "main",
+      "make_handler",
+      "do_GET"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.decision_report",
+      "nexus.farm_app.review_bundles",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/stock.py",
+    "functions": [
+      "positive_id",
+      "grams",
+      "initialize_stock",
+      "stock_state",
+      "read_stock",
+      "save_stock"
+    ],
+    "imports": [
+      "datetime",
+      "decimal"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/correct_voice_source.py",
+    "functions": [
+      "inspect",
+      "correct",
+      "main"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_protected_inspections.py",
+    "functions": [
+      "fixture",
+      "data",
+      "test_owner_editor_save_viewer_reads_and_history_survives",
+      "test_cross_farm_read_write_and_correction_denied",
+      "test_revoked_disabled_expired_and_csrf_denied",
+      "test_stale_and_count_validation_do_not_insert",
+      "test_audit_failure_rolls_back_inspection",
+      "test_http_boundaries_and_page",
+      "test_versioned_correction_conflicts_preserve_original_and_latest",
+      "test_receipt_replays_exact_request_and_allows_distinct_identical_visits",
+      "test_receipt_and_inspection_rollback_with_failed_audit",
+      "call"
+    ],
+    "imports": [
+      "datetime",
+      "http.server",
+      "nexus.farm_app",
+      "urllib.error",
+      "urllib.request",
+      "uuid"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/voice_workspace.py",
+    "functions": [
+      "local_html",
+      "review_html",
+      "confirmation_html",
+      "pipeline_html",
+      "confirmed_voice_context",
+      "make_handler",
+      "main",
+      "combined_handler",
+      "do_GET",
+      "do_POST"
+    ],
+    "imports": [
+      "nexus.farm_app",
+      "nexus.farm_app.import_voice_response",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/studio_cases.py",
+    "functions": [
+      "tags",
+      "normalize",
+      "save",
+      "entries",
+      "queue"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.operations_common",
+      "nexus.farm_app.operations_records",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/correct_record.py",
+    "functions": [
+      "correct_record",
+      "correction_history",
+      "main"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_atomic.py",
+    "functions": [
+      "setUp",
+      "close_connections",
+      "observation_data",
+      "counts",
+      "test_success_saves_all_records_and_survives_reopening",
+      "test_history_failure_rolls_back_observation_and_task",
+      "test_snapshot_insert_failure_rolls_back_all_new_records",
+      "test_later_save_preserves_existing_snapshot",
+      "tracked_connect"
+    ],
+    "imports": [
+      "nexus.farm_app.atomic",
+      "nexus.farm_app.audit",
+      "nexus.farm_app.store",
+      "pathlib",
+      "unittest.mock"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_baseline_audit.py",
+    "functions": [
+      "test_source_inventory_and_release",
+      "test_demo_isolated_and_read_only_diagnostics",
+      "test_missing_database_does_not_create"
+    ],
+    "imports": [
+      "nexus.farm_app.baseline_audit",
+      "nexus.farm_app.demo_workspace",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/page_guides.py",
+    "functions": [
+      "catalog",
+      "topic_by_id",
+      "context",
+      "search",
+      "topic_html",
+      "centre",
+      "standalone",
+      "inject"
+    ],
+    "imports": [
+      "functools",
+      "html",
+      "pathlib",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_capture_voice_clarifications.py",
+    "functions": [
+      "raw",
+      "setUp",
+      "add_answers",
+      "test_missing_optional_table_supported",
+      "test_capture_parsed_history_and_reuse",
+      "test_later_answers_new_bundle_preserves_prior_payload",
+      "test_corrupt_answer_rejected_without_bundle",
+      "test_wrong_confirmation_observation_rejected",
+      "test_unrelated_observation_excludes_answers"
+    ],
+    "imports": [
+      "capture_review",
+      "contextlib",
+      "nexus.farm_app.capture_review",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_review_readiness.py",
+    "functions": [
+      "bundle",
+      "test_record_gaps_and_explicit_unknown",
+      "test_free_text_not_automatically_resolved",
+      "test_newest_entry_by_saved_id_and_no_mutation",
+      "test_older_bundle_supported"
+    ],
+    "imports": [
+      "nexus.farm_app.review_readiness",
+      "review_readiness"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_field_inspections.py",
+    "functions": [
+      "setUp",
+      "data",
+      "test_save_and_reopen_preserves_units_and_unknown",
+      "test_unknown_counts_and_observed_zero_are_distinct",
+      "test_invalid_counts_save_nothing",
+      "test_cob_groups_use_cob_denominator",
+      "test_reuse_and_explicit_correction_preserve_prior",
+      "test_stale_form_and_observation_rejected",
+      "test_bad_references_times_and_text_save_nothing",
+      "test_other_observation_cannot_be_correction_target",
+      "test_new_capture_freezes_inspections_and_old_bytes",
+      "test_missing_history_not_live_substituted",
+      "test_corrupt_history_aborts_capture",
+      "test_readiness_evidence_and_escaping",
+      "test_reports_and_cycles_use_frozen_original_and_reviewed_inspections",
+      "test_http_get_save_error_and_origin",
+      "post"
+    ],
+    "imports": [
+      "datetime",
+      "http.server",
+      "nexus.farm_app",
+      "nexus.farm_app.capture_decision_cycle",
+      "nexus.farm_app.capture_review",
+      "nexus.farm_app.decision_cycles",
+      "nexus.farm_app.decision_report",
+      "nexus.farm_app.evidence_quality",
+      "nexus.farm_app.review_bundles",
+      "nexus.farm_app.review_readiness",
+      "nexus.farm_app.server",
+      "nexus.farm_app.store",
+      "pathlib",
+      "urllib.error",
+      "urllib.request"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/farm_resources.py",
+    "functions": [
+      "initialize",
+      "decimal",
+      "normalize",
+      "load",
+      "validate_links",
+      "save",
+      "state",
+      "metadata",
+      "export",
+      "calendar",
+      "strings",
+      "page_number",
+      "eligible"
+    ],
+    "imports": [
+      "datetime",
+      "decimal",
+      "nexus.farm_app",
+      "nexus.farm_app.operations_common",
+      "nexus.farm_app.operations_exports",
+      "nexus.farm_app.resource_catalog"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/protected_seasons.py",
+    "functions": [
+      "read",
+      "save"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.field_inspections",
+      "nexus.farm_app.scoped_access",
+      "nexus.farm_app.season_context"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/resource_catalog.py",
+    "functions": [],
+    "imports": [
+      "nexus.farm_app.logistics_catalog",
+      "nexus.farm_app.market_catalog",
+      "nexus.farm_app.resource_formtypes"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/project_branding.py",
+    "functions": [
+      "inject"
+    ],
+    "imports": [
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/logistics_catalog.py",
+    "functions": [],
+    "imports": [
+      "nexus.farm_app.resource_formtypes"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/export.py",
+    "functions": [
+      "spreadsheet_value",
+      "quote_identifier",
+      "export_records",
+      "main"
+    ],
+    "imports": [
+      "datetime",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/advisers.py",
+    "functions": [
+      "initialize_advisers",
+      "adviser_state",
+      "timestamp",
+      "save_adviser_review"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_farm_resources.py",
+    "functions": [
+      "setUp",
+      "data",
+      "save",
+      "revise",
+      "state",
+      "test_all_workflows_persist_and_reopen",
+      "test_receipts_issues_and_signed_adjustments",
+      "test_negative_stock_rolls_back",
+      "test_reservations_and_release_do_not_issue_stock",
+      "test_overreservation_rejected",
+      "test_stock_correction_revalidates_reservations",
+      "test_unit_frozen_after_movement",
+      "test_no_cross_field_or_test_references",
+      "test_references_use_root_after_revision",
+      "test_references_enforce_type",
+      "test_idempotent_create_and_revision_retry",
+      "test_stale_correction_rejected",
+      "test_history_preserves_original_bytes",
+      "test_source_and_field_frozen",
+      "test_tests_excluded_by_default",
+      "test_unknown_rate_and_zero_differ",
+      "test_decimal_cost_exact",
+      "test_budget_status_moves_line_without_double_count",
+      "test_budget_overspend_is_visible_plan_not_cash",
+      "test_contact_permission",
+      "test_completion_requires_actual_time",
+      "test_future_actual_times_rejected",
+      "test_invalid_numbers_and_dates_save_nothing",
+      "test_closed_due_records_excluded",
+      "test_filter_search_and_history",
+      "test_hash_corruption_blocks_reads_and_writes",
+      "test_exports_and_calendar_no_database_change",
+      "test_no_core_task_or_finance_side_effect",
+      "test_doctor_checks_resource_history",
+      "test_bad_fields_object_is_value_error",
+      "test_quantity_zero_vs_unknown_marker",
+      "test_backup_contains_append_only_entries",
+      "test_cost_rounds_half_up",
+      "test_unicode_calendar_lines_are_folded",
+      "test_concurrent_reservations_cannot_overbook",
+      "test_csv_neutralizes_formula_and_html_escapes",
+      "test_brand_is_readable_safe_and_idempotent",
+      "test_exports_and_non_utf8_not_changed",
+      "test_each_resource_workflow_has_help",
+      "setUpClass",
+      "tearDownClass",
+      "request",
+      "test_pages_and_assets",
+      "test_create_and_read_api",
+      "test_origin_and_array_rejected",
+      "test_malformed_values_object_rejected",
+      "test_export_has_download_headers_not_brand",
+      "test_guide_route_and_catalogue",
+      "reserve"
+    ],
+    "imports": [
+      "concurrent.futures",
+      "datetime",
+      "http.server",
+      "nexus.farm_app",
+      "nexus.farm_app.backup",
+      "nexus.farm_app.operations_recovery",
+      "nexus.farm_app.store",
+      "pathlib",
+      "urllib.error",
+      "urllib.request"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/studio_reports.py",
+    "functions": [
+      "finance",
+      "compare",
+      "quality",
+      "capture_context",
+      "walk"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.operations_common",
+      "nexus.farm_app.operations_records"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/audit.py",
+    "functions": [
+      "initialize_audit",
+      "capture_missing_snapshots",
+      "history_explanation",
+      "audited_state",
+      "get_snapshot"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app.history"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/atomic.py",
+    "functions": [
+      "create_observation_atomic"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app.history",
+      "nexus.farm_app.observations"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/operations_common.py",
+    "functions": [
+      "canonical",
+      "digest",
+      "positive",
+      "word",
+      "day",
+      "instant",
+      "text",
+      "identifier",
+      "readonly",
+      "table_names"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "html",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/local_accounts.py",
+    "functions": [
+      "password_hash",
+      "verify",
+      "connect",
+      "validate_username",
+      "create",
+      "grant",
+      "allowed",
+      "main"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "nexus.farm_app.account_admin",
+      "nexus.farm_app.deployment_controls",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_cycle_bundle_display.py",
+    "functions": [
+      "canonical",
+      "load_functions",
+      "setUpClass",
+      "summary",
+      "render",
+      "test_separate_bundles_counts_and_links",
+      "test_findings_render_once",
+      "test_untrusted_values_are_escaped",
+      "test_mismatches_are_visible",
+      "test_legacy_summary_and_snapshot",
+      "test_empty_findings_and_input_unchanged",
+      "test_read_and_render_do_not_change_database_bytes"
+    ],
+    "imports": [
+      "contextlib",
+      "pathlib",
+      "types"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_resource_logistics.py",
+    "functions": [
+      "setUp",
+      "data",
+      "save",
+      "make",
+      "current",
+      "revise",
+      "report",
+      "test_all_twelve_new_workflows_persist",
+      "test_allocations_preserve_overall_stock",
+      "test_overallocation_rejected_atomically",
+      "test_lot_cannot_be_negative",
+      "test_cross_supply_allocation_rejected",
+      "test_movement_correction_revalidates_lots",
+      "test_signed_adjustment_allocation",
+      "test_wrong_sign_rejected",
+      "test_expiry_unknown_soon_and_expired",
+      "test_lot_checks_do_not_change_status",
+      "test_delivery_does_not_receive_stock",
+      "test_dispatch_does_not_issue_stock",
+      "test_dispatch_completion_requires_actual_time",
+      "test_handover_does_not_change_custodian",
+      "test_quote_total_and_validity",
+      "test_physical_count_freezes_comparison_without_adjustment",
+      "test_zero_count_is_supported",
+      "test_budget_scope_same_field_only",
+      "test_budget_cannot_have_two_active_scopes",
+      "test_matching_requires_established_scope",
+      "test_one_whole_expense_cannot_be_matched_twice",
+      "test_withdrawn_match_allows_replacement",
+      "test_expense_snapshot_and_drift_are_separate",
+      "test_reconciliation_never_changes_cash",
+      "test_reconciliation_plan_difference_is_not_full_field_spending",
+      "test_test_resources_cannot_link_actual_expenses_or_cases",
+      "test_case_target_snapshot_survives_correction",
+      "test_contacts_not_selectable_for_case_capture",
+      "test_case_link_cannot_cross_field",
+      "test_bundle_captures_selected_resource_and_preserves_earlier",
+      "test_withdrawal_is_captured_explicitly",
+      "test_optional_missing_resource_table_supported",
+      "test_new_form_guides_cover_fields",
+      "test_exports_include_frozen_links_and_readonly_reports",
+      "test_readiness_counts_frozen_links",
+      "test_case_capture_checks_nested_expense_drift",
+      "test_removed_expense_is_flagged_not_replaced",
+      "test_no_future_delivery_event_is_saved",
+      "test_old_bundle_payload_not_rewritten_by_new_capture"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.capture_review",
+      "nexus.farm_app.finance",
+      "nexus.farm_app.review_bundles",
+      "nexus.farm_app.review_readiness",
+      "nexus.farm_app.seasons",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_season_context_integration.py",
+    "functions": [
+      "setUp",
+      "add",
+      "test_capture_reuses_and_freezes_full_history",
+      "test_missing_table_is_distinct_from_empty",
+      "test_unrelated_observation_excluded",
+      "test_corrupt_entry_prevents_new_capture",
+      "test_valid_hash_wrong_season_field_is_rejected",
+      "test_stage_and_unknown_checks_in_both_summaries",
+      "test_tampered_frozen_entry_flagged_without_mutation",
+      "test_renderer_shows_history_and_escapes_reporter",
+      "test_legacy_bundle_renderer_does_not_use_current_context",
+      "test_overview_counts_unknown_and_unrecorded",
+      "test_overview_marks_changed_season_for_review",
+      "test_report_uses_original_and_reviewed_bundle_not_live_context"
+    ],
+    "imports": [
+      "nexus.farm_app.capture_review",
+      "nexus.farm_app.decision_report",
+      "nexus.farm_app.evidence_quality",
+      "nexus.farm_app.observation_seasons",
+      "nexus.farm_app.review_bundles",
+      "nexus.farm_app.review_readiness",
+      "nexus.farm_app.season_context",
+      "nexus.farm_app.season_overview",
+      "nexus.farm_app.seasons",
+      "nexus.farm_app.store",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/store.py",
+    "functions": [
+      "__init__",
+      "connect",
+      "_parse_time",
+      "_task_context",
+      "_observation_time",
+      "_assess_followup",
+      "snapshot",
+      "create",
+      "transition",
+      "record_action",
+      "record_followup"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "nexus.farm_app.observations"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/field_inspections.py",
+    "functions": [
+      "canonical",
+      "digest",
+      "positive",
+      "initialize",
+      "validate_data",
+      "validate_entry",
+      "capture_history",
+      "state",
+      "save",
+      "assess",
+      "render_history"
+    ],
+    "imports": [
+      "datetime",
+      "html"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/scoped_access.py",
+    "functions": [
+      "digest",
+      "login",
+      "identity",
+      "require_farm",
+      "read",
+      "note",
+      "logout",
+      "__init__"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.account_admin"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_produce_market.py",
+    "functions": [
+      "setUp",
+      "data",
+      "save",
+      "current",
+      "revise",
+      "make",
+      "confirm",
+      "report",
+      "test_twelve_workflows_persist",
+      "test_draft_order_does_not_reserve",
+      "test_confirmed_order_reserves",
+      "test_confirm_empty_order_rejected",
+      "test_create_confirmed_without_draft_rejected",
+      "test_second_order_cannot_overbook",
+      "test_increased_confirmed_line_cannot_overbook",
+      "test_deliveries_update_market_balance_and_reservation",
+      "test_oversupply_rejected",
+      "test_draft_delivery_rejected",
+      "test_price_frozen_after_delivery",
+      "test_price_frozen_after_receipt",
+      "test_receipt_and_refund_exact",
+      "test_overpayment_rejected",
+      "test_refund_before_receipt_rejected",
+      "test_refund_over_receipts_rejected",
+      "test_return_restocks_and_reopens_outstanding_quantity",
+      "test_quarantined_returns_not_available",
+      "test_returns_cannot_exceed_delivery",
+      "test_return_cannot_predate_delivery",
+      "test_hold_blocks_new_confirmation",
+      "test_hold_can_be_recorded_after_confirmation",
+      "test_hold_blocks_new_delivery",
+      "test_close_releases_remaining_reservation_without_success_claim",
+      "test_loss_can_expose_commitment_shortfall",
+      "test_negative_quantity_balance_rejected",
+      "test_harvest_snapshot_and_drift",
+      "test_harvest_assignments_cannot_exceed_snapshot",
+      "test_harvest_cross_field_rejected",
+      "test_test_harvest_link_rejected",
+      "test_test_contacts_and_market_separate",
+      "test_market_export_does_not_include_unrelated_resources",
+      "test_statement_omits_contact_details_and_is_readonly",
+      "test_offer_sheet_is_manual_escaped_copy",
+      "test_decimal_price_rounds_half_up",
+      "test_no_core_stock_finance_or_harvest_mutation",
+      "test_guides_and_route_context",
+      "test_idempotent_receipt_retry",
+      "test_concurrent_confirmations_cannot_oversell",
+      "test_return_with_shortfall_still_records_actual_fact",
+      "test_sales_line_cancelled_history_kept",
+      "test_stale_market_revision_rejected",
+      "test_replacement_delivery_after_return",
+      "setUpClass",
+      "tearDownClass",
+      "get",
+      "test_market_page_and_guides",
+      "test_area_filter_api",
+      "test_statement_errors",
+      "confirm"
+    ],
+    "imports": [
+      "concurrent.futures",
+      "http.server",
+      "nexus.farm_app",
+      "nexus.farm_app.finance",
+      "nexus.farm_app.harvests",
+      "nexus.farm_app.seasons",
+      "nexus.farm_app.store",
+      "pathlib",
+      "urllib.error",
+      "urllib.request"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/operations_recovery.py",
+    "functions": [
+      "file_hash",
+      "inspect",
+      "doctor",
+      "backup",
+      "verify",
+      "restore",
+      "main"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.backup",
+      "nexus.farm_app.operations_common",
+      "nexus.farm_app.work_orders",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_confirm_voice_review.py",
+    "functions": [
+      "setUp",
+      "make_review",
+      "counts",
+      "confirm",
+      "test_success_saves_observation_task_snapshot_and_link",
+      "test_repeat_confirmation_reuses_existing_records",
+      "test_changed_draft_is_rejected",
+      "test_explicit_confirmation_is_required",
+      "assert_test_source_is_rejected",
+      "test_synthetic_test_recording_is_rejected",
+      "test_human_test_recording_is_rejected",
+      "test_link_insert_failure_rolls_back_all_farm_records"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app.audit",
+      "nexus.farm_app.confirm_voice_review",
+      "nexus.farm_app.import_voice_response",
+      "nexus.farm_app.store",
+      "nexus.farm_app.voice_response_review",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_studio_measurements.py",
+    "functions": [
+      "test_save_persists_exact_numeric_string_and_unit",
+      "test_unknown_and_zero_are_distinct",
+      "test_unknown_requires_reason",
+      "test_metric_and_unit_validation",
+      "test_nonfinite_and_boolean_rejected",
+      "test_bounds_and_precision_rejected",
+      "test_negative_temperature_is_a_valid_record",
+      "test_future_or_naive_time_rejected",
+      "test_required_method_instrument_reporter",
+      "test_cross_field_observation_rejected",
+      "test_identical_save_reused",
+      "test_correction_preserves_original_and_latest_filter",
+      "test_stale_correction_rejected",
+      "test_test_source_not_relabelled_or_shown_by_default",
+      "test_capture_excludes_tests_and_freezes_history",
+      "test_field_only_measurement_not_silently_assigned",
+      "test_corrupt_hash_rejected",
+      "test_recomputed_hash_invalid_unit_still_rejected",
+      "test_template_has_named_columns",
+      "test_preview_saves_no_measurements",
+      "test_commit_persists_and_second_commit_reuses",
+      "test_invalid_header_rejected",
+      "test_empty_rows_rejected",
+      "test_bad_row_prevents_all_commit",
+      "test_duplicate_rows_counted_and_reused",
+      "test_existing_manual_reading_reused_by_import",
+      "test_confirmation_and_reviewer_required",
+      "test_changed_field_rejects_commit",
+      "test_preview_size_and_row_limit",
+      "test_database_failure_rolls_back_whole_import",
+      "test_test_import_stays_test",
+      "test_expired_preview_rejected",
+      "test_expired_preview_can_be_renewed_without_changing_csv",
+      "test_test_measurements_do_not_enter_default_global_search",
+      "fail"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.capture_review",
+      "nexus.farm_app.operations_common",
+      "nexus.farm_app.operations_records",
+      "nexus.farm_app.studio_test_support",
+      "unittest.mock"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_workspace_access.py",
+    "functions": [
+      "setUp",
+      "change",
+      "observation",
+      "test_scoped_reads_and_cross_farm_fields_tasks",
+      "test_viewer_write_and_forged_role_denied",
+      "test_forged_parent_and_task_ids_cannot_cross_scope",
+      "test_editor_workflow_preserves_atomic_snapshot_and_rules",
+      "test_permission_and_audit_are_one_transaction",
+      "test_revoked_disabled_and_expired_sessions_denied",
+      "test_farm_creation_requires_platform_admin_and_assigns_owner",
+      "test_csrf_and_timestamp_denial_save_nothing",
+      "test_main_launcher_authenticated_mode",
+      "test_http_login_protected_routes_writes_and_legacy_denials",
+      "call"
+    ],
+    "imports": [
+      "contextlib",
+      "http.server",
+      "nexus.farm_app",
+      "nexus.farm_app.audit",
+      "nexus.farm_app.store",
+      "pathlib",
+      "urllib.error",
+      "urllib.request"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/account_pilot.py",
+    "functions": [
+      "make_handler",
+      "main",
+      "log_message",
+      "respond",
+      "valid_host",
+      "token",
+      "do_GET",
+      "do_POST"
+    ],
+    "imports": [
+      "contextlib",
+      "http.cookies",
+      "http.server",
+      "nexus.farm_app",
+      "pathlib",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/operations_exports.py",
+    "functions": [
+      "csv_bytes",
+      "dataset",
+      "_dataset",
+      "printable",
+      "export",
+      "portable",
+      "main"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.operations_common",
+      "pathlib",
+      "zipfile"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/voice_pipeline.py",
+    "functions": [
+      "read_rows",
+      "pipeline",
+      "make_handler",
+      "main",
+      "respond",
+      "do_GET"
+    ],
+    "imports": [
+      "contextlib",
+      "http.server",
+      "nexus.farm_app.voice_response_review",
+      "pathlib",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/studio_test_support.py",
+    "functions": [
+      "setUp",
+      "reading",
+      "case",
+      "note",
+      "csv",
+      "preview",
+      "commit"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.store",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_page_guides.py",
+    "functions": [
+      "test_catalog_complete_and_all_routes_resolve",
+      "test_context_defaults_and_isolation",
+      "test_search_and_invalid_inputs",
+      "test_injection_preserves_forms_and_is_idempotent",
+      "test_centre_escapes_search_and_works_without_script",
+      "test_offline_has_no_remote_assets_or_farm_records",
+      "test_error_references_are_valid",
+      "setUpClass",
+      "tearDownClass",
+      "get",
+      "test_catalog_and_topic_api",
+      "test_context_and_search_api",
+      "test_pages_injected_and_help_no_duplicate",
+      "test_download_is_readonly_and_self_contained",
+      "test_assets_and_unknown_topic"
+    ],
+    "imports": [
+      "http.server",
+      "nexus.farm_app",
+      "nexus.farm_app.store",
+      "pathlib",
+      "urllib.error",
+      "urllib.request"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/import_natlas.py",
+    "functions": [
+      "unique_object",
+      "reject_constant",
+      "canonical_bytes",
+      "validate",
+      "import_draft",
+      "main"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/studio_links.py",
+    "functions": [
+      "target",
+      "save",
+      "assessed",
+      "entries",
+      "capture"
+    ],
+    "imports": [
+      "nexus.farm_app",
+      "nexus.farm_app.field_inspections",
+      "nexus.farm_app.operations_common",
+      "nexus.farm_app.operations_records"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/operations_records.py",
+    "functions": [
+      "filter_id",
+      "search",
+      "detail",
+      "inspection_ledger",
+      "compare_inspections",
+      "review_queue",
+      "calendar",
+      "esc"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app.field_inspections",
+      "nexus.farm_app.operations_common",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/studio_ledger.py",
+    "functions": [
+      "initialize",
+      "context",
+      "read",
+      "append"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app.field_measurements",
+      "nexus.farm_app.operations_common",
+      "nexus.farm_app.studio_cases"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/smoke_inspection_browser.py",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "http.server",
+      "nexus.farm_app",
+      "nexus.farm_app.test_protected_inspections",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/produce_market.py",
+    "functions": [
+      "money",
+      "normalize",
+      "freeze",
+      "check_captures",
+      "guard",
+      "calculate",
+      "commitment_guard",
+      "report",
+      "statement",
+      "offer_sheet",
+      "lot_ready",
+      "formatted"
+    ],
+    "imports": [
+      "datetime",
+      "decimal",
+      "nexus.farm_app.farm_resources",
+      "nexus.farm_app.market_catalog",
+      "nexus.farm_app.operations_common",
+      "nexus.farm_app.resource_logistics"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/observations.py",
+    "functions": [
+      "normalize",
+      "review"
+    ],
+    "imports": [
+      "datetime"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_deployment_controls.py",
+    "functions": [
+      "setUp",
+      "migrate",
+      "test_backup_precedes_schema_and_repeat_is_noop",
+      "test_failed_backup_saves_no_migration",
+      "test_schema_failure_rolls_back",
+      "test_tampered_and_future_versions_rejected",
+      "test_explicit_directory_and_conflict",
+      "test_missing_directory_does_not_create_empty_workspace",
+      "test_passwords_and_farm_scope",
+      "test_real_launcher_anchors_storage_and_applies_migration",
+      "test_accounts_require_migration_and_validate"
+    ],
+    "imports": [
+      "contextlib",
+      "nexus.farm_app",
+      "nexus.farm_app.store",
+      "pathlib",
+      "unittest.mock",
+      "urllib.request"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/field_context_guard.py",
+    "functions": [
+      "install_guard",
+      "main",
+      "initialize_with_guard"
+    ],
+    "imports": [
+      "contextlib",
+      "nexus.farm_app"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/field_context.py",
+    "functions": [
+      "initialize_context",
+      "context_state",
+      "save_context",
+      "context_handler",
+      "main",
+      "make_handler",
+      "do_GET",
+      "do_POST"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "nexus.farm_app",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/work_orders.py",
+    "functions": [
+      "initialize",
+      "plan",
+      "validate_state",
+      "history",
+      "state",
+      "create",
+      "change",
+      "capture_for_observation"
+    ],
+    "imports": [
+      "datetime",
+      "decimal",
+      "nexus.farm_app.operations_common"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/voice_confirm.py",
+    "functions": [
+      "initialize",
+      "confirm",
+      "make_handler",
+      "main",
+      "__init__",
+      "execute",
+      "__init__",
+      "__getattr__",
+      "connect",
+      "do_GET",
+      "do_POST"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.atomic",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/harvests.py",
+    "functions": [
+      "initialize_harvests",
+      "harvest_state",
+      "save_harvest"
+    ],
+    "imports": [
+      "datetime"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/market_catalog.py",
+    "functions": [],
+    "imports": [
+      "nexus.farm_app.resource_formtypes"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_voice_clarifications.py",
+    "functions": [
+      "__init__",
+      "connect",
+      "setUp",
+      "test_persistence_and_original_capture_unchanged",
+      "test_double_save_reuses_and_revision_preserves_history",
+      "test_stale_form_rejected_without_extra_entry",
+      "test_invalid_answers_or_context_save_nothing",
+      "test_corrupt_review_rejected"
+    ],
+    "imports": [
+      "contextlib",
+      "nexus.farm_app",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/experiences.py",
+    "functions": [
+      "initialize_experiences",
+      "_decision_events",
+      "evaluate_experience",
+      "build_experience",
+      "experience_state"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "nexus.farm_app.decision_events",
+      "nexus.farm_app.human_decisions",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/weather.py",
+    "functions": [
+      "initialize_weather",
+      "snapshots",
+      "save_snapshot",
+      "forecast",
+      "weather_handler",
+      "main",
+      "make_handler",
+      "do_GET",
+      "do_POST"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "nexus.farm_app",
+      "threading",
+      "urllib.parse",
+      "urllib.request"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_protected_seasons.py",
+    "functions": [
+      "season",
+      "state",
+      "context",
+      "test_existing_database_and_link_states",
+      "test_scope_immutability_and_invalid_dates",
+      "test_http_rechecks_permissions_and_keeps_legacy_closed",
+      "call",
+      "denied"
+    ],
+    "imports": [
+      "http.server",
+      "nexus.farm_app",
+      "nexus.farm_app.workspace_access",
+      "threading",
+      "urllib.error",
+      "urllib.request"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/observation_seasons.py",
+    "functions": [
+      "canonical",
+      "digest",
+      "initialize_observation_seasons",
+      "state",
+      "positive",
+      "save"
+    ],
+    "imports": [
+      "datetime"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/season_overview.py",
+    "functions": [
+      "overview_state",
+      "render_overview",
+      "text"
+    ],
+    "imports": [
+      "html",
+      "nexus.farm_app.observation_seasons",
+      "nexus.farm_app.season_context"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_restore_isolated.py",
+    "functions": [
+      "launch_args",
+      "test_restored_launcher_preserves_exact_history_and_access",
+      "test_incompatible_backup_and_wrong_startup_database_fail_closed",
+      "request",
+      "sign_in",
+      "denied"
+    ],
+    "imports": [
+      "contextlib",
+      "nexus.farm_app",
+      "nexus.farm_app.backup",
+      "nexus.farm_app.restore_isolated",
+      "nexus.farm_app.workspace_access",
+      "pathlib",
+      "urllib.error",
+      "urllib.request",
+      "uuid"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/backup.py",
+    "functions": [
+      "backup_database",
+      "main"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/studio_backups.py",
+    "functions": [
+      "directory",
+      "selected",
+      "catalogue",
+      "verify",
+      "create",
+      "portable",
+      "restore_copy"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app",
+      "pathlib",
+      "zipfile"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/review_bundles.py",
+    "functions": [
+      "text",
+      "local_time",
+      "read_bundles",
+      "record_section",
+      "page",
+      "clarification_section",
+      "linked_decisions_section",
+      "readiness_section",
+      "bundle_page",
+      "bundles_handler",
+      "main",
+      "make_handler",
+      "do_GET"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "html",
+      "nexus.farm_app",
+      "nexus.farm_app.field_inspections",
+      "nexus.farm_app.review_readiness",
+      "nexus.farm_app.season_context",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/export_photos.py",
+    "functions": [
+      "safe_cell",
+      "export_photos",
+      "main"
+    ],
+    "imports": [
+      "datetime",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_operations_recovery_exports.py",
+    "functions": [
+      "setUp",
+      "backup",
+      "test_backup_covers_extra_tables",
+      "test_manifest_hash_and_size_match_backup",
+      "test_changed_manifest_is_rejected",
+      "test_restore_preview_does_not_create_file",
+      "test_restore_new_copy_all_records",
+      "test_restore_never_overwrites_existing_database",
+      "test_failed_backup_checks_do_not_create_restored_file",
+      "test_restore_rejects_existing_sqlite_sidecars",
+      "test_missing_source_does_not_create_database",
+      "test_non_nexus_database_rejected",
+      "test_doctor_detects_frozen_hash_corruption",
+      "test_doctor_detects_foreign_key_errors",
+      "test_doctor_checks_photo_bytes",
+      "test_doctor_is_readonly",
+      "test_csv_formula_strings_are_prefixed",
+      "test_json_keeps_original_values",
+      "test_print_html_escapes_reported_content",
+      "test_portable_export_hashes_match_each_file",
+      "test_exports_obey_field_filter",
+      "test_invalid_export_format_rejected",
+      "test_export_source_database_unchanged"
+    ],
+    "imports": [
+      "nexus.farm_app",
+      "nexus.farm_app.capture_review",
+      "nexus.farm_app.photos",
+      "nexus.farm_app.store",
+      "pathlib",
+      "zipfile"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/history.py",
+    "functions": [
+      "parse_time",
+      "retrieve_history"
+    ],
+    "imports": [
+      "datetime"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_reliability_batch.py",
+    "functions": [
+      "__init__",
+      "gettimeout",
+      "settimeout",
+      "handler",
+      "test_duplicate_fields_rejected_even_nested",
+      "test_nonfinite_and_overflow_rejected",
+      "test_depth_is_bounded",
+      "test_invalid_utf8_and_array",
+      "test_good_body_and_timeout_restored",
+      "test_duplicate_length_and_transfer_encoding",
+      "test_zero_negative_and_overlarge_lengths",
+      "test_incomplete_body_rejected",
+      "test_wrong_media_and_charset",
+      "test_unsupported_compression_rejected",
+      "test_audio_transport_preserved_without_model_loading",
+      "test_body_timeout_is_recoverable",
+      "setUp",
+      "save",
+      "test_paging_preserves_totals_and_exports",
+      "test_query_switches_and_limits_validated",
+      "test_bad_saved_domain_rejected_even_with_consistent_hash",
+      "test_old_payload_without_captures_still_reads_unchanged",
+      "test_help_index_compact_and_detail_complete",
+      "setUpClass",
+      "tearDownClass",
+      "post",
+      "test_legacy_route_also_requires_origin",
+      "test_duplicate_json_fails_before_mutation",
+      "test_valid_core_write_still_roundtrips",
+      "test_trace_header_and_log_omit_query",
+      "test_text_plain_rejected",
+      "test_wire_duplicate_length_rejected"
+    ],
+    "imports": [
+      "email.message",
+      "http.server",
+      "nexus.farm_app",
+      "nexus.farm_app.operations_common",
+      "nexus.farm_app.store",
+      "pathlib",
+      "types",
+      "urllib.error",
+      "urllib.request"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_cycle_review_evidence.py",
+    "functions": [
+      "setUp",
+      "change",
+      "test_freezes_evidence_and_reuses_identical_capture",
+      "test_missing_mismatched_cross_observation_and_future_rejected",
+      "test_deduplicates_bundle_retaining_each_review",
+      "test_no_references_and_legacy_columns",
+      "test_absent_review_table",
+      "test_older_snapshot_bytes_preserved",
+      "test_viewer_uses_only_frozen_data"
+    ],
+    "imports": [
+      "contextlib",
+      "nexus.farm_app",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/decision_events.py",
+    "functions": [
+      "initialize_events",
+      "parse_time",
+      "positive_id",
+      "event_state",
+      "save_event",
+      "events_handler",
+      "main",
+      "make_handler",
+      "do_GET",
+      "do_POST"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.human_decisions",
+      "urllib.parse",
+      "uuid"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/voice_response_review.py",
+    "functions": [
+      "connect",
+      "initialize",
+      "checked_response",
+      "records",
+      "save_review",
+      "make_handler",
+      "main",
+      "respond",
+      "do_GET",
+      "do_POST"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "http.server",
+      "nexus.farm_app.import_voice_response",
+      "pathlib",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/development_tracker.py",
+    "functions": [
+      "read",
+      "summary",
+      "main",
+      "visit"
+    ],
+    "imports": [
+      "collections",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/voice_drafts.py",
+    "functions": [
+      "initialize",
+      "records",
+      "save_transcription",
+      "correct",
+      "make_handler",
+      "main",
+      "do_GET",
+      "do_POST"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.voice_review",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/demo_workspace.py",
+    "functions": [
+      "create",
+      "main"
+    ],
+    "imports": [
+      "nexus.farm_app",
+      "nexus.farm_app.audit",
+      "nexus.farm_app.deployment_controls",
+      "nexus.farm_app.store",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_development_tracker.py",
+    "functions": [
+      "setUp",
+      "changed",
+      "test_exact_scope_and_workstream_counts",
+      "test_duplicate_id_rejected",
+      "test_completion_without_evidence_rejected",
+      "test_dependency_cycle_rejected",
+      "test_unknown_dependency_rejected",
+      "test_read_is_readonly"
+    ],
+    "imports": [
+      "nexus.farm_app",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_operations_work.py",
+    "functions": [
+      "setUp",
+      "plan",
+      "create",
+      "order",
+      "event_data",
+      "event",
+      "test_initial_persistence_and_estimated_kobo",
+      "test_duplicate_plan_reuses_order",
+      "test_zero_budget_distinct_from_unknown",
+      "test_bad_budgets_rejected",
+      "test_cross_field_observation_rejected",
+      "test_invalid_field_and_observation_ids_rejected",
+      "test_optional_observation_link",
+      "test_required_text_priority_and_date",
+      "test_distinct_bounded_checklist",
+      "test_start_block_resume_transitions",
+      "test_completion_requires_start_and_checklist",
+      "test_cancelled_orders_reject_more_status_events",
+      "test_checklist_requires_boolean_values",
+      "test_stale_form_rejected_without_extra_event",
+      "test_repeat_event_safe_after_first_response_lost",
+      "test_revision_preserves_old_events_and_progress",
+      "test_future_event_rejected",
+      "test_time_before_creation_rejected",
+      "test_event_does_not_complete_workspace_task",
+      "test_tampered_chain_rejected",
+      "test_tampered_root_rejected",
+      "test_valid_hash_invalid_saved_state_is_rejected",
+      "test_capture_freezes_plan_and_event_chain",
+      "test_unlinked_order_excluded_from_observation_capture",
+      "test_corruption_rolls_back_bundle_capture"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.capture_review",
+      "nexus.farm_app.operations_common",
+      "nexus.farm_app.store",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_studio_reports_backups.py",
+    "functions": [
+      "setup_cash",
+      "test_cash_date_window_and_net_not_profit",
+      "test_cash_season_and_entry_kind_filters",
+      "test_cash_description_filter",
+      "test_cash_months_not_filled_with_inferred_zeroes",
+      "test_invalid_cash_date_range_rejected",
+      "test_bundle_diff_flags_added_measurements",
+      "test_identical_bundle_and_cross_observation_rejected",
+      "test_bundle_hash_mismatch_prevents_comparison",
+      "test_quality_unknown_queue_and_latest_coverage",
+      "test_doctor_recognises_new_ledger_hash_failure",
+      "test_new_exports_keep_source_labels",
+      "test_bundle_render_escapes_studio_notes",
+      "create",
+      "test_catalogue_and_verify_new_backup",
+      "test_backup_creation_requires_explicit_request",
+      "test_backup_paths_cannot_escape_catalogue",
+      "test_portable_backup_contains_database_manifest_and_checks",
+      "test_recovery_copy_preserves_running_database",
+      "test_recovery_copy_needs_confirmation",
+      "test_manifest_mismatch_blocks_download_and_recovery"
+    ],
+    "imports": [
+      "nexus.farm_app",
+      "nexus.farm_app.capture_review",
+      "nexus.farm_app.finance",
+      "nexus.farm_app.operations_common",
+      "nexus.farm_app.operations_recovery",
+      "nexus.farm_app.review_bundles",
+      "nexus.farm_app.seasons",
+      "nexus.farm_app.studio_test_support",
+      "pathlib",
+      "zipfile"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/farm_app/photos.py",
+    "functions": [
+      "initialize_photos",
+      "photo_state",
+      "save_photo",
+      "get_photo"
+    ],
+    "imports": [
+      "datetime"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/voice_review_confirm.py",
+    "functions": [
+      "table_exists",
+      "page_records",
+      "save_confirmation",
+      "make_handler",
+      "main",
+      "respond",
+      "do_GET",
+      "do_POST"
+    ],
+    "imports": [
+      "http.server",
+      "nexus.farm_app.audit",
+      "nexus.farm_app.confirm_voice_review",
+      "nexus.farm_app.import_voice_response",
+      "nexus.farm_app.store",
+      "nexus.farm_app.voice_response_review",
+      "pathlib",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/baseline_audit.py",
+    "functions": [
+      "inventory",
+      "database_report",
+      "main",
+      "quote"
+    ],
+    "imports": [
+      "contextlib",
+      "nexus.farm_app.deployment_controls",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/server.py",
+    "functions": [
+      "query_id",
+      "workspace_state",
+      "make_handler",
+      "main",
+      "respond",
+      "do_GET",
+      "do_POST"
+    ],
+    "imports": [
+      "http.server",
+      "nexus.farm_app",
+      "nexus.farm_app.advisers",
+      "nexus.farm_app.atomic",
+      "nexus.farm_app.audit",
+      "nexus.farm_app.finance",
+      "nexus.farm_app.harvests",
+      "nexus.farm_app.history",
+      "nexus.farm_app.observation_seasons",
+      "nexus.farm_app.photos",
+      "nexus.farm_app.scheduling",
+      "nexus.farm_app.season_overview",
+      "nexus.farm_app.seasons",
+      "nexus.farm_app.stock",
+      "nexus.farm_app.store",
+      "pathlib",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/finance.py",
+    "functions": [
+      "initialize_finance",
+      "finance_state",
+      "save_transaction"
+    ],
+    "imports": [
+      "datetime",
+      "decimal"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/package_authenticated.py",
+    "functions": [],
+    "imports": [
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_review_evidence_bundle.py",
+    "functions": [
+      "setUp",
+      "test_save_reference_and_retry_preserves_original_bundle",
+      "test_wrong_observation_rejected",
+      "test_later_capture_rejected",
+      "test_bad_hash_rejected",
+      "test_optional_reference_and_repeat_initialization"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "nexus.farm_app.decision_review_completion",
+      "pathlib",
+      "types",
+      "uuid"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/human_decisions.py",
+    "functions": [
+      "initialize_decisions",
+      "decision_state",
+      "save_decision",
+      "decisions_handler",
+      "main",
+      "make_handler",
+      "do_GET",
+      "do_POST"
+    ],
+    "imports": [
+      "contextlib",
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.review_bundles",
+      "urllib.parse"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_operations_http.py",
+    "functions": [
+      "setUpClass",
+      "tearDownClass",
+      "get",
+      "test_bootstrap_optional_creates_no_voice_or_farm_evidence",
+      "test_valid_work_plan_and_event_roundtrip",
+      "test_full_launcher_runs_before_any_voice_import",
+      "test_workbench_html_and_static_assets",
+      "test_help_redirects_to_offline_help_view",
+      "test_metadata",
+      "test_search_and_record_routes",
+      "test_timeline_requires_field_or_observation",
+      "test_unknown_operations_route_returns_404",
+      "test_invalid_host_is_blocked",
+      "test_cross_origin_write_is_blocked",
+      "test_malformed_json_is_400",
+      "test_json_list_is_rejected",
+      "test_export_is_download_with_safe_headers",
+      "test_calendar_download",
+      "test_legacy_workspace_still_served",
+      "test_health_json",
+      "post"
+    ],
+    "imports": [
+      "datetime",
+      "http.server",
+      "nexus.farm_app",
+      "nexus.farm_app.store",
+      "pathlib",
+      "urllib.error",
+      "urllib.request"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_capture_linked_decisions.py",
+    "functions": [
+      "setUp",
+      "test_only_decisions_for_selected_observation",
+      "test_repeat_and_later_event_preserve_earlier_bundle",
+      "test_invalid_outcome_link_rejected",
+      "test_missing_events_table_not_zero"
+    ],
+    "imports": [
+      "capture_review",
+      "contextlib",
+      "nexus.farm_app.capture_review",
+      "nexus.farm_app.review_readiness",
+      "pathlib",
+      "review_readiness"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_scoped_access.py",
+    "functions": [
+      "setUp",
+      "test_session_hash_and_logout",
+      "test_farm_scope_and_viewer_write_denial",
+      "test_csrf_and_disabled_account",
+      "test_session_expiry_and_revoked_grant",
+      "test_failed_login_limit_and_reset",
+      "test_http_scope_cookie_origin_and_legacy_routes",
+      "call"
+    ],
+    "imports": [
+      "contextlib",
+      "http.server",
+      "nexus.farm_app",
+      "nexus.farm_app.store",
+      "pathlib",
+      "urllib.error",
+      "urllib.request"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/evidence_quality.py",
+    "functions": [
+      "parse_time",
+      "bundle_checks",
+      "summarize",
+      "main",
+      "add",
+      "add"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app.decision_cycles",
+      "nexus.farm_app.field_inspections",
+      "nexus.farm_app.season_context",
+      "types"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_account_admin.py",
+    "functions": [
+      "setUp",
+      "change",
+      "test_admin_scope_secret_redaction_and_search",
+      "test_create_assign_revoke_and_disable",
+      "test_last_owner_and_admin_protected",
+      "test_viewer_and_csrf_cannot_administer",
+      "test_reset_single_use_and_session_revocation",
+      "test_reset_denials_expiration_no_overwrite",
+      "test_audit_is_append_only_and_atomic",
+      "test_migration_restoration_keeps_legacy_and_prior_ledger",
+      "test_upgrade_existing_v2_preserves_accounts_sessions_and_backup",
+      "test_admin_http_and_recovery",
+      "call"
+    ],
+    "imports": [
+      "contextlib",
+      "http.server",
+      "nexus.farm_app",
+      "nexus.farm_app.store",
+      "pathlib",
+      "unittest.mock",
+      "urllib.error",
+      "urllib.request"
+    ]
+  },
+  {
+    "path": "nexus/farm_app/test_operations_records.py",
+    "functions": [
+      "setUp",
+      "sample",
+      "reviews",
+      "test_text_filter",
+      "test_literal_percent_not_wildcard",
+      "test_type_filter_excludes_other_records",
+      "test_field_and_observation_filters",
+      "test_pagination_no_repeated_ids",
+      "test_sort_oldest_reverses_newest",
+      "test_lagos_date_boundary",
+      "test_invalid_filters_and_sql_like_input",
+      "test_record_detail_parses_payload_without_images",
+      "test_unknown_record_rejected",
+      "test_missing_optional_record_types_reported",
+      "test_inspection_ledger_excludes_corrections_by_default",
+      "test_comparison_keeps_both_samples_without_totals",
+      "test_bad_comparison_ids",
+      "test_queue_uses_latest_saved_review_and_closed_filter",
+      "test_queue_timing_and_timezone",
+      "test_calendar_utf8_folding_escaping_and_no_alarm",
+      "test_search_does_not_mutate_database"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.farm_app",
+      "nexus.farm_app.operations_common",
+      "nexus.farm_app.store",
+      "pathlib"
+    ]
+  },
+  {
+    "path": "nexus/environments/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/agents/nexus/agent.py",
+    "functions": [
+      "__init__",
+      "act",
+      "_is_spatial_intent",
+      "_start_execution_intent",
+      "_evaluate_execution_intent",
+      "_crop_at_target",
+      "_weed_at_target",
+      "_continue_execution_intent",
+      "_restore_intent_target",
+      "_execute_persistent_intent",
+      "_intent_seed_count",
+      "_execution_metadata",
+      "_farmer_action",
+      "_plant_command",
+      "_plant_action",
+      "_harvest_action",
+      "_clear_weed_action",
+      "_retrieval_target",
+      "_planning_metadata",
+      "_market_action"
+    ],
+    "imports": [
+      "nexus.core.decision.context",
+      "nexus.core.decision.engine",
+      "nexus.core.memory.decision",
+      "nexus.core.memory.evidence_interpreter",
+      "nexus.core.memory.experience_retriever",
+      "nexus.core.memory.experience_store",
+      "nexus.core.memory.learning_signal",
+      "nexus.core.memory.store",
+      "nexus.core.planning.execution_intent",
+      "nexus.core.planning.planner",
+      "nexus.core.planning.target_selector",
+      "nexus.core.state",
+      "nexus.intelligence.risk.builder",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/agents/nexus/test_runner.py",
+    "functions": [
+      "test_nexus_runner_completes_episode",
+      "test_nexus_runner_records_decision_history",
+      "test_nexus_runner_returns_economic_evaluation"
+    ],
+    "imports": [
+      "nexus.agents.nexus.runner"
+    ]
+  },
+  {
+    "path": "nexus/agents/nexus/test_agent.py",
+    "functions": [
+      "make_observation",
+      "test_agent_builds_crop_risk_before_decision",
+      "test_agent_persists_decision_trace_in_memory",
+      "test_agent_memory_trace_contains_candidate_landscape",
+      "test_agent_memory_trace_preserves_decision_margin",
+      "test_agent_trace_and_decision_remain_consistent",
+      "test_agent_plants_when_selected_target_is_current_tile",
+      "test_agent_moves_toward_nearest_plantable_tile",
+      "test_agent_does_not_select_locked_or_occupied_tiles",
+      "test_agent_passes_when_no_plantable_tile_exists",
+      "test_agent_records_spatial_target_reason",
+      "test_agent_continues_plant_intent_while_navigating",
+      "test_agent_releases_completed_plant_intent_and_requests_fresh_decision",
+      "test_agent_releases_failed_plant_intent_and_requests_fresh_decision",
+      "test_agent_completes_clear_weed_intent_and_releases_it",
+      "__init__",
+      "decide",
+      "__init__",
+      "decide",
+      "__init__",
+      "decide",
+      "__init__",
+      "decide",
+      "__init__",
+      "decide"
+    ],
+    "imports": [
+      "nexus.agents.nexus.agent"
+    ]
+  },
+  {
+    "path": "nexus/agents/nexus/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/agents/nexus/runner.py",
+    "functions": [
+      "_print_execution_diagnostics",
+      "_print_final_state",
+      "main",
+      "__init__",
+      "_opponent_action",
+      "_farm_snapshot",
+      "_crop_at_target",
+      "_current_execution_target",
+      "_target_evidence",
+      "_harvest_inventory_evidence",
+      "_build_outcome",
+      "_evaluate_outcome",
+      "_build_decision_intelligence",
+      "_build_experience",
+      "run",
+      "_main_inventory"
+    ],
+    "imports": [
+      "nexus.agents.nexus.agent",
+      "nexus.core.memory.experience_builder",
+      "nexus.core.memory.experience_store",
+      "nexus.environments.kaggriculture.environment",
+      "nexus.evaluation.decision_intelligence",
+      "nexus.evaluation.metrics",
+      "nexus.evaluation.outcomes",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/agents/baseline/agent.py",
+    "functions": [
+      "__init__",
+      "_movement_action",
+      "act"
+    ],
+    "imports": []
+  },
+  {
+    "path": "nexus/agents/baseline/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/core/state/__init__.py",
+    "functions": [
+      "harvestable",
+      "position",
+      "position",
+      "empty",
+      "plantable",
+      "empty_tiles",
+      "plantable_tiles",
+      "tile_at",
+      "__init__",
+      "build"
+    ],
+    "imports": [
+      "dataclasses",
+      "nexus.intelligence.crops.definitions",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/core/memory/test_store.py",
+    "functions": [
+      "make_record",
+      "test_memory_stores_decision_record",
+      "test_memory_records_outcome_on_latest_decision",
+      "test_memory_copies_outcome_data",
+      "test_memory_requires_existing_record_for_outcome",
+      "test_memory_clear_removes_outcomes_and_decisions",
+      "test_memory_preserves_decision_trace",
+      "test_memory_preserves_decision_trace_metadata"
+    ],
+    "imports": [
+      "nexus.core.decision.trace",
+      "nexus.core.memory.decision",
+      "nexus.core.memory.store"
+    ]
+  },
+  {
+    "path": "nexus/core/memory/evidence_interpreter.py",
+    "functions": [
+      "as_dict",
+      "_pattern",
+      "interpret"
+    ],
+    "imports": [
+      "dataclasses",
+      "nexus.core.memory.experience_retriever",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/core/memory/test_experience_retriever.py",
+    "functions": [
+      "make_experience",
+      "test_retriever_returns_contextually_similar_experience",
+      "test_retriever_prioritizes_same_decision_type",
+      "test_retriever_uses_approximate_spatial_similarity",
+      "test_retriever_does_not_use_outcome_for_similarity",
+      "test_retriever_returns_empty_for_unrelated_decision",
+      "test_retriever_limits_results",
+      "test_retriever_summary_is_descriptive"
+    ],
+    "imports": [
+      "nexus.core.memory.decision",
+      "nexus.core.memory.experience",
+      "nexus.core.memory.experience_retriever",
+      "nexus.core.memory.experience_store"
+    ]
+  },
+  {
+    "path": "nexus/core/memory/experience.py",
+    "functions": [
+      "is_ambiguous",
+      "has_observed_outcome",
+      "effect_was_matched",
+      "as_dict"
+    ],
+    "imports": [
+      "dataclasses",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/core/memory/experience_retriever.py",
+    "functions": [
+      "as_dict",
+      "__init__",
+      "_distance",
+      "_target_from_experience",
+      "_context_features",
+      "_similarity",
+      "retrieve",
+      "summarize"
+    ],
+    "imports": [
+      "dataclasses",
+      "nexus.core.memory.experience",
+      "nexus.core.memory.experience_store",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/core/memory/decision.py",
+    "functions": [],
+    "imports": [
+      "dataclasses",
+      "nexus.core.decision.trace",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/core/memory/learning_signal.py",
+    "functions": [
+      "as_dict",
+      "_evidence_strength",
+      "build"
+    ],
+    "imports": [
+      "dataclasses",
+      "nexus.core.memory.experience_retriever",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/core/memory/test_evidence_interpreter.py",
+    "functions": [
+      "make_retrieved",
+      "test_empty_retrieval_has_no_evidence",
+      "test_consistent_matches_are_match_dominant",
+      "test_mixed_evidence_identifies_support_and_caution_steps",
+      "test_unknown_evidence_is_preserved",
+      "test_as_dict_is_serializable_and_descriptive"
+    ],
+    "imports": [
+      "nexus.core.memory.evidence_interpreter",
+      "nexus.core.memory.experience",
+      "nexus.core.memory.experience_retriever"
+    ]
+  },
+  {
+    "path": "nexus/core/memory/experience_store.py",
+    "functions": [
+      "__init__",
+      "add",
+      "add_many",
+      "all",
+      "latest",
+      "by_decision",
+      "matched",
+      "partial",
+      "mismatched",
+      "unknown",
+      "decision_counts",
+      "clear",
+      "__len__"
+    ],
+    "imports": [
+      "nexus.core.memory.experience",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/core/memory/store.py",
+    "functions": [
+      "__init__",
+      "add",
+      "all",
+      "latest",
+      "record_outcome",
+      "clear",
+      "__len__"
+    ],
+    "imports": [
+      "nexus.core.memory.decision",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/core/memory/test_learning_signal.py",
+    "functions": [
+      "make_retrieved",
+      "test_empty_retrieval_produces_no_signal",
+      "test_signal_counts_outcomes",
+      "test_match_rate_uses_known_outcomes_only",
+      "test_similarity_statistics_are_bounded",
+      "test_strong_evidence_requires_multiple_similar_experiences",
+      "test_signal_is_descriptive_only"
+    ],
+    "imports": [
+      "nexus.core.memory.experience",
+      "nexus.core.memory.experience_retriever",
+      "nexus.core.memory.learning_signal"
+    ]
+  },
+  {
+    "path": "nexus/core/memory/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/core/memory/experience_builder.py",
+    "functions": [
+      "build_experience",
+      "build"
+    ],
+    "imports": [
+      "nexus.core.memory.decision",
+      "nexus.core.memory.experience",
+      "nexus.evaluation.decision_intelligence",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/core/memory/test_experience.py",
+    "functions": [
+      "make_record",
+      "make_outcome",
+      "make_intelligence",
+      "test_experience_builder_creates_experience",
+      "test_experience_record_serializes",
+      "test_experience_builder_rejects_mismatched_step",
+      "test_experience_store_add_and_retrieve",
+      "test_experience_store_filters_by_decision",
+      "test_experience_store_classifies_effects",
+      "test_experience_store_counts_decisions",
+      "test_experience_store_clear"
+    ],
+    "imports": [
+      "nexus.core.decision.trace",
+      "nexus.core.memory.decision",
+      "nexus.core.memory.experience",
+      "nexus.core.memory.experience_builder",
+      "nexus.core.memory.experience_store",
+      "nexus.evaluation.decision_intelligence",
+      "nexus.evaluation.outcomes"
+    ]
+  },
+  {
+    "path": "nexus/core/strategy/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/core/optimization/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/core/decision/trace.py",
+    "functions": [
+      "__post_init__",
+      "is_ambiguous",
+      "top_candidates",
+      "from_scored_candidates",
+      "_confidence_from_margin"
+    ],
+    "imports": [
+      "dataclasses",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/core/decision/test_preconditions.py",
+    "functions": [
+      "make_context",
+      "make_crop",
+      "test_can_buy_wheat_seed_when_requirements_are_met",
+      "test_cannot_buy_wheat_seed_when_seed_already_exists",
+      "test_can_plant_wheat_when_seed_exists_and_tile_is_empty",
+      "test_cannot_plant_wheat_without_seed",
+      "test_can_water_unwatered_crop",
+      "test_cannot_water_already_watered_crop",
+      "test_cannot_harvest_crop_before_first_harvest_day",
+      "test_can_harvest_crop_at_first_harvest_day",
+      "test_can_plant_crop_supports_wheat",
+      "test_can_plant_crop_supports_carrot",
+      "test_can_plant_crop_rejects_missing_seed",
+      "test_can_plant_crop_rejects_occupied_tile",
+      "test_can_dig_weed_when_farmer_is_standing_on_weed",
+      "test_cannot_dig_weed_when_farmer_is_not_on_weed",
+      "test_cannot_dig_weed_when_no_weeds_exist"
+    ],
+    "imports": [
+      "nexus.core.decision.context",
+      "nexus.core.decision.preconditions",
+      "nexus.core.state"
+    ]
+  },
+  {
+    "path": "nexus/core/decision/test_engine.py",
+    "functions": [
+      "make_context",
+      "test_engine_buys_wheat_seed_when_seed_is_needed",
+      "test_engine_plants_wheat_when_seed_is_available",
+      "test_engine_waters_unwatered_crop",
+      "test_engine_does_not_water_already_watered_crop",
+      "test_engine_does_not_harvest_immature_crop",
+      "test_engine_harvests_mature_crop",
+      "test_engine_uses_pass_when_no_action_is_available",
+      "test_engine_plants_carrot_when_seed_is_available",
+      "test_engine_buys_carrot_seed_when_carrot_is_prioritized",
+      "test_engine_plants_carrot_when_carrot_is_prioritized",
+      "test_engine_generates_dig_weed_option_when_farmer_is_on_weed",
+      "test_engine_does_not_generate_dig_weed_when_farmer_is_not_on_weed",
+      "test_engine_generates_clear_weed_for_distant_weed",
+      "test_engine_selects_closest_weed_for_clear_weed",
+      "test_engine_does_not_generate_clear_weed_when_no_weeds_exist",
+      "test_engine_prefers_dig_when_farmer_is_on_weed",
+      "test_engine_preserves_decision_trace",
+      "test_engine_trace_contains_candidate_landscape",
+      "test_engine_trace_contains_runner_up",
+      "test_engine_trace_margin_matches_selected_and_runner_up",
+      "test_engine_trace_candidate_scores_match_decision_scores",
+      "test_engine_trace_reports_high_confidence_for_weed_dig",
+      "test_engine_trace_candidate_count_is_consistent",
+      "test_engine_generates_plant_intent_when_current_tile_has_crop_but_other_tile_is_plantable",
+      "test_engine_generates_plant_intent_when_current_tile_has_crop_but_other_tile_is_plantable",
+      "test_engine_can_buy_carrot_when_wheat_seed_already_exists"
+    ],
+    "imports": [
+      "nexus.core.decision.context",
+      "nexus.core.decision.engine",
+      "nexus.core.state"
+    ]
+  },
+  {
+    "path": "nexus/core/decision/test_scoring.py",
+    "functions": [
+      "make_state",
+      "make_context",
+      "make_option",
+      "make_prediction",
+      "test_base_option_score_is_preserved",
+      "test_buy_option_is_penalized_when_minimum_cash_constraint_is_reached",
+      "test_goal_score_rewards_prioritized_crop",
+      "test_goal_score_scales_with_goal_priority",
+      "test_non_targeted_crop_does_not_receive_goal_bonus",
+      "test_water_crop_receives_operational_bonus",
+      "test_low_risk_only_penalizes_planting_risk",
+      "test_risk_score_is_not_applied_without_low_risk_policy",
+      "test_crop_production_score_rewards_profitable_crop",
+      "test_crop_production_score_is_zero_without_market_price",
+      "test_prediction_score_is_zero_when_prediction_is_missing",
+      "test_valid_expected_yield_prediction_adds_score",
+      "test_prediction_score_requires_policy_acceptance",
+      "test_prediction_score_rejects_high_uncertainty",
+      "test_prediction_score_rejects_missing_provenance",
+      "test_prediction_score_accepts_prediction_when_policy_allows_missing_provenance",
+      "test_prediction_score_rejects_non_numeric_value",
+      "test_prediction_score_rejects_zero_predicted_yield",
+      "test_prediction_score_rejects_negative_predicted_yield",
+      "test_prediction_score_rejects_prediction_for_wrong_crop",
+      "test_prediction_score_accepts_prediction_for_matching_crop",
+      "test_prediction_score_is_not_applied_to_non_planting_action",
+      "test_prediction_confidence_controls_prediction_contribution",
+      "test_prediction_uncertainty_reduces_prediction_contribution",
+      "test_prediction_contribution_is_bounded",
+      "test_prediction_and_goal_scores_can_combine",
+      "test_prediction_and_risk_scores_can_combine",
+      "test_prediction_score_does_not_mutate_prediction",
+      "test_sell_economic_score_is_zero_without_inventory",
+      "test_sell_economic_score_rewards_realizable_sale_value",
+      "test_sell_economic_score_increases_with_market_value",
+      "test_sell_economic_score_rewards_inventory_pressure",
+      "test_sell_economic_score_rewards_liquidity_pressure",
+      "test_sell_economic_score_decreases_as_cash_buffer_grows",
+      "test_sell_economic_score_is_bounded_for_large_sale",
+      "test_sell_economic_score_does_not_apply_to_non_sell_action",
+      "test_sell_economic_score_uses_available_inventory_as_upper_bound"
+    ],
+    "imports": [
+      "nexus.core.decision.context",
+      "nexus.core.decision.options",
+      "nexus.core.decision.scoring",
+      "nexus.core.state",
+      "nexus.intelligence.prediction.models",
+      "nexus.intelligence.prediction.policy"
+    ]
+  },
+  {
+    "path": "nexus/core/decision/context.py",
+    "functions": [
+      "__post_init__",
+      "risk_score",
+      "risk_scores",
+      "set_risk_score",
+      "has_crop",
+      "seed_count",
+      "crop_definition",
+      "is_crop_harvestable",
+      "harvestable_crops",
+      "product_count",
+      "market_price",
+      "set_prediction",
+      "get_prediction",
+      "has_prediction",
+      "prediction_targets"
+    ],
+    "imports": [
+      "dataclasses",
+      "nexus.core.memory.learning_signal",
+      "nexus.core.state",
+      "nexus.intelligence.crops.definitions",
+      "nexus.intelligence.prediction.models",
+      "nexus.intelligence.risk.models",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/core/decision/options.py",
+    "functions": [],
+    "imports": [
+      "dataclasses",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/core/decision/scoring.py",
+    "functions": [
+      "__init__",
+      "score",
+      "_risk_score",
+      "_goal_score",
+      "_crop_production_score",
+      "_sell_economic_score",
+      "_harvest_execution_score",
+      "_can_harvest_current_crop",
+      "_prediction_score",
+      "_scale_prediction_value"
+    ],
+    "imports": [
+      "nexus.core.decision.context",
+      "nexus.core.decision.options",
+      "nexus.intelligence.prediction.models",
+      "nexus.intelligence.prediction.policy"
+    ]
+  },
+  {
+    "path": "nexus/core/decision/engine.py",
+    "functions": [
+      "__init__",
+      "decide",
+      "_has_prioritized_crop",
+      "_generate_options"
+    ],
+    "imports": [
+      "nexus.core.decision.context",
+      "nexus.core.decision.options",
+      "nexus.core.decision.preconditions",
+      "nexus.core.decision.scoring",
+      "nexus.core.decision.trace",
+      "nexus.intelligence.crops.definitions",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/core/decision/test_trace.py",
+    "functions": [
+      "make_candidate",
+      "test_trace_identifies_selected_decision",
+      "test_trace_identifies_runner_up",
+      "test_trace_calculates_score_margin",
+      "test_trace_counts_candidates",
+      "test_large_margin_is_high_confidence",
+      "test_medium_margin_is_medium_confidence",
+      "test_small_margin_is_low_confidence",
+      "test_single_candidate_has_no_runner_up",
+      "test_top_candidates_are_sorted_by_score",
+      "test_empty_candidate_list_is_rejected",
+      "test_negative_margin_is_rejected",
+      "test_negative_candidate_count_is_rejected",
+      "test_runner_up_requires_runner_up_score",
+      "test_runner_up_score_requires_runner_up"
+    ],
+    "imports": [
+      "nexus.core.decision.trace"
+    ]
+  },
+  {
+    "path": "nexus/core/decision/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/core/decision/preconditions.py",
+    "functions": [
+      "current_crop",
+      "can_dig_weed",
+      "can_buy_seed",
+      "can_buy_wheat_seed",
+      "can_plant_crop",
+      "can_plant_wheat",
+      "can_water_crop",
+      "can_harvest_crop",
+      "can_sell_product"
+    ],
+    "imports": [
+      "dataclasses",
+      "nexus.core.decision.context"
+    ]
+  },
+  {
+    "path": "nexus/core/decision/test_context.py",
+    "functions": [
+      "make_state",
+      "make_context",
+      "make_prediction",
+      "test_context_can_be_created_without_predictions",
+      "test_context_can_store_prediction",
+      "test_context_can_retrieve_prediction",
+      "test_context_returns_none_for_unknown_prediction",
+      "test_context_reports_existing_prediction",
+      "test_context_reports_missing_prediction",
+      "test_context_trims_prediction_target_when_storing",
+      "test_context_trims_prediction_target_when_retrieving",
+      "test_context_replaces_latest_prediction_for_same_target",
+      "test_context_can_store_multiple_prediction_targets",
+      "test_prediction_targets_returns_all_targets",
+      "test_prediction_is_preserved_without_reinterpretation",
+      "test_prediction_context_does_not_change_farm_state",
+      "test_prediction_context_does_not_change_goals",
+      "test_prediction_context_does_not_change_constraints",
+      "test_existing_risk_behavior_remains_available_with_predictions",
+      "test_existing_crop_methods_remain_available_with_predictions",
+      "test_default_risk_weights_are_preserved",
+      "test_prediction_context_supports_structured_prediction_values",
+      "test_prediction_context_supports_boolean_prediction_values",
+      "test_prediction_context_supports_categorical_prediction_values",
+      "test_prediction_context_preserves_prediction_timestamp",
+      "test_prediction_context_does_not_make_a_decision",
+      "test_context_has_no_learning_signal_by_default",
+      "test_context_can_store_learning_signal_without_reinterpretation",
+      "test_context_has_no_learning_signal_by_default",
+      "test_context_can_store_learning_signal_without_reinterpretation"
+    ],
+    "imports": [
+      "nexus.core.decision.context",
+      "nexus.core.memory.learning_signal",
+      "nexus.core.state",
+      "nexus.intelligence.prediction.models"
+    ]
+  },
+  {
+    "path": "nexus/core/planning/test_execution_intent.py",
+    "functions": [
+      "test_execution_intent_starts_in_progress",
+      "test_execution_intent_preserves_target",
+      "test_execution_intent_records_steps",
+      "test_execution_intent_can_complete",
+      "test_execution_intent_can_fail",
+      "test_execution_intent_as_dict"
+    ],
+    "imports": [
+      "nexus.core.planning.execution_intent"
+    ]
+  },
+  {
+    "path": "nexus/core/planning/target_selector.py",
+    "functions": [
+      "position",
+      "distance_from_origin",
+      "manhattan_distance",
+      "nearest_empty_tile",
+      "nearest_plantable_tile",
+      "nearest_harvestable_crop",
+      "target_for_tile"
+    ],
+    "imports": [
+      "dataclasses",
+      "nexus.core.state",
+      "nexus.intelligence.crops.definitions",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/core/planning/execution_intent.py",
+    "functions": [
+      "record_step",
+      "complete",
+      "fail",
+      "is_active",
+      "is_completed",
+      "is_failed",
+      "as_dict"
+    ],
+    "imports": [
+      "dataclasses",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/core/planning/planner.py",
+    "functions": [
+      "position",
+      "next_move"
+    ],
+    "imports": [
+      "dataclasses",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/core/planning/test_planner.py",
+    "functions": [
+      "test_planner_moves_west_when_target_is_left",
+      "test_planner_moves_east_when_target_is_right",
+      "test_planner_moves_north_when_target_is_above",
+      "test_planner_moves_south_when_target_is_below",
+      "test_planner_returns_none_when_target_reached",
+      "test_planner_reaches_target_using_one_move_at_a_time"
+    ],
+    "imports": [
+      "nexus.core.planning.planner"
+    ]
+  },
+  {
+    "path": "nexus/core/planning/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/core/planning/test_target_selector.py",
+    "functions": [
+      "build_state",
+      "make_tile",
+      "test_nearest_empty_tile_can_be_current_farmer_tile",
+      "test_nearest_plantable_tile_can_be_current_farmer_tile",
+      "test_locked_tiles_are_not_empty_targets",
+      "test_occupied_tiles_are_not_empty_targets",
+      "test_no_empty_tiles_returns_none",
+      "test_target_for_valid_empty_tile",
+      "test_target_for_locked_tile_returns_none",
+      "test_target_for_occupied_tile_returns_none",
+      "test_distance_uses_manhattan_geometry"
+    ],
+    "imports": [
+      "nexus.core.planning.target_selector",
+      "nexus.core.state"
+    ]
+  },
+  {
+    "path": "nexus/intelligence/weather/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/intelligence/risk/models.py",
+    "functions": [
+      "__post_init__",
+      "weighted_overall",
+      "overall"
+    ],
+    "imports": [
+      "dataclasses"
+    ]
+  },
+  {
+    "path": "nexus/intelligence/risk/test_models.py",
+    "functions": [
+      "test_crop_risk_defaults_to_low_risk",
+      "test_crop_risk_calculates_overall_risk",
+      "test_crop_risk_rejects_invalid_values",
+      "test_crop_risk_supports_weighted_aggregation",
+      "test_crop_risk_rejects_negative_weights",
+      "test_crop_risk_rejects_zero_total_weight",
+      "test_operational_risk_detects_unwatered_crop",
+      "test_operational_risk_combines_observed_concerns",
+      "test_operational_risk_is_zero_when_no_concern_is_observed",
+      "test_risk_signal_builder_builds_operational_crop_risk"
+    ],
+    "imports": [
+      "nexus.core.state",
+      "nexus.intelligence.risk.builder",
+      "nexus.intelligence.risk.models",
+      "nexus.intelligence.risk.signals"
+    ]
+  },
+  {
+    "path": "nexus/intelligence/risk/signals.py",
+    "functions": [
+      "operational_risk"
+    ],
+    "imports": [
+      "nexus.core.state"
+    ]
+  },
+  {
+    "path": "nexus/intelligence/risk/__init__.py",
+    "functions": [],
+    "imports": [
+      "nexus.intelligence.risk.builder",
+      "nexus.intelligence.risk.models"
+    ]
+  },
+  {
+    "path": "nexus/intelligence/risk/builder.py",
+    "functions": [
+      "build"
+    ],
+    "imports": [
+      "nexus.core.state",
+      "nexus.intelligence.risk.models",
+      "nexus.intelligence.risk.signals"
+    ]
+  },
+  {
+    "path": "nexus/intelligence/prediction/test_store.py",
+    "functions": [
+      "make_prediction",
+      "test_store_starts_empty",
+      "test_store_saves_prediction",
+      "test_store_retrieves_prediction_by_target",
+      "test_store_returns_none_for_unknown_target",
+      "test_store_contains_returns_true_for_existing_target",
+      "test_store_contains_returns_false_for_unknown_target",
+      "test_store_trims_target_during_save_and_lookup",
+      "test_store_replaces_latest_prediction_for_same_target",
+      "test_store_can_hold_multiple_prediction_targets",
+      "test_store_get_all_returns_all_predictions",
+      "test_get_all_returns_snapshot_not_internal_dictionary",
+      "test_store_remove_returns_prediction",
+      "test_store_remove_unknown_target_returns_none",
+      "test_store_can_be_cleared",
+      "test_store_preserves_complete_prediction_metadata"
+    ],
+    "imports": [
+      "nexus.intelligence.prediction.models",
+      "nexus.intelligence.prediction.store"
+    ]
+  },
+  {
+    "path": "nexus/intelligence/prediction/models.py",
+    "functions": [
+      "__post_init__",
+      "is_high_confidence",
+      "is_high_uncertainty"
+    ],
+    "imports": [
+      "dataclasses",
+      "datetime",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/intelligence/prediction/test_models.py",
+    "functions": [
+      "test_prediction_can_be_created_with_defaults",
+      "test_prediction_can_store_full_intelligence_output",
+      "test_prediction_rejects_invalid_confidence",
+      "test_prediction_rejects_invalid_uncertainty",
+      "test_prediction_rejects_empty_target",
+      "test_prediction_rejects_non_dictionary_evidence",
+      "test_prediction_rejects_empty_provenance",
+      "test_prediction_rejects_empty_explanation",
+      "test_prediction_identifies_high_confidence",
+      "test_prediction_identifies_lower_confidence",
+      "test_prediction_identifies_high_uncertainty",
+      "test_prediction_identifies_lower_uncertainty",
+      "test_prediction_is_immutable"
+    ],
+    "imports": [
+      "datetime",
+      "nexus.intelligence.prediction.models"
+    ]
+  },
+  {
+    "path": "nexus/intelligence/prediction/test_builder.py",
+    "functions": [
+      "test_builder_creates_prediction",
+      "test_builder_preserves_confidence_and_uncertainty",
+      "test_builder_preserves_evidence",
+      "test_builder_uses_empty_evidence_when_not_provided",
+      "test_builder_preserves_provenance_and_explanation",
+      "test_builder_rejects_invalid_confidence",
+      "test_builder_rejects_invalid_uncertainty",
+      "test_builder_rejects_empty_target",
+      "test_builder_rejects_invalid_evidence",
+      "test_builder_rejects_empty_provenance",
+      "test_builder_rejects_empty_explanation",
+      "test_builder_creates_high_confidence_prediction",
+      "test_builder_creates_high_uncertainty_prediction"
+    ],
+    "imports": [
+      "nexus.intelligence.prediction.builder",
+      "nexus.intelligence.prediction.models"
+    ]
+  },
+  {
+    "path": "nexus/intelligence/prediction/policy.py",
+    "functions": [
+      "__post_init__",
+      "rejected",
+      "evaluate"
+    ],
+    "imports": [
+      "dataclasses",
+      "nexus.intelligence.prediction.models",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/intelligence/prediction/store.py",
+    "functions": [
+      "__init__",
+      "save",
+      "get",
+      "get_all",
+      "contains",
+      "count",
+      "remove",
+      "clear"
+    ],
+    "imports": [
+      "nexus.intelligence.prediction.models",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/intelligence/prediction/test_policy.py",
+    "functions": [
+      "make_prediction",
+      "test_valid_prediction_is_accepted",
+      "test_low_confidence_prediction_is_rejected",
+      "test_high_uncertainty_prediction_is_rejected",
+      "test_missing_provenance_is_rejected_when_required",
+      "test_missing_provenance_is_allowed_when_not_required",
+      "test_missing_evidence_is_rejected_when_required",
+      "test_missing_evidence_is_allowed_when_not_required",
+      "test_multiple_policy_failures_are_preserved",
+      "test_predictions_at_or_above_confidence_threshold_are_accepted",
+      "test_predictions_at_or_below_uncertainty_threshold_are_accepted",
+      "test_policy_rejects_invalid_minimum_confidence",
+      "test_policy_rejects_invalid_maximum_uncertainty",
+      "test_custom_policy_thresholds_are_respected"
+    ],
+    "imports": [
+      "nexus.intelligence.prediction.models",
+      "nexus.intelligence.prediction.policy"
+    ]
+  },
+  {
+    "path": "nexus/intelligence/prediction/__init__.py",
+    "functions": [],
+    "imports": [
+      "nexus.intelligence.prediction.models"
+    ]
+  },
+  {
+    "path": "nexus/intelligence/prediction/builder.py",
+    "functions": [
+      "build"
+    ],
+    "imports": [
+      "nexus.intelligence.prediction.models",
+      "typing"
+    ]
+  },
+  {
+    "path": "nexus/intelligence/market/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/intelligence/finance/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/intelligence/livestock/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/intelligence/crops/definitions.py",
+    "functions": [
+      "get_crop_definition"
+    ],
+    "imports": [
+      "dataclasses"
+    ]
+  },
+  {
+    "path": "nexus/intelligence/crops/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/environments/simulator/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/environments/real_farm/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/environments/kaggriculture/environment_inspection.py",
+    "functions": [
+      "main"
+    ],
+    "imports": [
+      "kaggle_environments"
+    ]
+  },
+  {
+    "path": "nexus/environments/kaggriculture/test_make.py",
+    "functions": [
+      "test_environment_accepts_seed",
+      "test_environment_same_seed_is_reproducible",
+      "test_environment_same_seed_same_actions_same_result"
+    ],
+    "imports": [
+      "kaggle_environments",
+      "nexus.environments.kaggriculture.environment"
+    ]
+  },
+  {
+    "path": "nexus/environments/kaggriculture/__init__.py",
+    "functions": [],
+    "imports": []
+  },
+  {
+    "path": "nexus/environments/kaggriculture/environment.py",
+    "functions": [
+      "__init__",
+      "reset",
+      "step",
+      "state",
+      "configuration",
+      "specification"
+    ],
+    "imports": [
+      "kaggle_environments"
+    ]
+  },
+  {
+    "path": "nexus/environments/kaggriculture/contract_tests/test_crop_lifecycle.py",
+    "functions": [
+      "make_crop_state",
+      "make_context",
+      "test_crop_with_yield_is_not_harvestable_before_first_harvest_day",
+      "test_crop_becomes_harvestable_at_first_harvest_day"
+    ],
+    "imports": [
+      "nexus.core.decision.context",
+      "nexus.core.state"
+    ]
+  },
+  {
+    "path": "nexus/environments/kaggriculture/contract_tests/test_market_timing.py",
+    "functions": [
+      "test_market_purchase_is_not_available_to_farmer_in_same_step",
+      "test_purchased_seed_can_be_used_on_following_step"
+    ],
+    "imports": [
+      "nexus.environments.kaggriculture.environment"
+    ]
+  },
+  {
+    "path": "nexus/environments/kaggriculture/contract_tests/test_coordinates.py",
+    "functions": [
+      "make_observation",
+      "test_farmer_position_preserves_x_y_order",
+      "test_crop_tile_coordinates_map_row_y_and_col_x"
+    ],
+    "imports": [
+      "nexus.core.state"
+    ]
+  },
+  {
+    "path": "nexus/environments/kaggriculture/contract_tests/__init__.py",
+    "functions": [],
+    "imports": []
+  }
+]

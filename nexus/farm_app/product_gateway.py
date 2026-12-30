@@ -1,0 +1,109 @@
+"""Additive local product gateway over verified protected services; never internet-bind."""
+import argparse
+import json
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+from urllib.parse import urlparse, parse_qs
+from nexus.farm_app import authenticated_workspace, local_accounts, product_pages
+from nexus.farm_app import scoped_access as access, workspace_access
+from nexus.farm_app.product_registry import registry
+
+ASSETS=Path(__file__).with_name('product_assets')
+FILES={'design.css':'text/css; charset=utf-8','product.js':'text/javascript; charset=utf-8',
+       'farm-hero.webp':'image/webp','farm-hero-small.webp':'image/webp','favicon.svg':'image/svg+xml'}
+CSP="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
+
+
+def make_handler(database):
+    parent=authenticated_workspace.make_handler(database)
+    class Handler(parent):
+        def respond(self,status,body,cookie=None):
+            raw=body if isinstance(body,bytes) else json.dumps(body,ensure_ascii=False).encode()
+            if isinstance(body,bytes) and b'<html' in body[:100].lower() and not b'class="site-header"' in body:
+                # Add navigation only; preserve each working legacy form and script ID.
+                nav=b'<nav class="legacy-shell" aria-label="NEXUS workspace"><a href="/app">NEXUS workspace</a><a href="/workspace">Farm operations</a><a href="/protected-seasons">Crop seasons</a><a href="/field-inspections">Inspections</a><a href="/features">All features</a><a href="/help">Help</a><a href="/account">Account and recovery</a></nav>'
+                raw=raw.replace(b'href="/">Account and notes',b'href="/account">Account and notes')
+                raw=raw.replace(b'<h1',nav+b'<h1',1)
+                raw=raw.replace(b'<style>',b'<link rel="stylesheet" href="/product-assets/design.css"><meta name="robots" content="noindex,nofollow"><style>',1)
+            self.send_response(status)
+            self.send_header('Content-Type','text/html; charset=utf-8' if isinstance(body,bytes) else 'application/json; charset=utf-8')
+            self.send_header('Content-Length',str(len(raw)))
+            self.send_header('Cache-Control','no-store')
+            self.send_header('Content-Security-Policy',CSP)
+            self.send_header('X-Content-Type-Options','nosniff')
+            self.send_header('Referrer-Policy','no-referrer')
+            self.send_header('Permissions-Policy','camera=(), microphone=(), geolocation=()')
+            if cookie:self.send_header('Set-Cookie',cookie)
+            self.end_headers();self.wfile.write(raw)
+
+        def do_GET(self):
+            if not self.valid_host():return self.respond(403,{'error':'Use the local host and port'})
+            parsed=urlparse(self.path)
+            try:
+                q=parse_qs(parsed.query,keep_blank_values=True)
+                if any(len(v)!=1 for v in q.values()):raise ValueError('Use one value per filter')
+                query={k:v[0] for k,v in q.items()}
+                if parsed.path.startswith('/product-assets/'):
+                    name=parsed.path.removeprefix('/product-assets/')
+                    if name not in FILES:return self.respond(404,{'error':'Asset unavailable'})
+                    raw=(ASSETS/name).read_bytes();self.send_response(200)
+                    self.send_header('Content-Type',FILES[name]);self.send_header('Content-Length',str(len(raw)))
+                    self.send_header('Cache-Control','public, max-age=300');self.send_header('X-Content-Type-Options','nosniff')
+                    self.send_header('Content-Security-Policy',CSP);self.end_headers();self.wfile.write(raw);return
+                if parsed.path=='/healthz':return self.respond(200,{'status':'ok','mode':'local-development','release':'nexus-transformation-foundation-v1'})
+                if parsed.path=='/robots.txt':
+                    raw=b'User-agent: *\nDisallow: /\n';self.send_response(200);self.send_header('Content-Type','text/plain');self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw);return
+                if parsed.path=='/api/features':return self.respond(200,registry())
+                if parsed.path=='/':return self.respond(200,product_pages.home())
+                if parsed.path=='/signin':return self.respond(200,product_pages.signin())
+                if parsed.path=='/features':
+                    if set(query)-{'q','category','status','offset'}:raise ValueError('Unknown filter')
+                    if len(query.get('offset','0'))>8:raise ValueError('Offset too large')
+                    return self.respond(200,product_pages.directory(query))
+                if parsed.path.startswith('/features/'):
+                    raw=product_pages.detail(parsed.path.removeprefix('/features/'))
+                    return self.respond(200,raw) if raw else self.respond(404,{'error':'Capability not found'})
+                if parsed.path.startswith('/farming/'):
+                    raw=product_pages.farming(parsed.path.removeprefix('/farming/'))
+                    return self.respond(200,raw) if raw else self.respond(404,{'error':'Environment not found'})
+                if parsed.path in ('/help','/help-centre'):
+                    if set(query)-{'q'}:raise ValueError('Unknown help filter')
+                    return self.respond(200,product_pages.help_page(query))
+                if parsed.path=='/app':
+                    workspace_access.read(database,self.token())
+                    return self.respond(200,product_pages.app())
+                if parsed.path=='/account':
+                    previous=self.path
+                    try:self.path='/';return super().do_GET()
+                    finally:self.path=previous
+                raw=product_pages.article(parsed.path.removeprefix('/'))
+                if raw:return self.respond(200,raw)
+                return super().do_GET()
+            except access.AccessError as error:
+                if parsed.path=='/app' and error.status==401:
+                    self.send_response(303);self.send_header('Location','/signin');self.send_header('Cache-Control','no-store');self.send_header('Content-Length','0');self.end_headers();return
+                return self.respond(error.status,{'error':str(error)})
+            except (ValueError,TypeError,OverflowError):return self.respond(400,{'error':'Check the selected filters and try again'})
+            except sqlite3.Error:return self.respond(503,{'error':'Records temporarily unavailable. Retry or contact your operator.'})
+    return Handler
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--database',required=True)
+    parser.add_argument('--port',type=int,default=8080)
+    args=parser.parse_args()
+    if not 1<=args.port<=65535:parser.error('Choose a port from 1 to 65535')
+    path=Path(args.database).expanduser().resolve()
+    try:
+        with closing(local_accounts.connect(path)):pass
+        registry()
+        server=authenticated_workspace.AuthenticatedServer(('127.0.0.1',args.port),make_handler(path))
+    except (ValueError,OSError,sqlite3.Error) as error:parser.exit(1,f'Gateway cannot start: {error}\n')
+    print(f'NEXUS local product gateway: http://127.0.0.1:{args.port}\nLocal development only; selected database: {path}',flush=True)
+    try:server.serve_forever()
+    except KeyboardInterrupt:pass
+    finally:server.server_close()
+
+if __name__=='__main__':main()

@@ -1,3 +1,17 @@
+# NEXUS Intelligent Farm — transformation checkpoint
+
+A preserved, tested local product foundation is on branch `transform/unified-pilot-2026-12-30`. It adds a shared product design, 260-capability directory, searchable Help and a single local gateway over verified protected crop workflows. The later local v1.1.0 release still needs source reconciliation; no public interactive cloud pilot is claimed.
+
+- [Current audit and implementation priorities](docs/transformation/AUDIT.md)
+- [Local launch, access routes and rollback](docs/transformation/RUNBOOK.md)
+- [Executed tests and limitations](docs/transformation/TESTING.md)
+- [Feature inventory](docs/transformation/feature-inventory.csv)
+- [Design and image provenance](docs/transformation/DESIGN.md)
+
+The earlier brief below is retained as historical context.
+
+---
+
 # NEXUS — MVP PRODUCT BRIEF
 
 ## Local farm workspace — November 2026
@@ -18,10 +32,12 @@ After starting the command above, open these addresses **on the same computer wh
 
 These are local-only addresses, not public website links. The local workspace uses Python's standard library; the simulation has separate dependencies.
 
+- [150-upgrade roadmap and current audit](docs/development/ROADMAP.md)
+- [Safe saving and troubleshooting](docs/RELIABILITY_GUIDE.md)
 - [Local workspace setup, data boundaries and testing](docs/FARM_WORKSPACE.md)
 - [Produce & Market release: 50 capabilities](docs/releases/produce-market-2026-11-01.md)
-- 89 workflow guides with field explanations and fictional examples.
-- 425 farm-workspace tests passed in the release environment; simulation results below are a separate historical baseline.
+- 90 workflow guides with field explanations and fictional examples.
+- 454 farm-workspace tests passed in the first reliability batch; simulation results below are a separate historical baseline.
 - No databases, audio, exports or model weights are included. Speech/chatbot expansion remains deferred.
 
 Built by [Yaqini & Duniya Technology](https://yd.ydtech.workers.dev).
@@ -367,3 +383,17 @@ NEXUS aims to become an intelligent operating layer for agriculture:
 **Developer:** Inda Obanyi · AI/ML Engineer & Software Developer · Founder, Yaqini & Duniya Technology  
 **[Portfolio](https://indaobanyi.vercel.app)** · **[LinkedIn](https://www.linkedin.com/in/inda-obanyi-8886553a6/)** · **[GitHub](https://github.com/Inda-Obanyi)**
 
+
+Storage and account foundations: [deployment controls guide](docs/DEPLOYMENT_CONTROLS.md). The separate narrow account pilot enforces its own farm scope; grants do not yet protect the full Operations workspace; shared hosting remains deferred.
+
+Account administration and recovery: [operator guide](docs/security/ACCOUNT_GUIDE.md), [account audit](docs/security/ACCOUNT_AUDIT.md), and [15-item phase tracker](docs/security/phase-tracker.json). Farm ownership does not automatically grant platform administration.
+
+Protected core workspace integration: [authenticated launcher and permission guide](docs/security/AUTHENTICATED_CORE.md). Start with `python -m nexus.farm_app.operations --authenticated --database nexus-farm.sqlite3 --port 8080`. Unsupported legacy sections remain unavailable in that mode; default Operations remains local single-user. No shared hosting readiness is claimed.
+
+### Baseline and protected inspections
+
+See [batch 1 evidence and local acceptance guide](docs/development/BATCH-01.md) and [150-item status register](docs/development/master-upgrades.json). New authenticated inspection routes reuse existing append-only validation. Keep local. See [inspection reliability and demo verification](docs/development/INSPECTION-RELIABILITY.md) for the newer draft and retry workflow.
+
+[Mobile inspection history and isolated recovery drill](docs/development/INSPECTION-HISTORY-RECOVERY.md)
+
+[Protected crop seasons and observation context](docs/development/PROTECTED-CROP-SEASONS.md)
