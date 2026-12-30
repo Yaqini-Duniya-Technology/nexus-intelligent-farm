@@ -51,3 +51,7 @@ Keep the previous source checkout and checked SQLite backup. This checkpoint add
 ## Browser acceptance
 
 `python -m nexus.farm_app.smoke_product_browser` uses a disposable synthetic fixture. It needs Node, Playwright and a working Chromium executable. Set `NEXUS_CHROMIUM` to the trusted installed executable when needed. This environment's Chromium wrapper points to a missing executable, so browser acceptance did not execute successfully. The cloud browser also could not reach this machine's loopback server. No visual/mobile pass is claimed. Screenshots are optional internal test outputs, not tracked source.
+
+## Protected resources continuation
+
+Release `nexus-protected-resources-v1` adds `/protected-resources` and `/api/protected-resources` to the local gateway. Twelve existing core resource workflows are now integrated with farm permissions, append-only history and actual/test separation. No new schema migration is required. Read [PROTECTED-RESOURCES.md](PROTECTED-RESOURCES.md) before entry; logistics, Evidence Studio and Produce & Market remain separately gated.

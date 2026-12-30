@@ -1,7 +1,8 @@
 # NEXUS Intelligent Farm — transformation checkpoint
 
-A preserved, tested local product foundation is on branch `transform/unified-pilot-2026-12-30`. It adds a shared product design, 260-capability directory, searchable Help and a single local gateway over verified protected crop workflows. The later local v1.1.0 release still needs source reconciliation; no public interactive cloud pilot is claimed.
+A preserved, tested local product foundation is on branch `transform/unified-pilot-2026-12-30`. It adds a shared product design, 260-capability directory, searchable Help and a single local gateway over verified protected crop workflows. Twelve core resource workflows are now integrated with farm permissions and preserved correction history. The later local v1.1.0 release still needs source reconciliation; no public interactive cloud pilot is claimed.
 
+- [Protected farm resources continuation](docs/transformation/PROTECTED-RESOURCES.md)
 - [Current audit and implementation priorities](docs/transformation/AUDIT.md)
 - [Local launch, access routes and rollback](docs/transformation/RUNBOOK.md)
 - [Executed tests and limitations](docs/transformation/TESTING.md)

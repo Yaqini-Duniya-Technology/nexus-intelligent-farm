@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const fixture=JSON.parse(process.env.NEXUS_BROWSER_FIXTURE);
 (async()=>{
- const browser=await chromium.launch({executablePath:process.env.NEXUS_CHROMIUM||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+ const browser=await chromium.launch({executablePath:process.env.NEXUS_CHROMIUM||undefined,headless:true,args:['--no-sandbox']});
  try{
   const context=await browser.newContext({viewport:{width:1440,height:1000}});
   const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -25,6 +25,25 @@ const fixture=JSON.parse(process.env.NEXUS_BROWSER_FIXTURE);
   await page.locator('#note').fill('DEMO browser observation. Cause unknown.');await page.getByRole('button',{name:'Save observation and review task',exact:true}).click();
   await page.waitForFunction(()=>document.getElementById('observations').textContent.includes('DEMO browser observation.'));
   await page.goto(fixture.base+'/app');await page.getByLabel('Current farm').selectOption('1');await page.waitForFunction(()=>document.getElementById('observation-count').textContent==='1');
+  await page.getByRole('link',{name:'Supplies & resources',exact:true}).click();
+  await page.locator('#resource-farm').selectOption('1');await page.locator('#resource-editor').waitFor({state:'visible'});
+  await page.locator('#resource-source').selectOption('test');
+  await page.waitForFunction(()=>document.getElementById('resource-scope').textContent.startsWith('Test records only'));
+  await page.locator('#entry-field').selectOption('1');await page.locator('#resource-value-name').fill('DEMO browser sacks');
+  await page.locator('#resource-value-unit').selectOption('piece');await page.locator('#resource-value-minimum').fill('2');
+  await page.locator('#resource-value-storage').fill('DEMO store');await page.locator('#resource-value-notes').fill('DEMO browser fixture only');
+  await page.locator('#entry-reason').fill('DEMO browser inventory test');await page.locator('#resource-save').click();
+  await page.waitForFunction(()=>document.getElementById('resource-records').textContent.includes('DEMO browser sacks'));
+  await page.locator('#entry-kind').selectOption('movement');await page.locator('#entry-field').selectOption('1');
+  await page.locator('#resource-value-supply_id').selectOption({index:1});await page.locator('#resource-value-direction').selectOption('receipt');
+  await page.locator('#resource-value-quantity').fill('5');await page.locator('#resource-value-occurred_at').fill('2020-01-01T12:00:00');
+  await page.locator('#resource-value-reference').fill('DEMO browser receipt');await page.locator('#resource-value-notes').fill('DEMO counted five pieces');
+  await page.locator('#entry-reason').fill('DEMO browser receipt test');await page.locator('#resource-save').click();
+  await page.waitForFunction(()=>document.getElementById('resource-balances').textContent.includes('5 piece'));
+  await page.locator('#resource-source').selectOption('actual');
+  await page.waitForFunction(()=>document.getElementById('resource-scope').textContent.startsWith('Actual records only'));
+  assert.equal(await page.locator('.resource-record').count(),0,'Test records must not appear in Actual');
+  await page.goto(fixture.base+'/app');
   await page.getByRole('button',{name:'Sign out',exact:true}).click();await page.waitForURL('**/signin');
   const privateResult=await context.request.get(fixture.base+'/api/workspace');assert.equal(privateResult.status(),401);
   for(const width of [360,390,768]){
@@ -35,7 +54,7 @@ const fixture=JSON.parse(process.env.NEXUS_BROWSER_FIXTURE);
   }
   await page.setViewportSize({width:390,height:844});await page.goto(fixture.base);
   if(process.env.NEXUS_SCREENSHOT_DIRECTORY)await page.screenshot({path:process.env.NEXUS_SCREENSHOT_DIRECTORY+'/nexus-mobile.png',fullPage:true});
-  assert.deepEqual(errors,[]);console.log('Browser acceptance passed: public directory, feature previews, login, scoped observation persistence, logout, keyboard skip link, images, 360/390/768 px layouts.');
+  assert.deepEqual(errors,[]);console.log('Browser acceptance passed: directory, previews, login, observation persistence, resource catalogue/receipt and Actual/Test separation, logout, skip link, images, 360/390/768 px public layouts.');
   await context.close();
  }finally{await browser.close();}
 })().catch(error=>{console.error(error.message);process.exitCode=1;});

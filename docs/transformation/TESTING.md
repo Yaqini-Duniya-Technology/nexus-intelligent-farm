@@ -26,3 +26,13 @@ The final suite count is the original 510 plus five new gateway test cases. Earl
 The gateway does not enable unscoped legacy modules. Existing tests cover backup/recovery and access-control primitives on fixtures; this does not certify target-cloud disaster recovery or full legal compliance. The incomplete adviser v1.1.0 package is excluded from availability claims.
 
 Additional executed checks: the preserved combined legacy route smoke test passed; `git diff --check` passed; new browser test script JavaScript syntax passed. A narrow source scan found no matches for AWS access-key IDs, PEM private-key headers, GitHub token patterns or credential-bearing PostgreSQL URLs. This is a limited pattern check, not a comprehensive secret or dependency vulnerability audit.
+
+## Continuation — protected resource workflows
+
+The previous 515-test baseline was rerun successfully before this batch (38.360 seconds). After integrating twelve resource workflows, the complete workspace suite executed **535 tests, all passed, in 53.444 seconds**. Twenty new test cases cover permissions, farm/field/reference isolation, all twelve workflow saves, consent and completion rules, actual/test separation, correction history, retry/concurrent duplicate handling, stale versions, stock rollback, audit atomicity, 103-record pagination, corruption boundaries and real-HTTP integration.
+
+The separate 65-route legacy smoke test passed again. New resource JavaScript syntax and pure helper tests passed: reference/source selection, exact decimal-string retention, optional unknown values and unchanged historical timestamp precision. Python compilation, release-version command and whitespace checks passed. The inventory generator now uses explicit LF line endings for reproducible output across operating systems.
+
+The shared CSS now explicitly honours the hidden attribute so role-limited controls and absent pagination buttons stay hidden. Resource save confirmation is retained even if the subsequent refresh fails; a successful correction cannot accidentally be resubmitted as a new record because the old form is cleared after a confirmed save. Actual/Test source follows the selected view, keeping reference lists and saved records consistent.
+
+Real-browser/mobile/assistive-technology acceptance remains unverified in this environment. The new GitHub Actions product-browser job exercises synthetic catalogue/receipt entries and source separation alongside existing product journeys; configuring it is not a passing CI result. No internet-facing tenancy, load or deployment verification has been performed by this batch.

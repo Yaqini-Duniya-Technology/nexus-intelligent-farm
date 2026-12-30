@@ -59,9 +59,19 @@ def normalize(kind,data,validate_time=True):
     return market.normalize(kind,logistics.normalize(kind,values),check_time=validate_time)
 
 
-def load(db):
+def load(db, *, farm_id=None):
+    """Load one farm's ledger when scoped; the caller must authorise the farm.
+
+    The legacy default is retained for the single-user application. Protected
+    callers never load other farms and then filter the returned Python values.
+    """
     entries=[];latest={};by_id={}
-    for raw in db.execute('SELECT * FROM resource_entries ORDER BY id'):
+    if farm_id is None:
+        rows=db.execute('SELECT * FROM resource_entries ORDER BY id')
+    else:
+        positive(farm_id,'farm ID')
+        rows=db.execute('SELECT r.* FROM resource_entries r JOIN fields f ON f.id=r.field_id WHERE f.farm_id=? ORDER BY r.id',(farm_id,))
+    for raw in rows:
         row=dict(raw)
         try:p=json.loads(row['payload'])
         except (ValueError,TypeError):raise ValueError('Resource payload is corrupt') from None
@@ -117,7 +127,7 @@ def validate_links(current):
     return {'supplies':strings(supplies.values()),'budgets':strings(budgets.values()),'labor_costs':{str(k):None if v is None else format(v,'f') for k,v in labor.items()}}
 
 
-def save(store,data):
+def save(store,data, *, farm_id=None):
     kind=data.get('kind');fid=positive(data.get('field_id'),'field ID');source=data.get('source')
     if source not in ('actual','test'):raise ValueError('Choose actual or test source')
     actor=word(data.get('reporter'),'reporter / role',200);reason=word(data.get('reason'),'entry / correction reason')
@@ -129,8 +139,13 @@ def save(store,data):
     request_hash=digest({'kind':kind,'field_id':fid,'source':source,'reporter':actor,'reason':reason,'values':values,'record_id':root,'base_id':base})
     with store.connect() as db:
         db.execute('BEGIN IMMEDIATE')
-        if db.execute('SELECT id FROM fields WHERE id=?',(fid,)).fetchone() is None:raise ValueError('Field not found')
-        entries,current=load(db)
+        if farm_id is not None:
+            positive(farm_id,'farm ID')
+            field=db.execute('SELECT id FROM fields WHERE id=? AND farm_id=?',(fid,farm_id)).fetchone()
+        else:
+            field=db.execute('SELECT id FROM fields WHERE id=?',(fid,)).fetchone()
+        if field is None:raise ValueError('Field not found')
+        entries,current=load(db,farm_id=farm_id)
         same=next((e for e in entries if e['payload'].get('request_sha256')==request_hash),None)
         if same:return {'id':same['id'],'record_id':same['record_id'],'reused':True}
         old=current.get(root) if root else None
@@ -143,7 +158,7 @@ def save(store,data):
         captures=logistics.freeze(db,current,kind,fid,source,values)|market.freeze(db,current,kind,fid,source,values)
         payload={'captures':captures,'version':'field-resource-v1','kind':kind,'field_id':fid,'source':source,'root_id':root,'previous_id':base,'previous_sha256':old['content_sha256'] if old else None,'reporter':actor,'reason':reason,'values':values,'request_sha256':request_hash}
         cursor=db.execute('INSERT INTO resource_entries(root_id,previous_id,kind,field_id,recorded_at,content_sha256,payload) VALUES(?,?,?,?,?,?,?)',(root,base,kind,fid,datetime.now(timezone.utc).isoformat(),digest(payload),canonical(payload)))
-        _,projected=load(db);validate_links(projected);market.commitment_guard(projected,kind,values,old)
+        _,projected=load(db,farm_id=farm_id);validate_links(projected);market.commitment_guard(projected,kind,values,old)
         return {'id':cursor.lastrowid,'record_id':root or cursor.lastrowid,'reused':False}
 
 

@@ -5,12 +5,13 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
-from nexus.farm_app import authenticated_workspace, local_accounts, product_pages
+from nexus.farm_app import authenticated_workspace, local_accounts, product_pages, protected_resources, request_inputs
 from nexus.farm_app import scoped_access as access, workspace_access
 from nexus.farm_app.product_registry import registry
 
 ASSETS=Path(__file__).with_name('product_assets')
-FILES={'design.css':'text/css; charset=utf-8','product.js':'text/javascript; charset=utf-8',
+RELEASE='nexus-protected-resources-v1'
+FILES={'design.css':'text/css; charset=utf-8','product.js':'text/javascript; charset=utf-8','resources.js':'text/javascript; charset=utf-8',
        'farm-hero.webp':'image/webp','farm-hero-small.webp':'image/webp','favicon.svg':'image/svg+xml'}
 CSP="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
 
@@ -22,7 +23,7 @@ def make_handler(database):
             raw=body if isinstance(body,bytes) else json.dumps(body,ensure_ascii=False).encode()
             if isinstance(body,bytes) and b'<html' in body[:100].lower() and not b'class="site-header"' in body:
                 # Add navigation only; preserve each working legacy form and script ID.
-                nav=b'<nav class="legacy-shell" aria-label="NEXUS workspace"><a href="/app">NEXUS workspace</a><a href="/workspace">Farm operations</a><a href="/protected-seasons">Crop seasons</a><a href="/field-inspections">Inspections</a><a href="/features">All features</a><a href="/help">Help</a><a href="/account">Account and recovery</a></nav>'
+                nav=b'<nav class="legacy-shell" aria-label="NEXUS workspace"><a href="/app">NEXUS workspace</a><a href="/workspace">Farm operations</a><a href="/protected-seasons">Crop seasons</a><a href="/field-inspections">Inspections</a><a href="/protected-resources">Farm resources</a><a href="/features">All features</a><a href="/help">Help</a><a href="/account">Account and recovery</a></nav>'
                 raw=raw.replace(b'href="/">Account and notes',b'href="/account">Account and notes')
                 raw=raw.replace(b'<h1',nav+b'<h1',1)
                 raw=raw.replace(b'<style>',b'<link rel="stylesheet" href="/product-assets/design.css"><meta name="robots" content="noindex,nofollow"><style>',1)
@@ -51,10 +52,24 @@ def make_handler(database):
                     self.send_header('Content-Type',FILES[name]);self.send_header('Content-Length',str(len(raw)))
                     self.send_header('Cache-Control','public, max-age=300');self.send_header('X-Content-Type-Options','nosniff')
                     self.send_header('Content-Security-Policy',CSP);self.end_headers();self.wfile.write(raw);return
-                if parsed.path=='/healthz':return self.respond(200,{'status':'ok','mode':'local-development','release':'nexus-transformation-foundation-v1'})
+                if parsed.path=='/healthz':return self.respond(200,{'status':'ok','mode':'local-development','release':RELEASE})
                 if parsed.path=='/robots.txt':
                     raw=b'User-agent: *\nDisallow: /\n';self.send_response(200);self.send_header('Content-Type','text/plain');self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw);return
                 if parsed.path=='/api/features':return self.respond(200,registry())
+                if parsed.path=='/api/protected-resources':
+                    if set(query)-{'farm_id','field_id','source','kind','history','offset'}:raise ValueError('Unknown resource filter')
+                    def number(key,default=None):
+                        value=query.get(key)
+                        if value is None:return default
+                        if not value.isascii() or not value.isdigit() or len(value)>9:raise ValueError('Invalid resource identifier')
+                        return int(value)
+                    if query.get('history','false') not in ('true','false'):raise ValueError('Invalid history filter')
+                    return self.respond(200,protected_resources.read(database,self.token(),number('farm_id'),
+                        field_id=number('field_id'),source=query.get('source','actual'),kind=query.get('kind',''),
+                        history=query.get('history','false')=='true',offset=number('offset',0)))
+                if parsed.path=='/protected-resources':
+                    workspace_access.read(database,self.token())
+                    return self.respond(200,product_pages.resource_workspace())
                 if parsed.path=='/':return self.respond(200,product_pages.home())
                 if parsed.path=='/signin':return self.respond(200,product_pages.signin())
                 if parsed.path=='/features':
@@ -81,16 +96,35 @@ def make_handler(database):
                 if raw:return self.respond(200,raw)
                 return super().do_GET()
             except access.AccessError as error:
-                if parsed.path=='/app' and error.status==401:
+                if parsed.path in ('/app','/protected-resources') and error.status==401:
                     self.send_response(303);self.send_header('Location','/signin');self.send_header('Cache-Control','no-store');self.send_header('Content-Length','0');self.end_headers();return
                 return self.respond(error.status,{'error':str(error)})
             except (ValueError,TypeError,OverflowError):return self.respond(400,{'error':'Check the selected filters and try again'})
             except sqlite3.Error:return self.respond(503,{'error':'Records temporarily unavailable. Retry or contact your operator.'})
+
+        def do_POST(self):
+            parsed=urlparse(self.path)
+            if parsed.path!='/api/protected-resources':return super().do_POST()
+            if not self.valid_host() or self.headers.get_all('Origin',[])!=['http://'+self.headers.get('Host','')]:
+                return self.respond(403,{'error':'Matching local Origin required'})
+            try:
+                if parsed.query:raise ValueError('Do not use query parameters when saving')
+                if len(self.headers.get_all('X-Nexus-CSRF',[]))>1:raise access.AccessError('Refresh before saving')
+                data=request_inputs.parse_object(request_inputs.read_request(self))
+                return self.respond(200,protected_resources.save(database,self.token(),self.headers.get('X-Nexus-CSRF'),data))
+            except access.AccessError as error:return self.respond(error.status,{'error':str(error)})
+            except protected_resources.ResourceConflict as error:return self.respond(409,{'error':str(error)})
+            except request_inputs.RequestError as error:
+                self.close_connection=True
+                return self.respond(error.status,{'error':str(error)})
+            except (ValueError,TypeError,OverflowError) as error:return self.respond(400,{'error':str(error)})
+            except sqlite3.Error:return self.respond(503,{'error':'Could not save. Check stored records before retrying.'})
     return Handler
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--version',action='version',version=RELEASE)
     parser.add_argument('--database',required=True)
     parser.add_argument('--port',type=int,default=8080)
     args=parser.parse_args()

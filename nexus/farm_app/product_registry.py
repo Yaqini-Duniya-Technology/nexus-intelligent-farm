@@ -4,7 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 
 STATUSES = {'Available','Available — Pilot','In Development','Upcoming','Experimental','Restricted'}
-PROTECTED_ROUTES = {'/workspace','/field-inspections','/protected-seasons','/admin','/signin'}
+PROTECTED_ROUTES = {'/workspace','/field-inspections','/protected-seasons','/protected-resources','/admin','/signin'}
 
 @lru_cache(maxsize=1)
 def registry():

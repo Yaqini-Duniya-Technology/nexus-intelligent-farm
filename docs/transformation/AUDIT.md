@@ -77,3 +77,7 @@ After the user confirmed the Nexus workspace, read-only connector inspection fou
 | `nexus-ydtech-demo` | Static site publishing `demo` from the same branch, auto-deploy on commits | A second showcase surface, not a durable authenticated farm application |
 
 The showcase's latest listed deployment was live at commit `1e5018a`. Neither service has been reconfigured or redeployed by this work. No health-check path is configured on the web showcase. The service's free plan is verified, but no broader account billing estimate is asserted. A transformation branch push alone will not update either service because both track the existing showcase branch.
+
+## Continuation: protected core resource integration
+
+A fresh source/branch and saved-file check found no newer authoritative v1.1.0 dependencies. Independent integration proceeded using the verified existing resource ledger: twelve core workflows now have a protected gateway, SQL-scoped reads, transactional writes, reference permissions, retry protection, correction history and source separation. The feature registry marks these specific workflows Available — Pilot, with browser acceptance explicitly pending. This supersedes their earlier Requires Integration classification; it does not enable every legacy resource/logistics/market workflow. See PROTECTED-RESOURCES.md for scope and data preservation evidence.

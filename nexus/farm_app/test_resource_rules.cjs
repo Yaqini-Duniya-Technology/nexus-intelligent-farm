@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict');
+const rules=require('./product_assets/resources.js');
+const rows=[{kind:'supply',field_id:1,payload:{source:'actual'}},{kind:'supply',field_id:2,payload:{source:'actual'}},{kind:'supply',field_id:1,payload:{source:'test'}},{kind:'equipment',field_id:1,payload:{source:'actual'}}];
+assert.deepEqual(rules.references(rows,'supply','1','actual'),[rows[0]]);
+assert.deepEqual(rules.references(rows,'supply','1','test'),[rows[2]]);
+assert.deepEqual(rules.references(rows,'equipment','1','actual'),[rows[3]]);
+assert.deepEqual(rules.references(rows,'supply','3','actual'),[]);
+const spec={fields:[{key:'supply_id',type:'reference'},{key:'quantity',type:'signed_quantity'},{key:'note',type:'textarea'},{key:'at',type:'datetime'},{key:'minimum',type:'quantity'}]};
+assert.deepEqual(rules.payload(spec,{supply_id:'42',quantity:'0.001',note:'DEMO',at:'2026-01-01T12:00:00Z',minimum:''}),{supply_id:42,quantity:'0.001',note:'DEMO',at:'2026-01-01T12:00:00.000Z',minimum:null});
+const original='2020-01-01T12:30:45.123456+00:00';
+assert.equal(rules.payload({fields:[{key:'at',type:'datetime'}]},{at:rules.localInput(original)},{at:original}).at,original,'An untouched historical timestamp must retain original precision');
+assert.equal(rules.timestamp(''),null);assert.throws(()=>rules.timestamp('not a date'));
+assert.equal(rules.localInput('invalid'),'');
+console.log('Resource reference separation, exact decimal strings, optional values and timestamp preservation passed.');

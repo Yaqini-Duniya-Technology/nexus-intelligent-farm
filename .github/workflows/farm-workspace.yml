@@ -100,12 +100,32 @@ jobs:
         with:
           python-version: '3.13'
       - name: Verify product gateway and protected record isolation
-        run: python -m unittest nexus.farm_app.test_product_gateway -v
+        run: python -m unittest nexus.farm_app.test_product_gateway nexus.farm_app.test_protected_resources -v
       - name: Check product JavaScript
         run: |
           node --check nexus/farm_app/product_assets/product.js
+          node --check nexus/farm_app/product_assets/resources.js
           node --check nexus/farm_app/smoke_product_browser.cjs
+          node nexus/farm_app/test_resource_rules.cjs
       - name: Verify generated capability inventory remains current
         run: |
           python tools/build_feature_inventory.py
           git diff --exit-code -- docs/transformation/feature-inventory.csv
+
+  product-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/nexus-browser" --no-audit --no-fund playwright@1.62.1
+          "$RUNNER_TEMP/nexus-browser/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+      - name: Verify product and resource workflows using synthetic records
+        run: NODE_PATH="$RUNNER_TEMP/nexus-browser/node_modules" python -m nexus.farm_app.smoke_product_browser

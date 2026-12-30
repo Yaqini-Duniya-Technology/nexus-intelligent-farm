@@ -11,3 +11,7 @@ The public shell provides skip navigation, semantic landmarks, label association
 The original PNG remains in the workspace generated-images directory. ImageMagick produced stripped WebP derivatives at 1680 and 800 px, respectively 244,358 and 81,916 bytes. The hero uses a responsive picture source, explicit dimensions and descriptive alternative text. The sign-in illustration uses the smaller asset. No additional image pack, real-farmer likeness permission or third-party license is asserted. Generate or license further crops, animal and feature images before claiming the complete imagery brief is delivered.
 
 The favicon is original project-authored SVG lettering. Pages display the exact company attribution, linked to https://yd.ydtech.workers.dev.
+
+## Protected resources
+
+A shared resource form renders the twelve reviewed server specifications. It uses text-only insertion for stored values, clear Actual/Test view separation, current/history labels, correction reasons, field/source-filtered references and explicit pagination. The source of a new entry follows the selected view. The hidden attribute takes precedence over component display styles. No new external asset, tracker or dependency was introduced.
