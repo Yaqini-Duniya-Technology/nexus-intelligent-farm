@@ -44,3 +44,11 @@ The local-browser limitation was resolved for automated acceptance by the projec
 The separate `inspection-browser` regression and `product-foundation` permission/registry jobs passed on that same functional commit. The first product-browser attempt failed on browser-canonical datetime input handling; the test input and unchanged historical timestamp normalisation were corrected, and the rerun passed. No failing browser result is represented as a pass.
 
 Remaining browser coverage includes role-specific resource correction journeys and the seven additional generic workflows beyond the catalogue/receipt journey. Full WCAG/assistive-technology review, physical Android, public HTTPS demo isolation, load and cloud recovery remain outstanding. Earlier statements that all browser acceptance was blocked describe the initial checkpoint; the specific CI journeys above are now verified.
+
+## Isolated public deployment gate and live verification
+
+The additive public adapter passed 547 local workspace tests (56.538 seconds), with 12 public-security tests executed against separate synthetic namespaces. The final public-security rerun passed after the logout-quota and explicit read-only connection safeguards. A local Gunicorn runtime smoke verified health, normal account sessions, scoped seeded records, secure cookie flags and logout.
+
+At functional commit `c6e7c4211eeaed54f0eef734863fb314035f50ee`, the hosted isolated-public-demo job passed 547 tests (67.520 seconds) plus its two-context browser gate. It verified owner/viewer separation, denied viewer/cross-farm/admin operations, actual resource persistence, 360/390/768 px layouts and logout. The first browser attempt found a default-form ordering bug introduced by WSGI JSON sorting; it was fixed rather than bypassed, and the passing source was deployed.
+
+Render deploy `dep-dcqm1fqvcj2c73a2tfig` reached live. External HTTPS checks then passed against https://nexus-ydtech-live-demo.onrender.com, including real disposable demo account sessions and stored records. An unauthenticated live browser loaded the site, started a fictional session and displayed its dashboard and stock/equipment records. See PUBLIC-DEMO.md for the addresses, infrastructure, exact release and remaining limits. These checks cover the bounded synthetic demo; they do not certify a genuine-data production pilot.

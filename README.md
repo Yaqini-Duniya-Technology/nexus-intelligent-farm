@@ -1,6 +1,16 @@
+# Live NEXUS public demonstration
+
+[Try the upgraded NEXUS demo](https://nexus-ydtech-live-demo.onrender.com/demo) · [Product website](https://nexus-ydtech-live-demo.onrender.com/)
+
+Choose Crop farmer or Reviewer and start an isolated fictional-data session. Verified crop workflows and twelve resource workflows operate against a separate temporary database for each visitor. No password is required. Do not enter real farmer information. The free service can take longer to start after being idle; temporary entries reset on expiry or restart.
+
+[Verified deployment and limits](docs/transformation/PUBLIC-DEMO.md). The loopback local gateway and existing showcase remain preserved.
+
+---
+
 # NEXUS Intelligent Farm — transformation checkpoint
 
-A preserved, tested local product foundation is on branch `transform/unified-pilot-2026-12-30`. It adds a shared product design, 260-capability directory, searchable Help and a single local gateway over verified protected crop workflows. Twelve core resource workflows are now integrated with farm permissions and preserved correction history. The later local v1.1.0 release still needs source reconciliation; no public interactive cloud pilot is claimed.
+A preserved, tested local product foundation is on branch `transform/unified-pilot-2026-12-30`. It adds a shared product design, 260-capability directory, searchable Help and a single local gateway over verified protected crop workflows. Twelve core resource workflows are now integrated with farm permissions and preserved correction history. The later local v1.1.0 release still needs source reconciliation; a genuine-data public pilot is not released.
 
 - [Protected farm resources continuation](docs/transformation/PROTECTED-RESOURCES.md)
 - [Current audit and implementation priorities](docs/transformation/AUDIT.md)

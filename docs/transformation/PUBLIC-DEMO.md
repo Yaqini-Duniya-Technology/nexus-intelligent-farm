@@ -38,3 +38,22 @@ Before handing out a URL, require local service/security tests, the synthetic tw
 ## Verification scope
 
 Tests cover independent databases, normal owner/viewer permissions, cross-session CSRF, cross-farm denial, admin/upload/legacy route denial, cookie attributes, Host/Origin enforcement, expiry, namespace cleanup, capacity/storage limits and controlled reset. Browser checks use two independent contexts and verify resource persistence and layout. Dependency auditing is limited to known advisories for the resolved public-demo requirements; it is not a penetration test or legal-compliance certification.
+
+## Verified live release — 30 December 2026
+
+- Website: https://nexus-ydtech-live-demo.onrender.com/
+- Direct demonstration entry: https://nexus-ydtech-live-demo.onrender.com/demo
+- Roadmap: https://nexus-ydtech-live-demo.onrender.com/roadmap
+- Help: https://nexus-ydtech-live-demo.onrender.com/help
+- Evaluator overview: https://nexus-ydtech-live-demo.onrender.com/evaluator
+- Account registration and genuine pilot application remain informational previews; this release creates only isolated, temporary demo sessions.
+
+Render service `srv-dcqm1favcj2c73a2temg`, free Python compute, Singapore; HTTP health `/healthz`; one Gunicorn worker and four threads. Deploy `dep-dcqm1fqvcj2c73a2tfig` reached **live** at functional commit `c6e7c4211eeaed54f0eef734863fb314035f50ee`. Auto-deploy is off. Existing Node/static showcase services were not reconfigured.
+
+The full 547-test local suite passed. The hosted public-demo gate reran 547 tests successfully and passed independent owner/viewer browser journeys in [GitHub run 52826845755](https://github.com/Yaqini-Duniya-Technology/nexus-intelligent-farm/actions/runs/52826845755). A WSGI JSON-key ordering issue caught by the first browser attempt was fixed before release; the passing commit is the one deployed.
+
+Production Gunicorn smoke passed before deployment. Independent post-live HTTPS verification confirmed public pages, health/release, cookie attributes, two separate visitor sessions, observation persistence, viewer/cross-farm/admin denial, recorded stock balance and logout/revocation. Live browser inspection confirmed the anonymous entry page, demo account workspace, two recorded fields, one observation/task and the resource workspace with twenty fictional sacks and equipment/maintenance records. Application error-log query returned no errors at that inspection.
+
+Known-advisory auditing of the resolved requirements-demo.txt dependency set reported no known vulnerabilities at this checkpoint. This is not a general penetration-test, field-model validation or legal-compliance claim. No paid compute, disk or managed database was provisioned. Render's free cold-start, ephemeral-storage and shared included-usage limitations apply.
+
+Visitors choose Crop farmer or Reviewer, confirm fictional-only use and select Start Live Demo. No privileged credentials are supplied or exposed. Do not enter real farm data into this disposable environment. Physical Android, assistive-technology, unintegrated Evidence Studio/logistics/market capabilities and the genuine supervised pilot remain separate development work.
