@@ -51,14 +51,17 @@ def demo_html(raw):
     else:
         nav='<nav class="legacy-shell" aria-label="Demo workspace"><a href="/app">Farm overview</a><a href="/workspace">Farm records</a><a href="/protected-seasons">Seasons</a><a href="/field-inspections">Inspections</a><a href="/protected-resources">Farm resources</a><a href="/help">Help</a><a href="/demo">Fresh demo</a></nav>'
         html=html.replace('<h1',banner+nav+'<h1',1)
-        html=html.replace('<style>','<link rel="stylesheet" href="/product-assets/design.css?v=20261231-records-1"><style>',1)
+        html=html.replace('<style>','<link rel="stylesheet" href="/product-assets/design.css?v=20261231-first-visit-1"><style>',1)
     style='<style>.demo-banner{padding:12px 24px;background:#fff3ce;border-bottom:1px solid #d4b56c;color:#463718;font:13px/1.6 system-ui}.demo-banner a{color:#294f35;font-weight:700;margin-left:12px}</style>'
     html=html.replace('</head>',style+'</head>',1) if '</head>' in html else html.replace('<style>',style+'<style>',1)
     return Response(html,content_type='text/html; charset=utf-8')
 
 
-def demo_entry():
+def demo_entry(role='owner'):
+    if role not in ('owner','viewer'):raise ValueError('Choose crop farmer or reviewer')
     body='''<section class="demo-welcome"><aside class="demo-scene"><img src="/product-assets/farm-hero.webp" width="1680" height="946" alt="Illustrative Nigerian farmers reviewing records beside crops"><div><p class="eyebrow">EXPLORE BEFORE YOU COMMIT</p><h1>A farm to explore.<br>A future to imagine.</h1><p>Try the working crop and resource tools. Discover the wider NEXUS vision at your own pace.</p><small>Original illustration. Not a NEXUS customer farm.</small></div></aside><div class="demo-panel"><p class="eyebrow">YOUR GUIDED FIRST STEP</p><h2>Welcome to your<br>NEXUS demo.</h2><p class="muted">A fictional maize and cassava farm is ready for you. Choose how you would like to explore.</p><form id="public-demo-start"><label>Choose your demo role<select id="demo-role"><option value="owner">Crop farmer — create and correct demo records</option><option value="viewer">Reviewer — read-only sample farm</option></select></label><div class="role-explainer"><strong>Crop farmer</strong><p>Record observations, explore inspections and seasons, and manage fictional farm resources.</p><strong>Reviewer</strong><p>Explore the same workflows with read-only permissions.</p></div><label class="consent-row"><input type="checkbox" id="demo-fictional" required><span>I will use fictional information only. I understand that these entries are temporary.</span></label><button type="submit">Start Live Demo →</button><p id="demo-message" role="status" aria-live="polite"></p></form><p class="demo-assurance">No email or password required · Separate session for each visitor</p><details class="demo-boundaries"><summary>What to expect and what is still coming</summary><p>Working workflows include fields, observations, human-review tasks, follow-ups, seasons, inspections and twelve resource workflows.</p><p>Entries expire after 20 minutes of inactivity, one hour, or a service restart. Free hosting can take longer to wake up. Use fictional information only.</p><p>Livestock, mixed-farm operations, commerce and finance remain previews. No real payments, uploads, external notifications or verified AI diagnoses are enabled. Genuine farmer pilots require a separate environment.</p></details><a class="section-link" href="/evaluator">Reviewing NEXUS for a programme? Start here →</a></div></section>'''
+    if role=='viewer':body=body.replace('<option value="viewer">','<option value="viewer" selected>')
+    body=body.replace('<p class="demo-assurance">','<p class="demo-guide-link"><a href="/getting-started">First visit? Follow the guided path →</a></p><p class="demo-assurance">')
     return demo_html(pages.page('Try Live Demo',body,'/demo',private=True,script='demo.js'))
 
 
@@ -177,7 +180,7 @@ def create_app(*,origin=None,manager=None,testing=False):
             if path in SCRIPTS:return Response((ROOT/SCRIPTS[path]).read_bytes(),content_type='text/javascript; charset=utf-8')
             if path=='/robots.txt':return Response('User-agent: *\nDisallow: /\n',content_type='text/plain')
             if path=='/':return demo_html(pages.home())
-            if path in ('/demo','/signin'):return demo_entry()
+            if path in ('/demo','/signin'):return demo_entry(query({'role'}).get('role','owner'))
             if path=='/features':return feature_directory(query({'q','category','status','offset'}))
             if path.startswith('/features/'):return feature_detail(path.removeprefix('/features/'))
             if path=='/api/features':return jsonify(public_registry())
@@ -186,7 +189,7 @@ def create_app(*,origin=None,manager=None,testing=False):
                 raw=pages.farming(path.removeprefix('/farming/'))
                 return demo_html(raw) if raw else (jsonify(error='Page not found'),404)
             if path=='/account':return redirect('/app',code=303)
-            public=pages.article(path.removeprefix('/'))
+            public=pages.article(path.removeprefix('/'),public=True)
             if public:return demo_html(public)
         if request.method=='POST' and path=='/api/demo/start':
             payload=data()
@@ -213,7 +216,7 @@ def create_app(*,origin=None,manager=None,testing=False):
                     workflows.read(database,token());return demo_html(pages.legacy_workspace((ROOT/PRIVATE_PAGES[path]).read_bytes(),path))
                 if path in ('/app','/protected-resources'):
                     workflows.read(database,token())
-                    return demo_html(pages.app() if path=='/app' else pages.resource_workspace())
+                    return demo_html(pages.app(demo_role=instance.role) if path=='/app' else pages.resource_workspace())
                 if path=='/api/protected-resources':
                     args=query({'farm_id','field_id','source','kind','history','offset'})
                     if args.get('history','false') not in ('true','false'):raise ValueError('Invalid history')

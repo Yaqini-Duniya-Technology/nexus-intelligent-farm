@@ -106,3 +106,14 @@ GitHub run [53009353538](https://github.com/Yaqini-Duniya-Technology/nexus-intel
 Live browser verification created a fictional crop session, selected its farm, entered a fictional note while omitting the field, observed the linked validation summary and retained text, selected the field, and saved. The refreshed stored list showed the observation and its new pending review task. Visual inspection confirmed the responsive two-column form and contextual helper text. No genuine farm records were accessed or changed.
 
 Coverage limits: live manual inspection focused on observation entry. Existing hosted journeys cover inspections/resources and layout; this phase is not a complete screen-reader, physical-device, or all-fields usability audit. Unsaved drafts remain page-memory only, not offline storage.
+
+
+## Guided first visit and evaluator review
+
+The first-visit guide provides five suggested steps through existing farm selection, observations, inspections/seasons, resources and readiness. A dedicated evaluator version explains the working demo and links to source documentation without claiming traction, validated AI outcomes or a complete real-data pilot. It supersedes the older static-showcase evaluator copy.
+
+Public guide calls to action preselect Crop farmer or read-only Reviewer on /demo?role=owner or viewer. GET requests do not create sessions, and unknown roles/parameters are rejected. Account creation still requires the visitor's fictional-only confirmation and existing POST /api/demo/start flow. The dashboard receives its guide mode from the server's existing demo instance, not a client-supplied privilege flag. Viewer guidance explicitly says records cannot be saved or corrected; backend permission enforcement is unchanged.
+
+A collapsed first-visit panel and navigation/footer links keep guidance discoverable. Steps are suggestions, not completion/progress claims. No records, task approvals or external messages are created by reading or following the guide links. There is no tracker, completion storage or new browser-storage dependency. Local gateway guidance uses approved-account instructions.
+
+Tests add guide/session-boundary checks, invalid-role handling and read-only denial. Browser journeys verify role preselection, reviewer instructions and four-viewport layouts of both guide pages while retaining real record and isolation checks. Rollback target: prior functional record-guidance release 13ec31e6daedb4087312da27cb48fe1493c059b1. No schema migration or paid infrastructure. Release evidence will be added after execution.

@@ -63,6 +63,19 @@ class PublicDemoTests(unittest.TestCase):
         self.assertIn(b'Restricted',self.get('/features?status=Restricted').data)
         self.assertEqual(self.get('/features?offset=-1').status_code,400)
 
+    def test_guided_entry_keeps_role_and_session_boundaries(self):
+        self.assertEqual(self.get('/getting-started').status_code,200)
+        self.assertIn(b'Explore as read-only reviewer',self.get('/evaluator').data)
+        self.assertIn(b'<option value="viewer" selected>',self.get('/demo?role=viewer').data)
+        self.assertEqual(len(self.manager.instances),0,'Reading a guide must not create a session')
+        self.assertEqual(self.get('/demo?role=admin').status_code,400)
+        self.assertEqual(self.get('/demo?role=viewer&unexpected=1').status_code,400)
+        csrf=self.start('viewer')
+        page=self.get('/app').data
+        self.assertIn(b'data-mode="viewer"',page)
+        self.assertIn(b'Your reviewer role cannot save or correct records',page)
+        self.assertEqual(self.observation(csrf).status_code,403)
+
     def test_two_visitors_have_distinct_databases_and_persistent_scoped_records(self):
         first_csrf=self.start();other=self.app.test_client();second_csrf=self.start(client=other)
         self.assertEqual(len(self.manager.instances),2)
