@@ -92,3 +92,12 @@ Local and hosted release suites each passed 548 tests; hosted product/inspection
 Functional release `ea95e7a4d3402781e0c391fd00bba0479aa4d4df` is live as Render deploy `dep-dcr9a8ou01pc7385uucg`. /getting-started now provides a suggested first farm workflow; /evaluator provides a review path, role-specific demo entry and technical documentation links. The dashboard has a collapsed first-visit introduction, including explicit read-only guidance for reviewers.
 
 549 local and hosted tests passed alongside product, inspection and public browser gates. Live visual inspection verified the evaluator guide and read-only role preselection. Opening a guide does not create a session, save farm records or mark tasks complete. Public visitor confirmation, session isolation and server-side role enforcement remain unchanged. Rollback source: prior functional record-guidance release 13ec31e6daedb4087312da27cb48fe1493c059b1. No migrations or paid infrastructure.
+
+
+## Ten coordinated design upgrades — verified release
+
+Functional source `5ca23c55e48ae1b9283511b89cba96df2eaee977` is live as deploy `dep-dcr9s3ajnfac739e8ovg` (31 December 2026, 18:25:51 UTC). It adds a stored-field identity overview, readable record cards, mobile bottom navigation, distinct record-status labels, original SVG icons, locally licensed Manrope fonts, cattle/poultry imagery, overview retry/loading feedback, accessibility refinements and honest browser connection messaging.
+
+Hosted release verification passed 550 tests plus public/product/inspection browser gates. Live desktop browser inspection verified fictional farm selection, field summaries, saved record presentation and the livestock gallery. Windows jobs remained pending completion; physical-device and full accessibility audits remain outstanding. DESIGN.md records exact test scope, image provenance and licensing.
+
+Demo: https://nexus-ydtech-live-demo.onrender.com/demo . All records remain fictional, temporary and isolated. Offline saving/autosave/synchronisation are not implemented; livestock workflows remain Upcoming. No paid infrastructure, migrations or real farm records changed. Rollback functional source: `ea95e7a4d3402781e0c391fd00bba0479aa4d4df`. Auto-deploy remains off, so this documentation-only commit does not require runtime redeployment.
