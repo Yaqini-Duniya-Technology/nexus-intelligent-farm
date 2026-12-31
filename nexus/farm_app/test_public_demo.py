@@ -45,6 +45,7 @@ class PublicDemoTests(unittest.TestCase):
             response=self.get(path);self.assertEqual(response.status_code,200,path)
             self.assertIn('frame-ancestors',response.headers['Content-Security-Policy']);self.assertIn('no-store',response.headers['Cache-Control'])
             self.assertIn('noindex',response.headers['X-Robots-Tag'])
+        self.assertEqual(self.get('/product-assets/design.css?v=20261231-solutions-2').status_code,200)
         self.assertIn(b'FICTIONAL DEMONSTRATION',self.get('/').data)
         self.assertNotIn(b'Open demo workflow',self.get('/features/account-administration').data)
         self.assertEqual(next(f for f in public_registry()['features'] if f['id']=='account-administration')['status'],'Restricted')

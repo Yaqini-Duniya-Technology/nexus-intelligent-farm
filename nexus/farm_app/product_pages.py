@@ -14,7 +14,7 @@ def page(title,body,path='/',description='NEXUS Intelligent Farm: your farm in d
       '<meta name="theme-color" content="#123c2c"><meta property="og:type" content="website">'
       f'<meta property="og:title" content="{e(title,quote=True)} · NEXUS"><meta property="og:description" content="{e(description,quote=True)}">'
       +('<meta name="robots" content="noindex,nofollow">' if private else '')+
-      '<link rel="icon" href="/product-assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/product-assets/design.css">'
+      '<link rel="icon" href="/product-assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/product-assets/design.css?v=20261231-solutions-2">'
       '<script defer src="/product-assets/product.js"></script>'
       +(f'<script defer src="/product-assets/{e(script,quote=True)}"></script>' if script else '')+
       '</head><body><a class="skip" href="#main">Skip to content</a>'
