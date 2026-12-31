@@ -117,3 +117,12 @@ Public guide calls to action preselect Crop farmer or read-only Reviewer on /dem
 A collapsed first-visit panel and navigation/footer links keep guidance discoverable. Steps are suggestions, not completion/progress claims. No records, task approvals or external messages are created by reading or following the guide links. There is no tracker, completion storage or new browser-storage dependency. Local gateway guidance uses approved-account instructions.
 
 Tests add guide/session-boundary checks, invalid-role handling and read-only denial. Browser journeys verify role preselection, reviewer instructions and four-viewport layouts of both guide pages while retaining real record and isolation checks. Rollback target: prior functional record-guidance release 13ec31e6daedb4087312da27cb48fe1493c059b1. No schema migration or paid infrastructure. Release evidence will be added after execution.
+
+
+### Verified guided-visit release
+
+Functional source `ea95e7a4d3402781e0c391fd00bba0479aa4d4df` reached live as Render deploy `dep-dcr9a8ou01pc7385uucg` on 31 December 2026 at 17:47:51 UTC. Local suite: 549 tests passed in 72.901 seconds. Hosted isolated-public-demo reran 549 tests in 93.633 seconds and passed its browser journey.
+
+GitHub run [53010746933](https://github.com/Yaqini-Duniya-Technology/nexus-intelligent-farm/actions/runs/53010746933) passed product-foundation, product-browser, inspection-browser, authenticated-core-release, isolated-public-demo and Linux Python 3.13/3.14 jobs. Windows jobs remained in progress when documented; no final Windows result is claimed. Browser assertions verify role preselection, reviewer-specific instructions, denied writes, guide layouts at 360/390/768/1440px and existing stored-record workflows.
+
+Live visual inspection verified the new evaluator page and followed its read-only entry link. The visible demo selector correctly showed Reviewer, with fictional-only acknowledgement still unchecked and required. No new session was automatically created by reading the guide. Manual live inspection did not repeat every guide step; hosted journeys cover the permissions and workspace interactions. No paid resources, migrations, genuine farmer data or fabricated progress.

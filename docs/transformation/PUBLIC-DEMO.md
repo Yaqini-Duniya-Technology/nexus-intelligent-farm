@@ -85,3 +85,10 @@ Final hosted release gate passed 548 tests plus product/public browser journeys;
 Functional source `13ec31e6daedb4087312da27cb48fe1493c059b1` is live as Render deploy `dep-dcr9553l550s73c2f46g`. Protected forms now have contextual field guidance and linked native-validation summaries. Observation entry has clearer required/optional explanations and responsive layout; empty record lists explain the next step. Backend validation, farm permissions and payloads are unchanged.
 
 Local and hosted release suites each passed 548 tests; hosted product/inspection/public browser checks passed. Live browser verified incomplete-form feedback, retained fictional note, correction, actual observation persistence and its review task. See DESIGN.md for details and pending Windows verification. Rollback target remains prior functional discovery release f1fb58fde72b6962b3225d415f810a4cbfd5666c. No migration or paid infrastructure. Unsaved text is not autosaved or available after closing/reloading the tab.
+
+
+## Guided first visit and evaluator review
+
+Functional release `ea95e7a4d3402781e0c391fd00bba0479aa4d4df` is live as Render deploy `dep-dcr9a8ou01pc7385uucg`. /getting-started now provides a suggested first farm workflow; /evaluator provides a review path, role-specific demo entry and technical documentation links. The dashboard has a collapsed first-visit introduction, including explicit read-only guidance for reviewers.
+
+549 local and hosted tests passed alongside product, inspection and public browser gates. Live visual inspection verified the evaluator guide and read-only role preselection. Opening a guide does not create a session, save farm records or mark tasks complete. Public visitor confirmation, session isolation and server-side role enforcement remain unchanged. Rollback source: prior functional record-guidance release 13ec31e6daedb4087312da27cb48fe1493c059b1. No migrations or paid infrastructure.
