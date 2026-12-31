@@ -86,7 +86,7 @@ def make_handler(database):
                     raw=product_pages.farming(parsed.path.removeprefix('/farming/'))
                     return self.respond(200,raw) if raw else self.respond(404,{'error':'Environment not found'})
                 if parsed.path in ('/help','/help-centre'):
-                    if set(query)-{'q'}:raise ValueError('Unknown help filter')
+                    if set(query)-{'q','category','topic','offset'}:raise ValueError('Unknown help filter')
                     return self.respond(200,product_pages.help_page(query))
                 if parsed.path=='/app':
                     workspace_access.read(database,self.token())

@@ -68,3 +68,12 @@ GitHub run [52967469076](https://github.com/Yaqini-Duniya-Technology/nexus-intel
 Live visual inspection found an image-height issue not caught by overflow checks. It was corrected with automatic image height, an explicit aspect-ratio assertion, and a versioned CSS URL to refresh returning browser caches. The final live crop and livestock pages were visually inspected with their images, mode navigation and readiness labels. Protected workflow interaction is covered by hosted browser tests; a new live genuine-data pilot is not claimed.
 
 Remaining: additional cattle/poultry and cooperative illustrations, bundled typography, Help/feature-directory design, richer empty states, physical Android and assistive-technology review. Mixed farming continues using the original general farm scene rather than a newly generated third asset.
+
+
+## Help and feature discovery phase
+
+The feature directory now uses a shared renderer for local and public environments, with the public registry supplying restricted statuses. Six task-oriented category entry points complement the full category/status/search controls. Results retain pagination and now include a previous-page link, a readiness explanation and useful empty states. Registry status values and protected operational routes remain unchanged.
+
+Help retains the full 93-guide catalogue. Six starting tasks, category search, twelve-guide result pages and individual guide reading pages replace the all-guides accordion wall. Full field explanations, fictional examples, save effects and steps remain available in each topic. New query parameters are validated in both gateways; missing topic IDs and invalid pagination fail safely. Links to feature readiness distinguish legacy guides from available tools.
+
+No external fonts, analytics, JavaScript library or new imagery was added. The new shared styles use the existing forest/cream palette and server-rendered links/forms. CSS URLs are versioned to invalidate older presentation caches. Browser coverage adds Help, a guide detail and feature directory at four viewports plus practical-guide search. New route tests cover guide retrieval, pagination, empty results, unknown guide IDs and malformed offsets. Rollback target is prior functional presentation release 58e5e220f313721e6421c8b40feb1fa61c4e4e9d. No database migration or real data change. Results will be recorded after release verification.

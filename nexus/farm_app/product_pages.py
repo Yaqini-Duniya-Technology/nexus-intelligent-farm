@@ -14,7 +14,7 @@ def page(title,body,path='/',description='NEXUS Intelligent Farm: your farm in d
       '<meta name="theme-color" content="#123c2c"><meta property="og:type" content="website">'
       f'<meta property="og:title" content="{e(title,quote=True)} · NEXUS"><meta property="og:description" content="{e(description,quote=True)}">'
       +('<meta name="robots" content="noindex,nofollow">' if private else '')+
-      '<link rel="icon" href="/product-assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/product-assets/design.css?v=20261231-solutions-2">'
+      '<link rel="icon" href="/product-assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/product-assets/design.css?v=20261231-discovery-1">'
       '<script defer src="/product-assets/product.js"></script>'
       +(f'<script defer src="/product-assets/{e(script,quote=True)}"></script>' if script else '')+
       '</head><body><a class="skip" href="#main">Skip to content</a>'
@@ -29,7 +29,7 @@ def heading(kicker,title,text):
     return f'<div class="page-heading"><p class="eyebrow">{e(kicker)}</p><h1>{e(title)}</h1><p>{e(text)}</p></div>'
 
 def badge(status):
-    cls='experimental' if status=='Experimental' else 'upcoming' if status=='Upcoming' else 'development' if status=='In Development' else ''
+    cls='experimental' if status=='Experimental' else 'upcoming' if status in ('Upcoming','Restricted') else 'development' if status=='In Development' else ''
     return f'<span class="badge {cls}">{e(status)}</span>'
 
 def cards(features):
@@ -44,19 +44,29 @@ def home():
     body+='''<a class="section-link" href="/features">Explore all capabilities →</a></section><section class="container split"><div><p class="eyebrow">Grow with NEXUS</p><h2>Help shape a more<br>connected farm future.</h2><p>We are preparing a supervised pilot and a secure external evaluation experience. Explore the current scope and participation requirements.</p><div class="actions"><a class="button" href="/pilot">Pilot programme →</a><a class="button secondary" href="/evaluator">Evaluator overview</a></div></div><div class="card"><h3>A thoughtful path to the field.</h3><ol class="step-list"><li>Establish reliable farm records.</li><li>Connect evidence and professional support.</li><li>Build intelligence with verified outcomes.</li></ol><a href="/roadmap">View the product roadmap →</a></div></section>'''
     return page('Your farm in digital form',body)
 
-def directory(query):
-    q=query.get('q',''); category=query.get('category',''); status=query.get('status','')
-    results=search(q,category,status)
-    options=lambda items,current:''.join(f'<option value="{e(x,quote=True)}"'+(' selected' if x==current else '')+f'>{e(x)}</option>' for x in sorted(set(items)))
-    body=heading('Feature directory','The whole vision. Clear readiness.','Explore verified local workflows and the connected agricultural ecosystem we are building. Every capability has an explicit status and integration boundary.')
-    body+='<div class="container"><form class="filters" method="get" action="/features"><label>Find a capability<input name="q" maxlength="200" value="'+e(q,quote=True)+'" placeholder="Try observations, livestock or finance"></label><label>Category<select name="category"><option value="">All categories</option>'+options([f['category'] for f in registry()['features']],category)+'</select></label><label>Status<select name="status"><option value="">All statuses</option>'+options([f['status'] for f in registry()['features']],status)+'</select></label><button>Search</button><a href="/features">Reset</a></form>'
-    body+=f'<p class="status-line">{len(results)} matching capabilities. “Available — Pilot” refers to the protected local workspace, not an approved cloud release.</p>'
-    # Bound rendering to keep low-bandwidth pages useful; category filters expose every item.
-    offset=max(0,int(query.get('offset','0')))
-    body+=cards(results[offset:offset+24]) if results else '<p class="empty">No matching capabilities. Try a broader search or reset the filters.</p>'
-    if offset+24<len(results):body+='<a class="button secondary section-link" href="/features?'+e(urlencode(dict(q=q,category=category,status=status,offset=offset+24)),quote=True)+'">Next capabilities →</a>'
-    body+='</div>'
-    return page('Feature directory',body,'/features')
+def directory(query,features=None,public=False):
+    q=query.get('q','');category=query.get('category','');status=query.get('status','')
+    raw=query.get('offset','0')
+    if any(len(x)>200 for x in (q,category,status)) or not raw.isascii() or not raw.isdigit() or len(raw)>7:raise ValueError('Invalid directory filter')
+    offset=int(raw);features=registry()['features'] if features is None else features
+    words=q.casefold().split()
+    results=[f for f in features if (not category or f['category']==category) and (not status or f['status']==status) and all(w in (f['name']+' '+f['purpose']+' '+f['category']).casefold() for w in words)]
+    options=lambda items,current:''.join('<option'+(' selected' if x==current else '')+'>'+e(x)+'</option>' for x in sorted(set(items)))
+    body=heading('Explore the platform','Find the tools for your next step.','Explore working farm tools and the wider NEXUS vision. Every capability shows its readiness, limitations and connection to your farm.')
+    body+='<section class="container discovery"><form class="filters discovery-search" method="get" action="/features"><label>Find a capability<input name="q" maxlength="200" value="'+e(q,quote=True)+'" placeholder="Try observations, livestock or finance"></label><label>Category<select name="category"><option value="">All categories</option>'+options([f['category'] for f in features],category)+'</select></label><label>Status<select name="status"><option value="">All statuses</option>'+options([f['status'] for f in features],status)+'</select></label><button>Search</button><a href="/features">Reset</a></form>'
+    if not any((q,category,status,offset)):
+        areas=[('Field work','Daily farm records','Observations, inspections and follow-up evidence.'),('Field resources','Resources & budgets','Supplies, equipment, labour and planning.'),('Livestock farming','Animals & production','Discover planned herd, flock and animal tools.'),('Produce and Market','Harvest & market','Explore commercial-record capabilities and integration status.'),('Digital Farm Twin','Your connected farm','Explore the digital farm identity vision.'),('Offline access','Access in the field','Follow the planned offline-first foundation.')]
+        body+='<div class="section-heading"><p class="eyebrow">Browse by what you want to do</p><h2>A connected platform. Clear places to start.</h2></div><div class="grid discovery-categories">'+''.join('<a class="category-tile" href="/features?'+e(urlencode({'category':cat}),quote=True)+'"><span class="category-index">0'+str(i+1)+'</span><h3>'+e(title)+'</h3><p>'+e(text)+'</p><span>Explore category →</span></a>' for i,(cat,title,text) in enumerate(areas))+'</div>'
+    body+='<div class="readiness-strip"><strong>Understand readiness</strong><p><b>Available / Pilot:</b> working within stated limits. <b>In Development:</b> incomplete. <b>Upcoming:</b> planned. <b>Experimental:</b> research. <b>Restricted:</b> authorised access only.</p></div>'
+    if public:body+='<p class="status-line">Public demonstration: working records are fictional and temporary. Restricted tools cannot be opened here.</p>'
+    else:body+='<p class="status-line">Pilot labels refer to the protected local workspace and its documented limits.</p>'
+    body+='<div class="results-heading"><h2>'+str(len(results))+' matching capabilities</h2><a href="/help">Need help choosing a tool? →</a></div>'
+    body+=cards(results[offset:offset+24]) if results else '<div class="empty"><h3>No capabilities matched.</h3><p>Try a shorter search or remove a category or status filter.</p><a href="/features">Show all capabilities →</a></div>'
+    body+='<nav class="result-pages" aria-label="Feature result pages">'
+    for label,next_offset in [('← Previous capabilities',offset-24),('Next capabilities →',offset+24)]:
+        if 0<=next_offset<len(results):body+='<a class="button secondary" href="/features?'+e(urlencode(dict(q=q,category=category,status=status,offset=next_offset)),quote=True)+'">'+label+'</a>'
+    return page('Feature directory',body+'</nav></section>','/features')
+
 
 def detail(fid):
     f=find(fid)
@@ -99,16 +109,28 @@ def app():
     return page('Farm workspace',workspace_shell(body,'/app'),'/app',private=True)
 
 def help_page(query):
-    q=query.get('q','')
-    topics=page_guides.search(q)
-    body=heading('Help & learning','A little guidance. A confident next step.','Practical guides explain what to enter, what saving does and how to preserve the meaning of your farm records.')
-    body+='<div class="container help"><form class="filters" method="get"><label>Search practical guides<input name="q" maxlength="200" value="'+e(q,quote=True)+'" placeholder="Try inspection, season or password"></label><button>Find guidance</button></form><p class="notice">Some guides describe legacy modules that still require integration. Check the linked feature status before looking for that workflow in this protected workspace. Educational content is not a personalised diagnosis.</p>'
-    for t in topics:
-        body+='<details><summary>'+e(t['title'])+'</summary>'+page_guides.topic_html(t)
-        if find(t['id']):body+='<a href="/features/'+e(t['id'])+'">Check current feature readiness →</a>'
-        body+='</details>'
-    if not topics:body+='<p class="empty">No matching guides. Try a shorter search.</p>'
-    return page('Help & learning',body+'</div>','/help')
+    q=query.get('q','');category=query.get('category','');topic=query.get('topic','');raw=query.get('offset','0')
+    if len(category)>100 or len(topic)>100 or not raw.isascii() or not raw.isdigit() or len(raw)>7:raise ValueError('Invalid guide filter')
+    offset=int(raw);all_topics=page_guides.catalog()['topics']
+    topics=[page_guides.topic_by_id(topic)] if topic else page_guides.search(q,category)
+    body=heading('Help & learning','Practical guidance. One step at a time.','Learn what to record, what saving does and how to correct a mistake. Start with a common task or search the complete guide collection.')
+    options=''.join('<option'+(' selected' if x==category else '')+'>'+e(x)+'</option>' for x in sorted({t['category'] for t in all_topics}))
+    body+='<section class="container help discovery"><form class="filters discovery-search" method="get" action="/help"><label>Search practical guides<input name="q" maxlength="200" value="'+e(q,quote=True)+'" placeholder="Try inspection, season or password"></label><label>Guide category<select name="category"><option value="">All guide categories</option>'+options+'</select></label><button>Find guidance</button><a href="/help">Show all guides</a></form>'
+    if topic:
+        t=topics[0];body+='<a class="back-link" href="/help">← Back to all guides</a><article class="guide-reading"><p class="eyebrow">'+e(t['category'])+'</p>'+page_guides.topic_html(t)
+        if find(t['id']):body+='<div class="notice"><strong>Check readiness before you start</strong><p>A guide can describe a legacy or planned workflow. The feature page explains its current availability.</p><a href="/features/'+e(t['id'])+'">Check current feature readiness →</a></div>'
+        return page(t['title'],body+'</article></section>','/help')
+    if not q and not category and not offset:
+        starts=[('register-field','Set up your field','Begin with a specific plot within an assigned farm.'),('observation','Record what you see','Capture field facts without guessing a diagnosis.'),('inspection','Make an inspection','Understand samples, counts and correction history.'),('crop-season','Organise a crop season','Keep seasonal context connected to field records.'),('task-action','Review and record work','Understand approval and actual-work records.'),('task-followup','Follow up afterwards','Record later evidence and the reported outcome.')]
+        body+='<div class="section-heading"><p class="eyebrow">New to NEXUS?</p><h2>Start with one useful task.</h2></div><div class="grid discovery-categories">'+''.join('<a class="category-tile" href="/help?topic='+e(tid)+'"><span class="category-index">0'+str(i+1)+'</span><h3>'+e(title)+'</h3><p>'+e(text)+'</p><span>Read the guide →</span></a>' for i,(tid,title,text) in enumerate(starts))+'</div>'
+    body+='<div class="readiness-strip"><strong>Guidance with clear boundaries</strong><p>Some guides describe modules awaiting integration. Check feature readiness before looking for a tool. General educational content is not a personalised agricultural or veterinary diagnosis.</p></div><div class="results-heading"><h2>'+str(len(topics))+' practical guides</h2><a href="/features">Explore feature readiness →</a></div>'
+    if not topics:body+='<div class="empty"><h3>No guides matched.</h3><p>Try one word, such as “season”, or remove the category filter.</p><a href="/help">Show all guides →</a></div>'
+    for t in topics[offset:offset+12]:
+        body+='<details class="guide-result"><summary><span class="guide-category">'+e(t['category'])+'</span>'+e(t['title'])+'</summary><p>'+e(t['purpose'])+'</p><a href="/help?topic='+e(t['id'])+'">Read steps, fields and examples →</a></details>'
+    body+='<nav class="result-pages" aria-label="Guide result pages">'
+    for label,n in [('← Previous guides',offset-12),('Next guides →',offset+12)]:
+        if 0<=n<len(topics):body+='<a class="button secondary" href="/help?'+e(urlencode(dict(q=q,category=category,offset=n)),quote=True)+'">'+label+'</a>'
+    return page('Help & learning',body+'</nav></section>','/help')
 
 ARTICLES={
 'about':('Our vision','Every farm deserves a digital identity.', 'NEXUS Intelligent Farm is Yaqini & Duniya Tech Limited’s Nigeria-first agricultural operating system in development. It brings together the long-term vision for farm records, agricultural intelligence, professional support and market participation.', [('How NEXUS works','Begin with reliable records of land, fields and observations. Link inspections and human decisions to their evidence. Expand into crop, livestock and shared farm operations as those workflows are verified.'),('For farmers, cooperatives and agribusinesses','Our product direction includes individual farms, multi-farm organisations, agricultural professionals and institutions. Organisational and livestock features have their own readiness gates.'),('Contact YD Tech','Use the company website to find current company information and contact options. No contact form on this preview sends messages.')]),

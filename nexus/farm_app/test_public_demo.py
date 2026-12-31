@@ -51,6 +51,18 @@ class PublicDemoTests(unittest.TestCase):
         self.assertEqual(next(f for f in public_registry()['features'] if f['id']=='account-administration')['status'],'Restricted')
         self.assertEqual(self.get('/app').status_code,303)
 
+    def test_discovery_guides_filters_and_invalid_navigation(self):
+        self.assertEqual(self.get('/help?topic=observation').status_code,200)
+        self.assertIn(b'What to enter',self.get('/help?topic=observation').data)
+        self.assertIn(b'Next guides',self.get('/help').data)
+        self.assertIn(b'Previous guides',self.get('/help?offset=12').data)
+        self.assertIn(b'No guides matched',self.get('/help?q=zzzznotaguide').data)
+        self.assertEqual(self.get('/help?topic=unknown-guide').status_code,400)
+        self.assertEqual(self.get('/help?offset=-1').status_code,400)
+        self.assertIn(b'No capabilities matched',self.get('/features?q=zzzznotafeature').data)
+        self.assertIn(b'Restricted',self.get('/features?status=Restricted').data)
+        self.assertEqual(self.get('/features?offset=-1').status_code,400)
+
     def test_two_visitors_have_distinct_databases_and_persistent_scoped_records(self):
         first_csrf=self.start();other=self.app.test_client();second_csrf=self.start(client=other)
         self.assertEqual(len(self.manager.instances),2)

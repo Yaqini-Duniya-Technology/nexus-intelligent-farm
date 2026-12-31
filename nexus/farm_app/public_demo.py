@@ -51,7 +51,7 @@ def demo_html(raw):
     else:
         nav='<nav class="legacy-shell" aria-label="Demo workspace"><a href="/app">Farm overview</a><a href="/workspace">Farm records</a><a href="/protected-seasons">Seasons</a><a href="/field-inspections">Inspections</a><a href="/protected-resources">Farm resources</a><a href="/help">Help</a><a href="/demo">Fresh demo</a></nav>'
         html=html.replace('<h1',banner+nav+'<h1',1)
-        html=html.replace('<style>','<link rel="stylesheet" href="/product-assets/design.css?v=20261231-solutions-2"><style>',1)
+        html=html.replace('<style>','<link rel="stylesheet" href="/product-assets/design.css?v=20261231-discovery-1"><style>',1)
     style='<style>.demo-banner{padding:12px 24px;background:#fff3ce;border-bottom:1px solid #d4b56c;color:#463718;font:13px/1.6 system-ui}.demo-banner a{color:#294f35;font-weight:700;margin-left:12px}</style>'
     html=html.replace('</head>',style+'</head>',1) if '</head>' in html else html.replace('<style>',style+'<style>',1)
     return Response(html,content_type='text/html; charset=utf-8')
@@ -67,16 +67,7 @@ def feature_directory(args):
     if set(args)-allowed:raise ValueError('Unknown feature filter')
     q=args.get('q','');category=args.get('category','');status=args.get('status','')
     if any(len(s)>200 for s in (q,category,status)):raise ValueError('Filter too long')
-    raw=args.get('offset','0')
-    if not raw.isascii() or not raw.isdigit() or len(raw)>7:raise ValueError('Invalid page')
-    offset=int(raw);features=public_registry()['features'];words=q.casefold().split()
-    selected=[f for f in features if (not category or f['category']==category) and (not status or f['status']==status) and all(w in (f['name']+' '+f['purpose']+' '+f['category']).casefold() for w in words)]
-    def options(items,current):return ''.join('<option'+(' selected' if s==current else '')+'>'+escape(s)+'</option>' for s in sorted(set(items)))
-    body=pages.heading('Feature directory','Explore the full NEXUS vision.','Available — Pilot capabilities are verified within defined limits. Operator-only capabilities are restricted here; planned services are honest previews.')
-    body+='<section class="container"><form class="filters" action="/features"><label>Find a capability<input name="q" maxlength="200" value="'+escape(q,quote=True)+'"></label><label>Category<select name="category"><option value="">All categories</option>'+options([f['category'] for f in features],category)+'</select></label><label>Status<select name="status"><option value="">All statuses</option>'+options([f['status'] for f in features],status)+'</select></label><button>Search</button><a href="/features">Reset</a></form>'
-    body+='<p>'+str(len(selected))+' matching capabilities. All working demo records are fictional.</p>'+pages.cards(selected[offset:offset+24])
-    if offset+24<len(selected):body+='<a class="button secondary section-link" href="/features?'+escape(urlencode(dict(q=q,category=category,status=status,offset=offset+24)),quote=True)+'">Next capabilities →</a>'
-    return demo_html(pages.page('Feature directory',body+'</section>','/features'))
+    return demo_html(pages.directory(args,features=public_registry()['features'],public=True))
 
 
 def feature_detail(fid):
@@ -190,7 +181,7 @@ def create_app(*,origin=None,manager=None,testing=False):
             if path=='/features':return feature_directory(query({'q','category','status','offset'}))
             if path.startswith('/features/'):return feature_detail(path.removeprefix('/features/'))
             if path=='/api/features':return jsonify(public_registry())
-            if path in ('/help','/help-centre'):return demo_html(pages.help_page(query({'q'})))
+            if path in ('/help','/help-centre'):return demo_html(pages.help_page(query({'q','category','topic','offset'})))
             if path.startswith('/farming/'):
                 raw=pages.farming(path.removeprefix('/farming/'))
                 return demo_html(raw) if raw else (jsonify(error='Page not found'),404)
