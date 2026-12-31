@@ -64,7 +64,7 @@ function render() {
   options(seasonForm.elements.field_id,(state?.fields??[]).map(f=>[f.id,f.name+' · '+f.crop]),'Select a field');
   options(el('observation'),(state?.observations??[]).map(o=>[o.id,'#'+o.id+' · '+o.field_name]),'Select an observation');
   el('observation').value=activeObservation;
-  if (state && !state.seasons.length) el('seasons').append(node('p','No crop seasons recorded for this farm.'));
+  if (state && !state.seasons.length) el('seasons').append(node('p','No crop seasons recorded for this farm. Owners and editors can add a season below. Choose its field and use hectares for area.'));
   for (const s of state?.seasons??[]) {
     const field=state.fields.find(f=>f.id===s.field_id);
     const a=node('article','');

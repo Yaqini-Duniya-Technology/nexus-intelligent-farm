@@ -51,7 +51,7 @@ def demo_html(raw):
     else:
         nav='<nav class="legacy-shell" aria-label="Demo workspace"><a href="/app">Farm overview</a><a href="/workspace">Farm records</a><a href="/protected-seasons">Seasons</a><a href="/field-inspections">Inspections</a><a href="/protected-resources">Farm resources</a><a href="/help">Help</a><a href="/demo">Fresh demo</a></nav>'
         html=html.replace('<h1',banner+nav+'<h1',1)
-        html=html.replace('<style>','<link rel="stylesheet" href="/product-assets/design.css?v=20261231-discovery-1"><style>',1)
+        html=html.replace('<style>','<link rel="stylesheet" href="/product-assets/design.css?v=20261231-records-1"><style>',1)
     style='<style>.demo-banner{padding:12px 24px;background:#fff3ce;border-bottom:1px solid #d4b56c;color:#463718;font:13px/1.6 system-ui}.demo-banner a{color:#294f35;font-weight:700;margin-left:12px}</style>'
     html=html.replace('</head>',style+'</head>',1) if '</head>' in html else html.replace('<style>',style+'<style>',1)
     return Response(html,content_type='text/html; charset=utf-8')

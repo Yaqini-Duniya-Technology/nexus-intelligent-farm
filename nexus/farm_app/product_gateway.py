@@ -11,7 +11,7 @@ from nexus.farm_app.product_registry import registry
 
 ASSETS=Path(__file__).with_name('product_assets')
 RELEASE='nexus-protected-resources-v1'
-FILES={'design.css':'text/css; charset=utf-8','product.js':'text/javascript; charset=utf-8','resources.js':'text/javascript; charset=utf-8',
+FILES={'record-guidance.js':'text/javascript; charset=utf-8','design.css':'text/css; charset=utf-8','product.js':'text/javascript; charset=utf-8','resources.js':'text/javascript; charset=utf-8',
        'crop-fields.webp':'image/webp','crop-fields-small.webp':'image/webp','goat-paddock.webp':'image/webp','goat-paddock-small.webp':'image/webp','farm-hero.webp':'image/webp','farm-hero-small.webp':'image/webp','favicon.svg':'image/svg+xml'}
 CSP="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
 

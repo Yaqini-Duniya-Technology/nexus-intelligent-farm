@@ -133,7 +133,7 @@ function renderHistory() {
   const expanded=new Set([...history.querySelectorAll('details[open]')].map(node=>node.dataset.inspection));
   history.replaceChildren();
   if (!rows.length) {
-    history.append(element('p','No inspections for this observation.'));
+    history.append(element('p','No inspections for this observation. Owners and editors can record an actual inspection after selecting the observation.'));
     return;
   }
   const byId=new Map(rows.map(row=>[row.id,row]));

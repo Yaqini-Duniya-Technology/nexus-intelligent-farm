@@ -8,7 +8,12 @@ async function api(path,data){
  if(!r.ok){if(r.status===401)location.assign('/');throw Error(value.error||'Request failed');}
  return value;
 }
-function rows(id,data,label){$(id).replaceChildren(...data.map(x=>{const li=document.createElement('li');li.textContent=label(x);return li;}));}
+function rows(id,data,label){
+ const empty={fields:'No fields recorded for this farm. Owners and editors can add a field below.',observations:'No observations recorded for this farm. Record what you have actually seen.',tasks:'No review tasks in this view. Saving an observation creates its review task.',actions:'No work recorded in this view. Review and approve a task before recording completed work.',followups:'No follow-up evidence recorded in this view. Record later observations after work is completed.'};
+ const items=data.map(x=>{const li=document.createElement('li');li.textContent=label(x);return li;});
+ if(!items.length){const li=document.createElement('li');li.className='record-empty';li.textContent=activeFarm?empty[id]:'Choose an assigned farm to view its records.';items.push(li);}
+ $(id).replaceChildren(...items);
+}
 function options(id,data,label){const previous=$(id).value;$(id).replaceChildren(new Option('Select…',''),...data.map(x=>new Option(label(x),String(x.id))));$(id).value=data.some(x=>String(x.id)===previous)?previous:'';}
 function clearRecords(){for(const id of ['fields','observations','tasks','actions','followups'])$(id).replaceChildren();writes.forEach(id=>$(id).hidden=true);}
 async function load(){
@@ -28,7 +33,7 @@ async function load(){
  writes.forEach(id=>$(id).hidden=!r.can_write);
  $('message').textContent=!r.farms.length?'No farm assigned. Ask your operator.':!selected?'Select a farm to load its records.':'Records refreshed. Sources and results are user-reported.';
 }
-async function run(work){if(busy)return;busy=true;const controls=[...document.querySelectorAll('input,select,textarea,button')];const previous=controls.map(c=>c.disabled);controls.forEach(c=>c.disabled=true);try{await work();}catch(e){$('message').textContent=e.message;}finally{controls.forEach((c,i)=>c.disabled=previous[i]);busy=false;}}
+async function run(work){if(busy)return;busy=true;const controls=[...document.querySelectorAll('input,select,textarea,button')];const previous=controls.map(c=>c.disabled);controls.forEach(c=>c.disabled=true);try{await work();}catch(e){$('message').textContent=e.message+' Check the saved records before retrying an uncertain save. Unsaved entries are not backed up.';}finally{controls.forEach((c,i)=>c.disabled=previous[i]);busy=false;}}
 function time(id){return $(id).value?new Date($(id).value).toISOString():null;}
 function save(id,build){$(id).onsubmit=e=>{e.preventDefault();run(async()=>{await api('/api/workspace',{...build(),farm_id:Number($('farm').value)});$(id).reset();dirtyForms.delete(id);await load();$('message').textContent='Saved. Refreshed records are displayed.';});};}
 save('field-form',()=>({operation:'field',name:$('field-name').value,crop:$('field-crop').value}));
