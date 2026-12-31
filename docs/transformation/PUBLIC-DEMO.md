@@ -57,3 +57,10 @@ Production Gunicorn smoke passed before deployment. Independent post-live HTTPS 
 Known-advisory auditing of the resolved requirements-demo.txt dependency set reported no known vulnerabilities at this checkpoint. This is not a general penetration-test, field-model validation or legal-compliance claim. No paid compute, disk or managed database was provisioned. Render's free cold-start, ephemeral-storage and shared included-usage limitations apply.
 
 Visitors choose Crop farmer or Reviewer, confirm fictional-only use and select Start Live Demo. No privileged credentials are supplied or exposed. Do not enter real farm data into this disposable environment. Physical Android, assistive-technology, unintegrated Evidence Studio/logistics/market capabilities and the genuine supervised pilot remain separate development work.
+
+
+## Premium presentation release — 31 December 2026
+
+The same service now serves functional commit `1c3dc564d1b561453505276ecb4eebb1e5324152`, deployed as `dep-dcr4ctflk1mc738703jg` and verified live. Homepage, demo welcome and crop dashboard presentation were redesigned without database migrations or changed access boundaries. Local 547-test suite and hosted Linux/product/public browser release gates passed; expanded viewport checks caught and verified a repaired mobile sidebar overflow. Live browser verified the public entry and stored fictional dashboard counts. See DESIGN.md for evidence and remaining design scope.
+
+Rollback target remains prior functional release `c6e7c4211eeaed54f0eef734863fb314035f50ee`; no database migration needs reversal. Disposable visitor sessions reset during deployment as documented. Auto-deploy remains off.

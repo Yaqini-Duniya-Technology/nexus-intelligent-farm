@@ -27,6 +27,15 @@ Shared palette: forest #123D2A, emerald #22734A, cream #F7F6EF, white #FFFFFF, c
 
 The existing original generated illustration is reused with new framing and an explicit non-customer caption. This phase does not deliver a new licensed crop/livestock photography collection. Next imagery work should provide species-specific and cooperative assets with source records and responsive derivatives.
 
-Verification: Python compilation and whitespace checks completed. The pre-edit baseline ran 547 tests with 12 public-demo tests skipped before runtime dependencies were installed. Post-edit results are recorded in the working test log until final verification. Local browser execution was blocked by a missing Chromium executable; Playwright browser download was denied by the network (HTTP 403). Hosted browser gates include additional homepage, demo entry and dashboard overflow checks at 360/390/768/1440 px. Do not claim those new checks passed before their CI results.
+Verification: Python compilation and whitespace checks completed. The pre-edit baseline ran 547 tests with 12 public-demo tests skipped before runtime dependencies were installed. Post-edit: all 547 tests passed in 88.336 seconds with public-demo dependencies installed and no skips. Local browser execution was blocked by a missing Chromium executable; Playwright browser download was denied by the network (HTTP 403). Hosted browser gates include additional homepage, demo entry and dashboard overflow checks at 360/390/768/1440 px. Do not claim those new checks passed before their CI results.
 
 Rollback: leave the live service on its previously verified release until these changes pass their browser gate. Revert this isolated design commit or redeploy the preceding functional release if necessary. No database/schema migration is involved.
+
+
+### Verified design release
+
+Functional commit `1c3dc564d1b561453505276ecb4eebb1e5324152` passed product-foundation, product-browser, inspection-browser, authenticated-core-release and Linux Python 3.13/3.14 workspace jobs in GitHub run [52961934817](https://github.com/Yaqini-Duniya-Technology/nexus-intelligent-farm/actions/runs/52961934817). The isolated-public-demo job passed the 547-test suite and independent owner/viewer browser workflow, including redesigned homepage/demo entry/dashboard overflow checks at 360/390/768/1440px. The first attempt caught dashboard overflow at 360px; the sidebar grid cell was allowed to shrink and the retained assertion passed. Windows jobs were still running at release verification; no Windows result is claimed here.
+
+Render deployment `dep-dcr4ctflk1mc738703jg` reached live on 31 December 2026 at 12:12:04 UTC. Live browser inspection verified the new homepage and demo welcome, started a fictional crop-owner session, selected Green Valley Farm, and displayed two fields, one observation and one review task from stored synthetic records. The original illustration, limits and fictional-only banner remain. No new paid resources or schema changes. Same public URL: https://nexus-ydtech-live-demo.onrender.com/ .
+
+Remaining design scope: unique species/category imagery, bundled font assets, consistent shell across legacy workflow forms, full accessibility review and genuine-device usability tests. This is the first three-screen design pass, not completion of the full transformation.
