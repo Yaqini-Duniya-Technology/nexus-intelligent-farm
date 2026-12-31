@@ -76,6 +76,16 @@ class PublicDemoTests(unittest.TestCase):
         self.assertIn(b'Your reviewer role cannot save or correct records',page)
         self.assertEqual(self.observation(csrf).status_code,403)
 
+    def test_mobile_overview_assets_keep_same_origin_and_scope(self):
+        self.start()
+        page=self.get('/app')
+        self.assertIn(b'Mobile farm navigation',page.data)
+        self.assertIn(b'farm-identity-fields',page.data)
+        self.assertIn(b'font-src \'self\'',page.headers['Content-Security-Policy'].encode())
+        for path in ['/product-assets/fonts/manrope-regular.woff2','/product-assets/fonts/manrope-bold.woff2','/product-assets/fonts/OFL-Manrope.txt','/product-assets/workspace-interface.js','/product-assets/cattle-pasture.webp','/product-assets/poultry-house.webp']:
+            self.assertEqual(self.get(path).status_code,200,path)
+        self.assertEqual(self.get('/product-assets/fonts/unknown.woff2').status_code,404)
+
     def test_two_visitors_have_distinct_databases_and_persistent_scoped_records(self):
         first_csrf=self.start();other=self.app.test_client();second_csrf=self.start(client=other)
         self.assertEqual(len(self.manager.instances),2)
