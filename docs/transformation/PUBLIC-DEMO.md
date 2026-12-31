@@ -64,3 +64,10 @@ Visitors choose Crop farmer or Reviewer, confirm fictional-only use and select S
 The same service now serves functional commit `1c3dc564d1b561453505276ecb4eebb1e5324152`, deployed as `dep-dcr4ctflk1mc738703jg` and verified live. Homepage, demo welcome and crop dashboard presentation were redesigned without database migrations or changed access boundaries. Local 547-test suite and hosted Linux/product/public browser release gates passed; expanded viewport checks caught and verified a repaired mobile sidebar overflow. Live browser verified the public entry and stored fictional dashboard counts. See DESIGN.md for evidence and remaining design scope.
 
 Rollback target remains prior functional release `c6e7c4211eeaed54f0eef734863fb314035f50ee`; no database migration needs reversal. Disposable visitor sessions reset during deployment as documented. Auto-deploy remains off.
+
+
+## Farming solution and workflow presentation — 31 December 2026
+
+Functional release `58e5e220f313721e6421c8b40feb1fa61c4e4e9d` is live as deploy `dep-dcr4ua942hec73d5f3cg`. It adds original responsive crop/goat illustrations, crop/livestock/mixed discovery pages and common navigation across protected farm operations, seasons, inspections and resources. Livestock and mixed capabilities remain previews. Existing backend permissions, temporary fictional sessions and operational limits are preserved.
+
+547 local tests, a subsequent 17-test gateway/public-security check, and hosted product/inspection/public-demo browser gates passed. Final crop/livestock presentation was inspected live. See DESIGN.md for asset provenance, test scope, corrected image sizing and the cancelled Windows 3.14 job. Rollback target: preceding presentation release `1c3dc564d1b561453505276ecb4eebb1e5324152`. No database changes need reversal.

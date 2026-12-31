@@ -55,3 +55,16 @@ Asset register:
 The shared workspace_shell now supplies the same grouped navigation to overview, resources, field operations, seasons and inspections in both the loopback gateway and isolated public adapter. legacy_workspace adapts only three checked-in templates; it preserves operational forms, all IDs and script URLs and replaces their old page-level styling with scoped shared styles. It does not expose additional routes or change server authorisation. Original templates remain intact for their standalone launchers.
 
 Release gates: full local workspace suite; existing product, inspection and isolated-public-demo browser journeys; expanded public solution and protected-workflow viewport checks. No deployment or pass result is claimed until recorded below. Rollback target: preceding functional design release 1c3dc564d1b561453505276ecb4eebb1e5324152. No migration or real-data change.
+
+
+### Verified farming design release
+
+Final functional release: `58e5e220f313721e6421c8b40feb1fa61c4e4e9d`. Render deployment `dep-dcr4ua942hec73d5f3cg` reached live on 31 December 2026 at 12:49:14 UTC. No compute upgrade, paid resource or schema migration.
+
+Local verification executed 547 workspace tests successfully (83.051 seconds). After stylesheet URL versioning, the 17 product-gateway/public-demo tests passed (11.186 seconds). Existing IDs and script references were compared before/after adapting all three protected templates; no duplicate IDs were found. Responsive asset blob hashes matched local files.
+
+GitHub run [52967469076](https://github.com/Yaqini-Duniya-Technology/nexus-intelligent-farm/actions/runs/52967469076) passed product-foundation, product-browser, inspection-browser, authenticated-core-release, isolated-public-demo, Linux Python 3.13/3.14 and Windows Python 3.13 jobs. Windows Python 3.14 was cancelled and is not reported as a pass. Public browser coverage includes independent owner/viewer sessions, permissions and stored-record persistence, solution/workflow layout checks at 360/390/768/1440 px and displayed solution-image proportions.
+
+Live visual inspection found an image-height issue not caught by overflow checks. It was corrected with automatic image height, an explicit aspect-ratio assertion, and a versioned CSS URL to refresh returning browser caches. The final live crop and livestock pages were visually inspected with their images, mode navigation and readiness labels. Protected workflow interaction is covered by hosted browser tests; a new live genuine-data pilot is not claimed.
+
+Remaining: additional cattle/poultry and cooperative illustrations, bundled typography, Help/feature-directory design, richer empty states, physical Android and assistive-technology review. Mixed farming continues using the original general farm scene rather than a newly generated third asset.
