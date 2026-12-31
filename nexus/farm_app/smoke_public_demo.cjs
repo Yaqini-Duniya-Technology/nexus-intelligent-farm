@@ -30,7 +30,7 @@ const base=process.env.NEXUS_PUBLIC_BROWSER_URL;
   await page.waitForFunction(()=>document.getElementById('resource-records').textContent.includes('DEMO public browser supply'));
   await review.goto(base+'/protected-resources');await review.locator('#resource-farm').selectOption('1');await review.waitForFunction(()=>document.getElementById('resource-scope').textContent.includes('Viewer: read only'));assert.equal(await review.locator('#resource-editor').isVisible(),false);
   for(const width of [360,390,768]){await page.setViewportSize({width,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Public resource overflow at '+width);}
-  await page.goto(base+'/app');for(const width of [360,390,768,1440]){await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Dashboard overflow at '+width);}
+  await page.goto(base+'/app');for(const width of [360,390,768,1440]){await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Dashboard overflow at '+width+' '+JSON.stringify(await page.locator('body *').evaluateAll(nodes=>nodes.filter(n=>n.getBoundingClientRect().right>innerWidth+1).map(n=>({tag:n.tagName,cls:n.className,right:n.getBoundingClientRect().right})).slice(0,12))));}
   await page.getByRole('button',{name:'Sign out',exact:true}).click();await page.waitForURL('**/signin');assert.equal((await owner.request.get(base+'/api/workspace')).status(),401);
   await viewer.request.post(base+'/api/logout',{headers:{Origin:base,'X-Nexus-CSRF':other.csrf},data:{}});
   assert.deepEqual(errors,[]);await owner.close();await viewer.close();
