@@ -71,3 +71,10 @@ Rollback target remains prior functional release `c6e7c4211eeaed54f0eef734863fb3
 Functional release `58e5e220f313721e6421c8b40feb1fa61c4e4e9d` is live as deploy `dep-dcr4ua942hec73d5f3cg`. It adds original responsive crop/goat illustrations, crop/livestock/mixed discovery pages and common navigation across protected farm operations, seasons, inspections and resources. Livestock and mixed capabilities remain previews. Existing backend permissions, temporary fictional sessions and operational limits are preserved.
 
 547 local tests, a subsequent 17-test gateway/public-security check, and hosted product/inspection/public-demo browser gates passed. Final crop/livestock presentation was inspected live. See DESIGN.md for asset provenance, test scope, corrected image sizing and the cancelled Windows 3.14 job. Rollback target: preceding presentation release `1c3dc564d1b561453505276ecb4eebb1e5324152`. No database changes need reversal.
+
+
+## Help and feature discovery release
+
+Functional source `f1fb58fde72b6962b3225d415f810a4cbfd5666c` is live as Render deploy `dep-dcr8ug59fdbs73arpkbg`. Help at /help now provides task entry points, category search, paginated access to all 93 guides and full individual guide pages. Features at /features provides six category entry points and shared filtered/paginated access to all 260 capabilities with public restrictions preserved.
+
+Final hosted release gate passed 548 tests plus product/public browser journeys; live visual inspection confirmed Help, observation guide and directory. See DESIGN.md for exact scope and Windows job limitations. The preceding functional presentation source 58e5e220f313721e6421c8b40feb1fa61c4e4e9d remains the rollback target. No migrations or paid infrastructure changes.

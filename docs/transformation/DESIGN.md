@@ -77,3 +77,12 @@ The feature directory now uses a shared renderer for local and public environmen
 Help retains the full 93-guide catalogue. Six starting tasks, category search, twelve-guide result pages and individual guide reading pages replace the all-guides accordion wall. Full field explanations, fictional examples, save effects and steps remain available in each topic. New query parameters are validated in both gateways; missing topic IDs and invalid pagination fail safely. Links to feature readiness distinguish legacy guides from available tools.
 
 No external fonts, analytics, JavaScript library or new imagery was added. The new shared styles use the existing forest/cream palette and server-rendered links/forms. CSS URLs are versioned to invalidate older presentation caches. Browser coverage adds Help, a guide detail and feature directory at four viewports plus practical-guide search. New route tests cover guide retrieval, pagination, empty results, unknown guide IDs and malformed offsets. Rollback target is prior functional presentation release 58e5e220f313721e6421c8b40feb1fa61c4e4e9d. No database migration or real data change. Results will be recorded after release verification.
+
+
+### Verified Help/discovery release
+
+Functional source `f1fb58fde72b6962b3225d415f810a4cbfd5666c`, Render deploy `dep-dcr8ug59fdbs73arpkbg`, reached live on 31 December 2026 at 17:22:41 UTC. Local full regression executed 547 tests successfully in 83.242 seconds; the subsequent 18-test targeted suite passed, including the new discovery route test. Hosted isolated-public-demo executed the final 548 tests in 87.924 seconds and passed its expanded browser journey.
+
+GitHub run [53007218223](https://github.com/Yaqini-Duniya-Technology/nexus-intelligent-farm/actions/runs/53007218223) passed product-foundation, product-browser, inspection-browser, authenticated-core-release, isolated-public-demo and Linux Python 3.13/3.14 jobs. Windows jobs were still in progress when documented, so no final Windows result is claimed. Browser coverage includes guide search and detail content, viewport checks at 360/390/768/1440px, and existing session/permission/record workflows.
+
+Live browser inspection verified the Help landing page with 93 guides, opened the observation guide and its steps/field examples/readiness link, and verified the 260-capability directory with category/status controls and Restricted labels. Physical Android, screen readers and full WCAG review remain outstanding. No new infrastructure, database changes or claims of real-user traction.
