@@ -9,6 +9,7 @@ const base=process.env.NEXUS_PUBLIC_BROWSER_URL;
   const page=await owner.newPage(),review=await viewer.newPage(),errors=[];
   page.on('pageerror',error=>errors.push(error.message));review.on('pageerror',error=>errors.push(error.message));
   async function start(p,role){await p.goto(base+'/demo');await p.locator('#demo-role').selectOption(role);await p.locator('#demo-fictional').check();await p.getByRole('button',{name:'Start Live Demo'}).click();await p.waitForURL('**/app');}
+  for(const width of [360,390,768,1440]){await page.setViewportSize({width,height:900});for(const path of ['/','/demo']){await page.goto(base+path);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,path+' overflow at '+width);}}
   await page.goto(base);assert.equal(await page.locator('.demo-banner').isVisible(),true);
   await start(page,'owner');await page.locator('#dashboard-farm').selectOption('1');await page.waitForFunction(()=>document.getElementById('field-count').textContent==='2');
   const mine=await (await owner.request.get(base+'/api/session')).json();
@@ -29,7 +30,8 @@ const base=process.env.NEXUS_PUBLIC_BROWSER_URL;
   await page.waitForFunction(()=>document.getElementById('resource-records').textContent.includes('DEMO public browser supply'));
   await review.goto(base+'/protected-resources');await review.locator('#resource-farm').selectOption('1');await review.waitForFunction(()=>document.getElementById('resource-scope').textContent.includes('Viewer: read only'));assert.equal(await review.locator('#resource-editor').isVisible(),false);
   for(const width of [360,390,768]){await page.setViewportSize({width,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Public resource overflow at '+width);}
-  await page.goto(base+'/app');await page.getByRole('button',{name:'Sign out',exact:true}).click();await page.waitForURL('**/signin');assert.equal((await owner.request.get(base+'/api/workspace')).status(),401);
+  await page.goto(base+'/app');for(const width of [360,390,768,1440]){await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Dashboard overflow at '+width);}
+  await page.getByRole('button',{name:'Sign out',exact:true}).click();await page.waitForURL('**/signin');assert.equal((await owner.request.get(base+'/api/workspace')).status(),401);
   await viewer.request.post(base+'/api/logout',{headers:{Origin:base,'X-Nexus-CSRF':other.csrf},data:{}});
   assert.deepEqual(errors,[]);await owner.close();await viewer.close();
   console.log('Public demo browser passed: isolated owner/viewer sessions, record persistence, denied viewer/cross-farm/admin access, real resource save, 360/390/768 px layouts and logout.');
