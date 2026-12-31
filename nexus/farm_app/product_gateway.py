@@ -12,7 +12,7 @@ from nexus.farm_app.product_registry import registry
 ASSETS=Path(__file__).with_name('product_assets')
 RELEASE='nexus-protected-resources-v1'
 FILES={'design.css':'text/css; charset=utf-8','product.js':'text/javascript; charset=utf-8','resources.js':'text/javascript; charset=utf-8',
-       'farm-hero.webp':'image/webp','farm-hero-small.webp':'image/webp','favicon.svg':'image/svg+xml'}
+       'crop-fields.webp':'image/webp','crop-fields-small.webp':'image/webp','goat-paddock.webp':'image/webp','goat-paddock-small.webp':'image/webp','farm-hero.webp':'image/webp','farm-hero-small.webp':'image/webp','favicon.svg':'image/svg+xml'}
 CSP="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
 
 
@@ -21,7 +21,10 @@ def make_handler(database):
     class Handler(parent):
         def respond(self,status,body,cookie=None):
             raw=body if isinstance(body,bytes) else json.dumps(body,ensure_ascii=False).encode()
-            if isinstance(body,bytes) and b'<html' in body[:100].lower() and not b'class="site-header"' in body:
+            path=urlparse(self.path).path
+            if isinstance(body,bytes) and status==200 and path in ('/workspace','/field-inspections','/protected-seasons') and b'<html' in body[:100].lower():
+                raw=product_pages.legacy_workspace(body,path)
+            elif isinstance(body,bytes) and b'<html' in body[:100].lower() and not b'class="site-header"' in body:
                 # Add navigation only; preserve each working legacy form and script ID.
                 nav=b'<nav class="legacy-shell" aria-label="NEXUS workspace"><a href="/app">NEXUS workspace</a><a href="/workspace">Farm operations</a><a href="/protected-seasons">Crop seasons</a><a href="/field-inspections">Inspections</a><a href="/protected-resources">Farm resources</a><a href="/features">All features</a><a href="/help">Help</a><a href="/account">Account and recovery</a></nav>'
                 raw=raw.replace(b'href="/">Account and notes',b'href="/account">Account and notes')

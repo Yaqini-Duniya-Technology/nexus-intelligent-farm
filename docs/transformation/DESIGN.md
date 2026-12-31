@@ -39,3 +39,19 @@ Functional commit `1c3dc564d1b561453505276ecb4eebb1e5324152` passed product-foun
 Render deployment `dep-dcr4ctflk1mc738703jg` reached live on 31 December 2026 at 12:12:04 UTC. Live browser inspection verified the new homepage and demo welcome, started a fictional crop-owner session, selected Green Valley Farm, and displayed two fields, one observation and one review task from stored synthetic records. The original illustration, limits and fictional-only banner remain. No new paid resources or schema changes. Same public URL: https://nexus-ydtech-live-demo.onrender.com/ .
 
 Remaining design scope: unique species/category imagery, bundled font assets, consistent shell across legacy workflow forms, full accessibility review and genuine-device usability tests. This is the first three-screen design pass, not completion of the full transformation.
+
+
+## Farming solutions and shared workflow shell — 31 December 2026
+
+Branch `design/farming-solutions-and-workflows` adds image-led crop, livestock and mixed-farming pages, a visible farming-environment switch, three-step workflow explanations, explicit readiness badges and category images on homepage cards. Livestock and mixed operations remain Upcoming; no backend readiness is inferred from their new presentation. Mixed uses the existing original farm illustration.
+
+Two new original scenes were generated with the connected image tool: maize/cassava cultivation and goats in a fenced paddock. No real person/customer photographs were used. Original PNGs remain in generated_images, with automatically saved image-generation outputs. The WebP derivatives in product_assets are project assets, not third-party stock photography or evidence of customer farms. The illustration captions and alt text make that distinction explicit.
+
+Asset register:
+- crop-fields.webp: 1200×800, 263,288 bytes; crop-fields-small.webp: 600×400, 75,620 bytes. Original exec-92d72507-333f-49a3-9a7d-f89cce4956d0.png.
+- goat-paddock.webp: 1200×800, 252,018 bytes; goat-paddock-small.webp: 600×400, 68,762 bytes. Original exec-f36d42a3-ec6a-446c-bd69-b5f692de436a.png.
+- Generated illustrative assets, 31 December 2026; no third-party image licence required or customer endorsement asserted. ImageMagick used only for responsive resizing/compression. Explicit dimensions, mobile picture sources and lazy-loaded homepage thumbnails limit layout shift and bandwidth.
+
+The shared workspace_shell now supplies the same grouped navigation to overview, resources, field operations, seasons and inspections in both the loopback gateway and isolated public adapter. legacy_workspace adapts only three checked-in templates; it preserves operational forms, all IDs and script URLs and replaces their old page-level styling with scoped shared styles. It does not expose additional routes or change server authorisation. Original templates remain intact for their standalone launchers.
+
+Release gates: full local workspace suite; existing product, inspection and isolated-public-demo browser journeys; expanded public solution and protected-workflow viewport checks. No deployment or pass result is claimed until recorded below. Rollback target: preceding functional design release 1c3dc564d1b561453505276ecb4eebb1e5324152. No migration or real-data change.

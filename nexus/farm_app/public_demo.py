@@ -219,7 +219,7 @@ def create_app(*,origin=None,manager=None,testing=False):
             database=instance.database
             if request.method=='GET':
                 if path in PRIVATE_PAGES:
-                    workflows.read(database,token());return demo_html((ROOT/PRIVATE_PAGES[path]).read_bytes())
+                    workflows.read(database,token());return demo_html(pages.legacy_workspace((ROOT/PRIVATE_PAGES[path]).read_bytes(),path))
                 if path in ('/app','/protected-resources'):
                     workflows.read(database,token())
                     return demo_html(pages.app() if path=='/app' else pages.resource_workspace())
