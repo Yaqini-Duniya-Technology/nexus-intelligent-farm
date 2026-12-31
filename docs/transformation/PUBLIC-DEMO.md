@@ -78,3 +78,10 @@ Functional release `58e5e220f313721e6421c8b40feb1fa61c4e4e9d` is live as deploy 
 Functional source `f1fb58fde72b6962b3225d415f810a4cbfd5666c` is live as Render deploy `dep-dcr8ug59fdbs73arpkbg`. Help at /help now provides task entry points, category search, paginated access to all 93 guides and full individual guide pages. Features at /features provides six category entry points and shared filtered/paginated access to all 260 capabilities with public restrictions preserved.
 
 Final hosted release gate passed 548 tests plus product/public browser journeys; live visual inspection confirmed Help, observation guide and directory. See DESIGN.md for exact scope and Windows job limitations. The preceding functional presentation source 58e5e220f313721e6421c8b40feb1fa61c4e4e9d remains the rollback target. No migrations or paid infrastructure changes.
+
+
+## Daily record-entry guidance release
+
+Functional source `13ec31e6daedb4087312da27cb48fe1493c059b1` is live as Render deploy `dep-dcr9553l550s73c2f46g`. Protected forms now have contextual field guidance and linked native-validation summaries. Observation entry has clearer required/optional explanations and responsive layout; empty record lists explain the next step. Backend validation, farm permissions and payloads are unchanged.
+
+Local and hosted release suites each passed 548 tests; hosted product/inspection/public browser checks passed. Live browser verified incomplete-form feedback, retained fictional note, correction, actual observation persistence and its review task. See DESIGN.md for details and pending Windows verification. Rollback target remains prior functional discovery release f1fb58fde72b6962b3225d415f810a4cbfd5666c. No migration or paid infrastructure. Unsaved text is not autosaved or available after closing/reloading the tab.

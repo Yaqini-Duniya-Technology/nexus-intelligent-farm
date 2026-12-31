@@ -95,3 +95,14 @@ Branch design/daily-record-guidance adds a small shared presentation script to p
 The observation form gains a responsive two-column desktop layout, clearer required/optional explanations, and a plain-language heading. Existing browser validation, CSRF, farm permissions, draft-discard confirmations, inspection retry/conflict protection and save handlers remain intact. Empty field/observation/task/work/follow-up lists now explain the next step; season and inspection empty states give useful context. Record guidance is scoped to shared protected forms; standalone legacy servers retain their original route boundaries.
 
 The public browser gate now checks that an incomplete observation sends no save request, retains entered notes, exposes a linked validation summary and field description, then successfully saves after the missing field is supplied. Existing role/isolation/resource/inspection/viewport tests remain. No offline/autosave claim is made: unsaved text is held only by the existing page memory and can be lost on reload/closure. Rollback source: preceding functional discovery release f1fb58fde72b6962b3225d415f810a4cbfd5666c. No database migration.
+
+
+### Verified daily form release
+
+Functional source `13ec31e6daedb4087312da27cb48fe1493c059b1` reached live as Render deploy `dep-dcr9553l550s73c2f46g` on 31 December 2026 at 17:36:53 UTC. Local full suite: 548 tests passed, 86.752 seconds. Hosted isolated-public-demo gate reran 548 tests in 69.101 seconds and passed its browser journey, including no POST on an invalid observation, retained note, field description and successful corrected save.
+
+GitHub run [53009353538](https://github.com/Yaqini-Duniya-Technology/nexus-intelligent-farm/actions/runs/53009353538) passed product-foundation, product-browser, inspection-browser, authenticated-core-release, isolated-public-demo and Linux Python 3.13/3.14 jobs. Windows jobs were still in progress when documented; no final Windows result is claimed.
+
+Live browser verification created a fictional crop session, selected its farm, entered a fictional note while omitting the field, observed the linked validation summary and retained text, selected the field, and saved. The refreshed stored list showed the observation and its new pending review task. Visual inspection confirmed the responsive two-column form and contextual helper text. No genuine farm records were accessed or changed.
+
+Coverage limits: live manual inspection focused on observation entry. Existing hosted journeys cover inspections/resources and layout; this phase is not a complete screen-reader, physical-device, or all-fields usability audit. Unsaved drafts remain page-memory only, not offline storage.
