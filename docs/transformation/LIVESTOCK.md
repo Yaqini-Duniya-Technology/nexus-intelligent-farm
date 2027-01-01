@@ -36,4 +36,14 @@ A contextual Help panel and `/help?topic=livestock-care-observations` explain re
 
 New tests cover real persistence, owner/editor/viewer permissions, cross-farm and source isolation, reference/species checks, malformed dates/fields, revoked/disabled/expired accounts, platform-admin boundaries, concurrent retries, append-only history, audit rollback, pagination, backup preservation and public-demo isolation/quotas. The browser journey creates a group, animal and care note, checks literal markup rendering, denies a viewer write and confirms visitor separation. Existing crop, inspection, resource and four-viewport journeys remain release gates.
 
-Verification results will be appended after the executed release checks. Physical Android, screen-reader testing, professional veterinary review and a full WCAG audit remain outstanding. No legal or production-security certification is implied.
+Verified release, 1 January 2027: source `4947c6c43e1954790f5b832643519452646c0b3f`, Render deploy `dep-dcrr3gqvcj2c73889ipg`, live at 15:02:11 Africa/Lagos. Dedicated entry: https://nexus-ydtech-live-demo.onrender.com/demo?workspace=livestock . Existing free service retained; no paid infrastructure or genuine farmer database used.
+
+Executed verification:
+
+- Local livestock/API/demo targeted suite: 14 passed; full suite: 564 passed in 91.094 seconds. Guide assertions updated from 93 to 94; guide suite: 12 passed.
+- Hosted full suite: 564 passed in 68.607 seconds. All nine jobs in [release workflow 53148424262](https://github.com/Yaqini-Duniya-Technology/nexus-intelligent-farm/actions/runs/53148424262) completed successfully, including Linux/Windows Python 3.13/3.14 and browser jobs.
+- Hosted Chromium exercised group, animal and care creation, literal-text rendering, viewer denial, independent visitor isolation, dedicated livestock entry and populated forms at 360/390/768/1440 pixels. Existing crop/resource/inspection journeys passed.
+- Python compilation, JavaScript syntax checks and whitespace checks passed. Local Chromium download failed; browser proof comes from the successful hosted run, not a local browser execution.
+- Manual live browser: dedicated entry reached `/livestock`; owner farm selection loaded the fictional goat herd, identified animal and care history. A new fictional care observation saved as record #2 and appeared in retrieved history with stored totals increasing to two. Render first showed its normal free-service wake-up screen, then loaded successfully.
+
+The registry now has 261 capabilities and Help has 94 guides. Registration correction UI, structured veterinary/production workflows, durable supervised pilot accounts and offline synchronisation remain future work. Physical Android, screen-reader testing, professional veterinary review and a full WCAG audit remain outstanding. No legal or production-security certification is implied.

@@ -52,3 +52,9 @@ The additive public adapter passed 547 local workspace tests (56.538 seconds), w
 At functional commit `c6e7c4211eeaed54f0eef734863fb314035f50ee`, the hosted isolated-public-demo job passed 547 tests (67.520 seconds) plus its two-context browser gate. It verified owner/viewer separation, denied viewer/cross-farm/admin operations, actual resource persistence, 360/390/768 px layouts and logout. The first browser attempt found a default-form ordering bug introduced by WSGI JSON sorting; it was fixed rather than bypassed, and the passing source was deployed.
 
 Render deploy `dep-dcqm1fqvcj2c73a2tfig` reached live. External HTTPS checks then passed against https://nexus-ydtech-live-demo.onrender.com, including real disposable demo account sessions and stored records. An unauthenticated live browser loaded the site, started a fictional session and displayed its dashboard and stock/equipment records. See PUBLIC-DEMO.md for the addresses, infrastructure, exact release and remaining limits. These checks cover the bounded synthetic demo; they do not certify a genuine-data production pilot.
+
+
+
+## Livestock foundation — 1 January 2027
+
+Livestock foundation release: 14 new targeted tests passed; final full suite 564 passed locally and in hosted CI. All nine jobs in workflow 53148424262 completed successfully, including Windows/Linux Python 3.13/3.14 and browser regression checks. Live browser verified seeded livestock records and persisted care record #2. Detailed scope, limitations and release identifiers: [LIVESTOCK.md](LIVESTOCK.md).

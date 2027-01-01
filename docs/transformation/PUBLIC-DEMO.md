@@ -113,3 +113,9 @@ Features: https://nexus-ydtech-live-demo.onrender.com/features
 Roadmap: https://nexus-ydtech-live-demo.onrender.com/roadmap
 
 Rollback functional source: `5ca23c55e48ae1b9283511b89cba96df2eaee977`. No migrations or paid infrastructure. This documentation-only follow-up does not require another runtime deployment.
+
+
+
+## Livestock foundation — 1 January 2027
+
+Basic livestock records are now deployed at https://nexus-ydtech-live-demo.onrender.com/demo?workspace=livestock . Each visitor receives a fictional goat herd, identified goat and care note in a temporary isolated database. Farmer writes and reviewer read-only restrictions retain existing quotas and actual/test separation. Live care-note persistence was manually verified. Full release evidence and rollback: [LIVESTOCK.md](LIVESTOCK.md).

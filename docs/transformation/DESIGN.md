@@ -190,3 +190,9 @@ Hosted isolated-public-demo passed 550 tests in 61.785 seconds and its complete 
 Local Python compilation, Node syntax, rendered scene-reference uniqueness and distinct hashes for all eleven new files passed. Live desktop visual inspection confirmed the new feature image cards. Physical Android, screen-reader and full accessibility review remain outstanding. No genuine farm data, authentication, schema or paid infrastructure changed. Auto-deploy remains off; documentation-only follow-up does not redeploy runtime. Rollback functional source: `65d8f08e2bf186babb84b1786507a508687769c7`.
 
 Live unauthenticated HTTP verification confirmed all three pages and all 14 image URLs returned 200 with WebP content. All 14 canonical paths and byte hashes were distinct: homepage 4, feature categories 6, roadmap stages 4.
+
+
+
+## Livestock foundation — 1 January 2027
+
+The shared navigation now opens working Livestock records. Three responsive forms cover group registration, animal identity and care observations, followed by stored records and honest pilot limitations. Existing distinct homepage/feature/roadmap artwork is preserved. Hosted browser checks cover populated forms at 360/390/768/1440 pixels. See [LIVESTOCK.md](LIVESTOCK.md).
