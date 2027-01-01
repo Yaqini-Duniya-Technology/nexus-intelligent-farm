@@ -6,12 +6,12 @@ from contextlib import closing
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 from nexus.farm_app import authenticated_workspace, local_accounts, product_pages, protected_resources, request_inputs
-from nexus.farm_app import scoped_access as access, workspace_access
+from nexus.farm_app import scoped_access as access, workspace_access, protected_livestock as livestock
 from nexus.farm_app.product_registry import registry
 
 ASSETS=Path(__file__).with_name('product_assets')
-RELEASE='nexus-protected-resources-v1'
-FILES={'feature-records.webp':'image/webp','feature-resources.webp':'image/webp','feature-animals.webp':'image/webp','feature-market.webp':'image/webp','feature-twin.webp':'image/webp','feature-offline.webp':'image/webp','roadmap-records.webp':'image/webp','roadmap-pilot.webp':'image/webp','roadmap-livestock.webp':'image/webp','roadmap-services.webp':'image/webp','home-mixed.webp':'image/webp','workspace-interface.js':'text/javascript; charset=utf-8','cattle-pasture.webp':'image/webp','poultry-house.webp':'image/webp','fonts/manrope-regular.woff2':'font/woff2','fonts/manrope-bold.woff2':'font/woff2','fonts/OFL-Manrope.txt':'text/plain; charset=utf-8','record-guidance.js':'text/javascript; charset=utf-8','design.css':'text/css; charset=utf-8','product.js':'text/javascript; charset=utf-8','resources.js':'text/javascript; charset=utf-8',
+RELEASE='nexus-livestock-records-v1'
+FILES={'livestock.js':'text/javascript; charset=utf-8','feature-records.webp':'image/webp','feature-resources.webp':'image/webp','feature-animals.webp':'image/webp','feature-market.webp':'image/webp','feature-twin.webp':'image/webp','feature-offline.webp':'image/webp','roadmap-records.webp':'image/webp','roadmap-pilot.webp':'image/webp','roadmap-livestock.webp':'image/webp','roadmap-services.webp':'image/webp','home-mixed.webp':'image/webp','workspace-interface.js':'text/javascript; charset=utf-8','cattle-pasture.webp':'image/webp','poultry-house.webp':'image/webp','fonts/manrope-regular.woff2':'font/woff2','fonts/manrope-bold.woff2':'font/woff2','fonts/OFL-Manrope.txt':'text/plain; charset=utf-8','record-guidance.js':'text/javascript; charset=utf-8','design.css':'text/css; charset=utf-8','product.js':'text/javascript; charset=utf-8','resources.js':'text/javascript; charset=utf-8',
        'crop-fields.webp':'image/webp','crop-fields-small.webp':'image/webp','goat-paddock.webp':'image/webp','goat-paddock-small.webp':'image/webp','farm-hero.webp':'image/webp','farm-hero-small.webp':'image/webp','favicon.svg':'image/svg+xml'}
 CSP="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
 
@@ -59,6 +59,17 @@ def make_handler(database):
                 if parsed.path=='/robots.txt':
                     raw=b'User-agent: *\nDisallow: /\n';self.send_response(200);self.send_header('Content-Type','text/plain');self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw);return
                 if parsed.path=='/api/features':return self.respond(200,registry())
+                if parsed.path=='/api/livestock':
+                    if set(query)-{'farm_id','source','offset'}:raise ValueError('Unknown livestock filter')
+                    def livestock_number(key,default=None):
+                        value=query.get(key)
+                        if value is None:return default
+                        if not value.isascii() or not value.isdigit() or len(value)>9:raise ValueError('Invalid livestock identifier')
+                        return int(value)
+                    return self.respond(200,livestock.read(database,self.token(),livestock_number('farm_id'),source=query.get('source','actual'),offset=livestock_number('offset',0)))
+                if parsed.path=='/livestock':
+                    workspace_access.read(database,self.token())
+                    return self.respond(200,product_pages.livestock_workspace())
                 if parsed.path=='/api/protected-resources':
                     if set(query)-{'farm_id','field_id','source','kind','history','offset'}:raise ValueError('Unknown resource filter')
                     def number(key,default=None):
@@ -99,7 +110,7 @@ def make_handler(database):
                 if raw:return self.respond(200,raw)
                 return super().do_GET()
             except access.AccessError as error:
-                if parsed.path in ('/app','/protected-resources') and error.status==401:
+                if parsed.path in ('/app','/protected-resources','/livestock') and error.status==401:
                     self.send_response(303);self.send_header('Location','/signin');self.send_header('Cache-Control','no-store');self.send_header('Content-Length','0');self.end_headers();return
                 return self.respond(error.status,{'error':str(error)})
             except (ValueError,TypeError,OverflowError):return self.respond(400,{'error':'Check the selected filters and try again'})
@@ -107,16 +118,16 @@ def make_handler(database):
 
         def do_POST(self):
             parsed=urlparse(self.path)
-            if parsed.path!='/api/protected-resources':return super().do_POST()
+            if parsed.path not in ('/api/protected-resources','/api/livestock'):return super().do_POST()
             if not self.valid_host() or self.headers.get_all('Origin',[])!=['http://'+self.headers.get('Host','')]:
                 return self.respond(403,{'error':'Matching local Origin required'})
             try:
                 if parsed.query:raise ValueError('Do not use query parameters when saving')
                 if len(self.headers.get_all('X-Nexus-CSRF',[]))>1:raise access.AccessError('Refresh before saving')
                 data=request_inputs.parse_object(request_inputs.read_request(self))
-                return self.respond(200,protected_resources.save(database,self.token(),self.headers.get('X-Nexus-CSRF'),data))
+                return self.respond(200,(livestock.save if parsed.path=='/api/livestock' else protected_resources.save)(database,self.token(),self.headers.get('X-Nexus-CSRF'),data))
             except access.AccessError as error:return self.respond(error.status,{'error':str(error)})
-            except protected_resources.ResourceConflict as error:return self.respond(409,{'error':str(error)})
+            except (protected_resources.ResourceConflict,livestock.LivestockConflict) as error:return self.respond(409,{'error':str(error)})
             except request_inputs.RequestError as error:
                 self.close_connection=True
                 return self.respond(error.status,{'error':str(error)})

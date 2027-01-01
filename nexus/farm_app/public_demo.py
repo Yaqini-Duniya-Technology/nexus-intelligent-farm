@@ -16,13 +16,13 @@ from urllib.parse import urlparse,urlencode
 from flask import Flask,Response,g,jsonify,redirect,request
 from werkzeug.exceptions import HTTPException
 from nexus.farm_app import product_pages as pages,product_gateway as local_gateway
-from nexus.farm_app import workspace_access as workflows,protected_resources as resources
+from nexus.farm_app import workspace_access as workflows,protected_resources as resources,protected_livestock as livestock
 from nexus.farm_app import scoped_access as access,local_accounts,request_inputs
 from nexus.farm_app.field_inspections import InspectionConflict
 from nexus.farm_app.product_registry import registry
 from nexus.farm_app.public_demo_store import DemoManager,DemoLimit
 
-RELEASE='nexus-public-demo-v1'
+RELEASE='nexus-public-demo-livestock-v1'
 COOKIE='__Host-nexus_demo'
 ROOT=Path(__file__).parent
 PRIVATE_PAGES={'/workspace':'authenticated_workspace.html','/field-inspections':'authenticated_inspections.html','/protected-seasons':'authenticated_seasons.html'}
@@ -57,12 +57,13 @@ def demo_html(raw):
     return Response(html,content_type='text/html; charset=utf-8')
 
 
-def demo_entry(role='owner'):
-    if role not in ('owner','viewer'):raise ValueError('Choose crop farmer or reviewer')
-    body='''<section class="demo-welcome"><aside class="demo-scene"><img src="/product-assets/farm-hero.webp" width="1680" height="946" alt="Illustrative Nigerian farmers reviewing records beside crops"><div><p class="eyebrow">EXPLORE BEFORE YOU COMMIT</p><h1>A farm to explore.<br>A future to imagine.</h1><p>Try the working crop and resource tools. Discover the wider NEXUS vision at your own pace.</p><small>Original illustration. Not a NEXUS customer farm.</small></div></aside><div class="demo-panel"><p class="eyebrow">YOUR GUIDED FIRST STEP</p><h2>Welcome to your<br>NEXUS demo.</h2><p class="muted">A fictional maize and cassava farm is ready for you. Choose how you would like to explore.</p><form id="public-demo-start"><label>Choose your demo role<select id="demo-role"><option value="owner">Crop farmer — create and correct demo records</option><option value="viewer">Reviewer — read-only sample farm</option></select></label><div class="role-explainer"><strong>Crop farmer</strong><p>Record observations, explore inspections and seasons, and manage fictional farm resources.</p><strong>Reviewer</strong><p>Explore the same workflows with read-only permissions.</p></div><label class="consent-row"><input type="checkbox" id="demo-fictional" required><span>I will use fictional information only. I understand that these entries are temporary.</span></label><button type="submit">Start Live Demo →</button><p id="demo-message" role="status" aria-live="polite"></p></form><p class="demo-assurance">No email or password required · Separate session for each visitor</p><details class="demo-boundaries"><summary>What to expect and what is still coming</summary><p>Working workflows include fields, observations, human-review tasks, follow-ups, seasons, inspections and twelve resource workflows.</p><p>Entries expire after 20 minutes of inactivity, one hour, or a service restart. Free hosting can take longer to wake up. Use fictional information only.</p><p>Livestock, mixed-farm operations, commerce and finance remain previews. No real payments, uploads, external notifications or verified AI diagnoses are enabled. Genuine farmer pilots require a separate environment.</p></details><a class="section-link" href="/evaluator">Reviewing NEXUS for a programme? Start here →</a></div></section>'''
+def demo_entry(role='owner',workspace='crop'):
+    if role not in ('owner','viewer') or workspace not in ('crop','livestock'):raise ValueError('Choose a supported demo role and workspace')
+    body='''<section class="demo-welcome"><aside class="demo-scene"><img src="/product-assets/farm-hero.webp" width="1680" height="946" alt="Illustrative Nigerian farmers reviewing records beside crops"><div><p class="eyebrow">EXPLORE BEFORE YOU COMMIT</p><h1>A farm to explore.<br>A future to imagine.</h1><p>Try working crop, livestock-record and resource tools. Discover the wider NEXUS vision at your own pace.</p><small>Original illustration. Not a NEXUS customer farm.</small></div></aside><div class="demo-panel"><p class="eyebrow">YOUR GUIDED FIRST STEP</p><h2>Welcome to your<br>NEXUS demo.</h2><p class="muted">A fictional maize, cassava and goat farm is ready for you. Choose how you would like to explore.</p><form id="public-demo-start"><label>Choose your demo role<select id="demo-role"><option value="owner">Farmer — crop and livestock records</option><option value="viewer">Reviewer — read-only sample farm</option></select></label><div class="role-explainer"><strong>Farmer</strong><p>Record observations, explore inspections and seasons, manage fictional resources and keep basic livestock records.</p><strong>Reviewer</strong><p>Explore the same workflows with read-only permissions.</p></div><label class="consent-row"><input type="checkbox" id="demo-fictional" required><span>I will use fictional information only. I understand that these entries are temporary.</span></label><button type="submit">Start Live Demo →</button><p id="demo-message" role="status" aria-live="polite"></p></form><p class="demo-assurance">No email or password required · Separate session for each visitor</p><details class="demo-boundaries"><summary>What to expect and what is still coming</summary><p>Working workflows include fields, observations, human-review tasks, follow-ups, seasons, inspections, twelve resource workflows, and animal/group registration with care observations.</p><p>Entries expire after 20 minutes of inactivity, one hour, or a service restart. Free hosting can take longer to wake up. Use fictional information only.</p><p>Advanced livestock care, mixed-farm summaries, commerce and finance remain previews. No real payments, uploads, external notifications or verified AI diagnoses are enabled. Genuine farmer pilots require a separate environment.</p></details><a class="section-link" href="/evaluator">Reviewing NEXUS for a programme? Start here →</a></div></section>'''
+    body=body.replace('<form id="public-demo-start">','<form id="public-demo-start" data-workspace="'+workspace+'">')
     if role=='viewer':body=body.replace('<option value="viewer">','<option value="viewer" selected>')
     body=body.replace('<p class="demo-assurance">','<p class="demo-guide-link"><a href="/getting-started">First visit? Follow the guided path →</a></p><p class="demo-assurance">')
-    return demo_html(pages.page('Try Live Demo',body,'/demo',private=True,script='demo.js'))
+    return demo_html(pages.page('Try Live Demo',body,'/demo',private=True,script='demo.js?v=20270101-livestock-1'))
 
 
 def feature_directory(args):
@@ -158,7 +159,7 @@ def create_app(*,origin=None,manager=None,testing=False):
             return jsonify(error=str(error)),error.status
         if isinstance(error,DemoLimit):
             response=jsonify(error=str(error));response.status_code=429;response.headers['Retry-After']='60';return response
-        if isinstance(error,(InspectionConflict,resources.ResourceConflict)):return jsonify(error=str(error)),409
+        if isinstance(error,(InspectionConflict,resources.ResourceConflict,livestock.LivestockConflict)):return jsonify(error=str(error)),409
         if isinstance(error,request_inputs.RequestError):return jsonify(error=str(error)),error.status
         if isinstance(error,(ValueError,TypeError,OverflowError)):return jsonify(error='Check the selected fields and try again.'),400
         if isinstance(error,HTTPException):return jsonify(error='Request unavailable'),error.code
@@ -180,7 +181,8 @@ def create_app(*,origin=None,manager=None,testing=False):
             if path in SCRIPTS:return Response((ROOT/SCRIPTS[path]).read_bytes(),content_type='text/javascript; charset=utf-8')
             if path=='/robots.txt':return Response('User-agent: *\nDisallow: /\n',content_type='text/plain')
             if path=='/':return demo_html(pages.home())
-            if path in ('/demo','/signin'):return demo_entry(query({'role'}).get('role','owner'))
+            if path in ('/demo','/signin'):
+                args=query({'role','workspace'});return demo_entry(args.get('role','owner'),args.get('workspace','crop'))
             if path=='/features':return feature_directory(query({'q','category','status','offset'}))
             if path.startswith('/features/'):return feature_detail(path.removeprefix('/features/'))
             if path=='/api/features':return jsonify(public_registry())
@@ -193,7 +195,7 @@ def create_app(*,origin=None,manager=None,testing=False):
             if public:return demo_html(public)
         if request.method=='POST' and path=='/api/demo/start':
             payload=data()
-            if set(payload)!={'role','fictional_only'} or payload.get('fictional_only') is not True:raise ValueError('Confirm fictional-only demonstration use')
+            if set(payload)-{'role','fictional_only','workspace'} or not {'role','fictional_only'}<=set(payload) or payload.get('workspace','crop') not in ('crop','livestock') or payload.get('fictional_only') is not True:raise ValueError('Confirm fictional-only demonstration use')
             old=token()
             if old:
                 try:
@@ -202,21 +204,24 @@ def create_app(*,origin=None,manager=None,testing=False):
                     if error.status!=401:raise
                     old=''
             session_token,csrf=demo.start(payload['role'],old)
-            response=jsonify(started=True,csrf=csrf,next='/app',fictional=True)
+            response=jsonify(started=True,csrf=csrf,next='/livestock' if payload.get('workspace')=='livestock' else '/app',fictional=True)
             response.set_cookie(COOKIE,session_token,secure=True,httponly=True,samesite='Strict',path='/',max_age=3600)
             return response
         # This allowlist is deliberately independent of every legacy HTTP route.
-        reads={'/app','/workspace','/field-inspections','/protected-seasons','/protected-resources','/api/session','/api/workspace','/api/field-inspections','/api/protected-seasons','/api/protected-resources'}
-        writes={'/api/workspace','/api/field-inspections','/api/protected-seasons','/api/protected-resources','/api/logout'}
+        reads={'/livestock','/api/livestock','/app','/workspace','/field-inspections','/protected-seasons','/protected-resources','/api/session','/api/workspace','/api/field-inspections','/api/protected-seasons','/api/protected-resources'}
+        writes={'/api/livestock','/api/workspace','/api/field-inspections','/api/protected-seasons','/api/protected-resources','/api/logout'}
         if (request.method=='GET' and path not in reads) or (request.method=='POST' and path not in writes):return jsonify(error='Unavailable in the public demonstration'),404
         with demo.session(token(),rate=path!='/api/logout') as instance:
             database=instance.database
             if request.method=='GET':
                 if path in PRIVATE_PAGES:
                     workflows.read(database,token());return demo_html(pages.legacy_workspace((ROOT/PRIVATE_PAGES[path]).read_bytes(),path))
-                if path in ('/app','/protected-resources'):
+                if path in ('/app','/protected-resources','/livestock'):
                     workflows.read(database,token())
-                    return demo_html(pages.app(demo_role=instance.role) if path=='/app' else pages.resource_workspace())
+                    return demo_html(pages.app(demo_role=instance.role) if path=='/app' else pages.livestock_workspace() if path=='/livestock' else pages.resource_workspace())
+                if path=='/api/livestock':
+                    args=query({'farm_id','source','offset'})
+                    return jsonify(livestock.read(database,token(),number(args,'farm_id'),source=args.get('source','actual'),offset=number(args,'offset',0)))
                 if path=='/api/protected-resources':
                     args=query({'farm_id','field_id','source','kind','history','offset'})
                     if args.get('history','false') not in ('true','false'):raise ValueError('Invalid history')
@@ -230,6 +235,7 @@ def create_app(*,origin=None,manager=None,testing=False):
                 access.logout(database,token(),csrf);demo.retire(token())
                 response=jsonify(signed_out=True);response.delete_cookie(COOKIE,path='/',secure=True,httponly=True,samesite='Strict');return response
             demo.check_write_quota(instance)
+            if path=='/api/livestock':return jsonify(livestock.save(database,token(),csrf,payload))
             if path=='/api/protected-resources':return jsonify(resources.save(database,token(),csrf,payload))
             if path=='/api/field-inspections':
                 if payload.get('operation','inspection')!='inspection':raise ValueError('Inspection operation required')
@@ -237,3 +243,4 @@ def create_app(*,origin=None,manager=None,testing=False):
             if path=='/api/protected-seasons' and payload.get('operation') not in ('season','season_context'):raise ValueError('Season operation required')
             return jsonify(workflows.change(database,token(),csrf,payload))
     return app
+

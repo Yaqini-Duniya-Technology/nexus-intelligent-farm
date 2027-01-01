@@ -4,7 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 
 STATUSES = {'Available','Available — Pilot','In Development','Upcoming','Experimental','Restricted'}
-PROTECTED_ROUTES = {'/workspace','/field-inspections','/protected-seasons','/protected-resources','/admin','/signin'}
+PROTECTED_ROUTES = {'/workspace','/field-inspections','/protected-seasons','/protected-resources','/livestock','/admin','/signin'}
 
 @lru_cache(maxsize=1)
 def registry():
@@ -27,3 +27,4 @@ def search(query='', category='', status=''):
         raise ValueError('Search filters must be 200 characters or fewer')
     words=query.casefold().split()
     return [f for f in registry()['features'] if (not category or f['category']==category) and (not status or f['status']==status) and all(w in (f['name']+' '+f['purpose']+' '+f['category']).casefold() for w in words)]
+

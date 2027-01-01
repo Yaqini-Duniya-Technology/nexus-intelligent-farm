@@ -5669,6 +5669,52 @@
       "after_save": "Refresh and verify the saved result. Read docs/security/ACCOUNT_GUIDE.md and the pilot embedded Help.",
       "fields": [],
       "example_notice": "Fictional examples are format illustrations only. Replace account IDs and private paths with verified values. Never share passwords or recovery credentials."
+    },
+    {
+      "id": "livestock-care-observations",
+      "title": "Register livestock and record care observations",
+      "category": "Livestock farming",
+      "routes": [
+        {
+          "path": "/livestock"
+        }
+      ],
+      "forms": [
+        "form[data-kind=group]",
+        "form[data-kind=animal]",
+        "form[data-kind=care]"
+      ],
+      "purpose": "Keep basic animal/group identity and dated reported care notes in your assigned farm.",
+      "steps": [
+        "Select your assigned farm and Actual or Test source. Public demo records are always fictional.",
+        "Optionally create a herd, poultry flock or fish batch. A group record is not its headcount.",
+        "Enter a unique animal identification and species. Name, breed, birth date and group are optional; unknown sex is allowed.",
+        "For a care note, select an animal or group on the current page. Describe facts you observed and choose a category. Blank observation time uses submission time.",
+        "Save once and retrieve the stored record. Use page controls for older records. If a response is uncertain, inspect saved records before a manual retry."
+      ],
+      "save_effect": "Creates an immutable group, animal or care observation with the authenticated reporter and farm scope. No diagnosis, prescription, payment, external message or animal action runs.",
+      "after_save": "Inspect saved records and care history. Registration edits and deletion are not enabled. Clearly label later care clarifications and ask the operator about incorrect registration. Unsaved entries stay in the tab only; there is no offline storage.",
+      "fields": [
+        {
+          "selector": "input[name=identifier]",
+          "label": "Identification",
+          "meaning": "Required animal identity unique within this farm and source. Reuse the existing identity instead of registering the same animal again.",
+          "example": "DEMO-GOAT-002"
+        },
+        {
+          "selector": "select[name=species]",
+          "label": "Species",
+          "meaning": "Required basic record category. Group and animal species must match. Recording fish identity does not enable aquaculture production management.",
+          "example": "goat"
+        },
+        {
+          "selector": "textarea[name=note]",
+          "label": "Care observation",
+          "meaning": "Report what you observed. Distinguish facts from suspected causes. Do not put private credentials here. Serious illness or injury needs a qualified veterinarian.",
+          "example": "DEMO: Animal observed eating forage at the morning check. Cause of any symptom is unknown."
+        }
+      ],
+      "example_notice": "Fictional format examples only. Do not treat educational notes or recorded symptoms as a veterinary diagnosis."
     }
   ],
   "glossary": {

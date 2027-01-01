@@ -10,7 +10,7 @@ from contextlib import contextmanager,closing
 from dataclasses import dataclass,field
 from datetime import datetime,timedelta,timezone
 from pathlib import Path
-from nexus.farm_app import local_accounts,scoped_access as access,farm_resources
+from nexus.farm_app import local_accounts,scoped_access as access,farm_resources,protected_livestock
 from nexus.farm_app.store import FarmStore
 from nexus.farm_app.audit import initialize_audit
 from nexus.farm_app.atomic import create_observation_atomic
@@ -52,6 +52,14 @@ def seed(directory,role):
     migrate(path,directory/'migration-backup')
     password=secrets.token_urlsafe(32);username='demo-'+role
     account=local_accounts.create(path,username,password);local_accounts.grant(path,account,farm,role)
+    # Fixed fictional fixtures only. No request payload or genuine database is
+    # accepted by this seeder. Viewer HTTP writes still use the protected service.
+    with closing(local_accounts.connect(path)) as db,db:
+        db.execute('BEGIN IMMEDIATE');protected_livestock.initialize(db)
+        created=datetime.now(timezone.utc).isoformat()
+        group=db.execute('INSERT INTO nexus_livestock_groups(farm_id,source,name,species,group_type,created_at,actor_id) VALUES (?,?,?,?,?,?,?)',(farm,'actual','DEMO goat herd','goat','herd',created,account)).lastrowid
+        animal=db.execute('INSERT INTO nexus_livestock_animals(farm_id,source,identifier,name,species,breed,sex,born_on,group_id,created_at,actor_id) VALUES (?,?,?,?,?,?,?,?,?,?,?)',(farm,'actual','DEMO-GOAT-001','DEMO Amina','goat','Not verified','female',None,group,created,account)).lastrowid
+        db.execute('INSERT INTO nexus_livestock_care(farm_id,source,target_kind,target_id,category,observed_at,note,created_at,actor_id) VALUES (?,?,?,?,?,?,?,?,?)',(farm,'actual','animal',animal,'general',created,'DEMO: Goat observed eating forage. Fictional report only; no health diagnosis.',created,account))
     token,csrf=access.login(path,username,password)
     return path,token,csrf
 
@@ -143,7 +151,7 @@ class DemoManager:
         if instance.database.stat().st_size>=4*1024*1024:raise DemoLimit('This demo reached its storage limit. Start a fresh demo.')
         with closing(sqlite3.connect(instance.database.resolve().as_uri()+'?mode=ro',uri=True)) as db:
             names={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            tracked={'fields','observations','tasks','task_actions','followups','field_inspections','crop_seasons','observation_season_history','resource_entries','nexus_scoped_notes'}
+            tracked={'fields','observations','tasks','task_actions','followups','field_inspections','crop_seasons','observation_season_history','resource_entries','nexus_scoped_notes','nexus_livestock_animals','nexus_livestock_groups','nexus_livestock_care','nexus_livestock_receipts'}
             count=sum(db.execute('SELECT count(*) FROM '+name).fetchone()[0] for name in tracked&names)
         if count>=120:raise DemoLimit('This demo reached its record limit. Start a fresh demo.')
 
@@ -151,3 +159,4 @@ class DemoManager:
         with self.lock:
             if any(i.active for i in self.instances.values()):raise RuntimeError('Cannot close active demo sessions')
             self.instances.clear();shutil.rmtree(self.root,ignore_errors=True)
+
