@@ -58,3 +58,8 @@ Render deploy `dep-dcqm1fqvcj2c73a2tfig` reached live. External HTTPS checks the
 ## Livestock foundation — 1 January 2027
 
 Livestock foundation release: 14 new targeted tests passed; final full suite 564 passed locally and in hosted CI. All nine jobs in workflow 53148424262 completed successfully, including Windows/Linux Python 3.13/3.14 and browser regression checks. Live browser verified seeded livestock records and persisted care record #2. Detailed scope, limitations and release identifiers: [LIVESTOCK.md](LIVESTOCK.md).
+
+
+## Livestock history phase
+
+Final local suite: 573 passed in 113.314 seconds. Hosted isolated-public-demo suite: 573 passed in 86.189 seconds, followed by successful expanded Chromium regression checks. Live breed correction and group unassignment were manually saved and retrieved at revisions 1 and 2. Windows portability and the separate simulation workflow remained running at release verification. See [LIVESTOCK-HISTORY.md](LIVESTOCK-HISTORY.md) for exact source, deployment, limitations and rollback.

@@ -47,3 +47,8 @@ Executed verification:
 - Manual live browser: dedicated entry reached `/livestock`; owner farm selection loaded the fictional goat herd, identified animal and care history. A new fictional care observation saved as record #2 and appeared in retrieved history with stored totals increasing to two. Render first showed its normal free-service wake-up screen, then loaded successfully.
 
 The registry now has 261 capabilities and Help has 94 guides. Registration correction UI, structured veterinary/production workflows, durable supervised pilot accounts and offline synchronisation remain future work. Physical Android, screen-reader testing, professional veterinary review and a full WCAG audit remain outstanding. No legal or production-security certification is implied.
+
+
+## Livestock history phase
+
+The following additive phase provides bounded animal corrections and same-farm group reassignment. Original registrations remain unchanged. See [LIVESTOCK-HISTORY.md](LIVESTOCK-HISTORY.md) for the current API, scope, verification and rollback semantics. Earlier release evidence above remains a historical snapshot.

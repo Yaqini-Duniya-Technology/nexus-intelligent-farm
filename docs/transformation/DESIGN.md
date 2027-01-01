@@ -196,3 +196,8 @@ Live unauthenticated HTTP verification confirmed all three pages and all 14 imag
 ## Livestock foundation — 1 January 2027
 
 The shared navigation now opens working Livestock records. Three responsive forms cover group registration, animal identity and care observations, followed by stored records and honest pilot limitations. Existing distinct homepage/feature/roadmap artwork is preserved. Hosted browser checks cover populated forms at 360/390/768/1440 pixels. See [LIVESTOCK.md](LIVESTOCK.md).
+
+
+## Livestock history phase
+
+Livestock records now includes correction and group reassignment forms, current animal revisions and before/after history cards. Changes require a reason; unsupported identity edits and transfers are explained beside the controls. Existing distinct agricultural artwork is retained. See [LIVESTOCK-HISTORY.md](LIVESTOCK-HISTORY.md).

@@ -119,3 +119,8 @@ Rollback functional source: `5ca23c55e48ae1b9283511b89cba96df2eaee977`. No migra
 ## Livestock foundation — 1 January 2027
 
 Basic livestock records are now deployed at https://nexus-ydtech-live-demo.onrender.com/demo?workspace=livestock . Each visitor receives a fictional goat herd, identified goat and care note in a temporary isolated database. Farmer writes and reviewer read-only restrictions retain existing quotas and actual/test separation. Live care-note persistence was manually verified. Full release evidence and rollback: [LIVESTOCK.md](LIVESTOCK.md).
+
+
+## Livestock history phase
+
+The livestock history phase adds reasoned corrections and same-farm group assignment history to the existing isolated demo. Temporary-session limits, reviewer restrictions and actual/test separation remain in place. No genuine pilot database is exposed. See [LIVESTOCK-HISTORY.md](LIVESTOCK-HISTORY.md).
