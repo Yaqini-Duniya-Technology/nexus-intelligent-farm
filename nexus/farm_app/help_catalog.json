@@ -5682,7 +5682,9 @@
       "forms": [
         "form[data-kind=group]",
         "form[data-kind=animal]",
-        "form[data-kind=care]"
+        "form[data-kind=care]",
+        "form[data-kind=correction]",
+        "form[data-kind=movement]"
       ],
       "purpose": "Keep basic animal/group identity and dated reported care notes in your assigned farm.",
       "steps": [
@@ -5690,10 +5692,13 @@
         "Optionally create a herd, poultry flock or fish batch. A group record is not its headcount.",
         "Enter a unique animal identification and species. Name, breed, birth date and group are optional; unknown sex is allowed.",
         "For a care note, select an animal or group on the current page. Describe facts you observed and choose a category. Blank observation time uses submission time.",
-        "Save once and retrieve the stored record. Use page controls for older records. If a response is uncertain, inspect saved records before a manual retry."
+        "Save once and retrieve the stored record. Use page controls for older records. If a response is uncertain, inspect saved records before a manual retry.",
+        "To correct an animal, select it, choose name, breed, sex or birth date, enter the corrected value and a reason. Empty name/breed/birth date clears that field. Sex must be female, male or unknown; dates use YYYY-MM-DD.",
+        "For a same-farm reassignment, select the animal and a compatible destination group, or No group assigned. Enter a reason. The record uses submission time; no physical move is performed.",
+        "Review Corrections and group history for before/after values. A stale revision is rejected: refresh, review the current record and re-enter the intended change."
       ],
-      "save_effect": "Creates an immutable group, animal or care observation with the authenticated reporter and farm scope. No diagnosis, prescription, payment, external message or animal action runs.",
-      "after_save": "Inspect saved records and care history. Registration edits and deletion are not enabled. Clearly label later care clarifications and ask the operator about incorrect registration. Unsaved entries stay in the tab only; there is no offline storage.",
+      "save_effect": "Creates an immutable group, animal or care observation with the authenticated reporter and farm scope. No diagnosis, prescription, payment, external message or animal action runs. Corrections and reassignments append history entries and derive the current animal view without updating its original row.",
+      "after_save": "Retrieve the current animal and reasoned before/after history. Original registrations remain unchanged. Identifier, species and group identity edits are not enabled. Care notes remain immutable; add a later clarification if needed. No offline saving or automatic retry.",
       "fields": [
         {
           "selector": "input[name=identifier]",

@@ -23,13 +23,26 @@ class LivestockDemoTests(unittest.TestCase):
         self.assertEqual(response.json['next'],'/livestock');csrf=response.json['csrf']
         self.assertIn(b'livestock-workspace',self.get('/livestock').data)
         state=self.get('/api/livestock?farm_id=1').json
-        self.assertEqual(state['totals'],dict(groups=1,animals=1,care=1));self.assertTrue(state['can_write'])
+        self.assertEqual(state['totals'],dict(groups=1,animals=1,care=1,history=0));self.assertTrue(state['can_write'])
         data=self.payload();saved=self.post('/api/livestock',data,csrf);self.assertEqual(saved.status_code,200)
         self.assertTrue(self.post('/api/livestock',data,csrf).json['reused'])
         other=self.app.test_client();self.start(client=other)
         self.assertNotIn('DEMO only visitor A herd',str(self.get('/api/livestock?farm_id=1',other).json))
         self.assertEqual(self.get('/api/livestock?farm_id=2').status_code,403)
         self.assertEqual(self.post('/api/livestock',self.payload(farm_id=2),csrf).status_code,403)
+
+    def test_history_http_is_scoped_and_reviewer_cannot_correct(self):
+        csrf=self.start('owner')
+        data=self.payload(kind='correction',values=dict(animal_id=1,expected_revision=0,changes={'breed':'DEMO corrected breed'},reason='DEMO verified transcription'))
+        saved=self.post('/api/livestock',data,csrf);self.assertEqual(saved.status_code,200)
+        self.assertTrue(self.post('/api/livestock',data,csrf).json['reused'])
+        state=self.get('/api/livestock?farm_id=1').json
+        self.assertEqual(state['animals'][0]['breed'],'DEMO corrected breed')
+        self.assertEqual(state['history'][0]['previous'],{'breed':'Not verified'})
+        self.assertEqual(self.post('/api/livestock',data|{'request_id':str(uuid.uuid4())},csrf).status_code,409)
+        other=self.app.test_client();viewer_csrf=self.start('viewer',client=other)
+        self.assertEqual(self.get('/api/livestock?farm_id=1',other).json['history'],[])
+        self.assertEqual(self.post('/api/livestock',data,viewer_csrf,client=other).status_code,403)
 
     def test_viewer_csrf_and_source_and_query_guards(self):
         csrf=self.start('viewer');state=self.get('/api/livestock?farm_id=1').json

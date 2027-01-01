@@ -25,7 +25,7 @@ class LivestockTests(unittest.TestCase):
     def test_group_animal_and_care_history_are_real_and_append_only(self):
         group=self.save();animal=self.save(data=self.payload('animal',values=self.payload('animal')['values']|{'group_id':group['id']}))
         self.save('editor',self.payload('care',values=self.payload('care')['values']|{'target_id':animal['id'],'note':'<b>literal report</b>'}))
-        state=self.state('viewer');self.assertEqual(state['totals'],dict(groups=1,animals=1,care=1));self.assertFalse(state['can_write']);self.assertEqual(state['care'][0]['note'],'<b>literal report</b>')
+        state=self.state('viewer');self.assertEqual(state['totals'],dict(groups=1,animals=1,care=1,history=0));self.assertFalse(state['can_write']);self.assertEqual(state['care'][0]['note'],'<b>literal report</b>')
         self.assertNotIn('actor_id',state['care'][0])
         with self.store.connect() as db:
             for table in ('groups','animals','care','receipts'):

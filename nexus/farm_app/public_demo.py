@@ -22,7 +22,7 @@ from nexus.farm_app.field_inspections import InspectionConflict
 from nexus.farm_app.product_registry import registry
 from nexus.farm_app.public_demo_store import DemoManager,DemoLimit
 
-RELEASE='nexus-public-demo-livestock-v1'
+RELEASE='nexus-public-demo-livestock-history-v1'
 COOKIE='__Host-nexus_demo'
 ROOT=Path(__file__).parent
 PRIVATE_PAGES={'/workspace':'authenticated_workspace.html','/field-inspections':'authenticated_inspections.html','/protected-seasons':'authenticated_seasons.html'}

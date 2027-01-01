@@ -151,7 +151,7 @@ class DemoManager:
         if instance.database.stat().st_size>=4*1024*1024:raise DemoLimit('This demo reached its storage limit. Start a fresh demo.')
         with closing(sqlite3.connect(instance.database.resolve().as_uri()+'?mode=ro',uri=True)) as db:
             names={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            tracked={'fields','observations','tasks','task_actions','followups','field_inspections','crop_seasons','observation_season_history','resource_entries','nexus_scoped_notes','nexus_livestock_animals','nexus_livestock_groups','nexus_livestock_care','nexus_livestock_receipts'}
+            tracked={'fields','observations','tasks','task_actions','followups','field_inspections','crop_seasons','observation_season_history','resource_entries','nexus_scoped_notes','nexus_livestock_animals','nexus_livestock_groups','nexus_livestock_care','nexus_livestock_receipts','nexus_livestock_history'}
             count=sum(db.execute('SELECT count(*) FROM '+name).fetchone()[0] for name in tracked&names)
         if count>=120:raise DemoLimit('This demo reached its record limit. Start a fresh demo.')
 

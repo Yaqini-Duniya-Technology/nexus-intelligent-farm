@@ -16,19 +16,22 @@
   const species=state.species.map(s=>[s,s]);root.querySelectorAll('select[name=species]').forEach(s=>fill(s,species));
   fill($('animal-group'),state.groups.map(g=>[g.id,`${g.name} · ${g.species} · group #${g.id}`]));
   fill($('care-target'),[...state.animals.map(a=>['animal:'+a.id,`${a.identifier} · animal #${a.id}`]),...state.groups.map(g=>['group:'+g.id,`${g.name} · group #${g.id}`])]);
+  for(const id of ['correction-animal','movement-animal'])fill($(id),state.animals.map(a=>[a.id,`${a.identifier} · revision ${a.revision||0}`]));
+  fill($('movement-group'),[['unassigned','No group assigned'],...state.groups.map(g=>[g.id,`${g.name} · ${g.species} · group #${g.id}`])]);
+  list('livestock-history',state.history||[],h=>[`${h.kind==='movement'?'Group reassignment':'Correction'} · animal #${h.animal_id} · revision ${h.revision}`,[new Date(h.created_at).toLocaleString(),...Object.entries(h.changes).map(([key,value])=>`${({name:'Animal name',breed:'Breed',sex:'Recorded sex',born_on:'Birth date',group_id:'Group assignment'})[key]||key}: ${h.previous[key]===null?'not recorded':String(h.previous[key])||'not recorded'} → ${value===null?'not recorded':String(value)||'not recorded'}`),`Reason: ${h.reason}`,`History record #${h.id} · Original registration preserved`]]);
   list('livestock-groups',state.groups,g=>[g.name,[`${g.group_type} · ${g.species} · group #${g.id}`,`Registered ${new Date(g.created_at).toLocaleString()}`]]);
-  list('livestock-animals',state.animals,a=>[a.identifier+(a.name?' · '+a.name:''),[`${a.species} · Breed: ${a.breed||'not recorded'} · Sex: ${a.sex}`,`Animal #${a.id} · ${a.group_id?'Group #'+a.group_id:'No group assigned'} · Birth date: ${a.born_on||'unknown'}`,`Registered ${new Date(a.created_at).toLocaleString()}`]]);
+  list('livestock-animals',state.animals,a=>[a.identifier+(a.name?' · '+a.name:''),[`${a.species} · Breed: ${a.breed||'not recorded'} · Sex: ${a.sex}`,`Animal #${a.id} · ${a.group_id?'Group #'+a.group_id:'No group assigned'} · Birth date: ${a.born_on||'unknown'}`,`Registered ${new Date(a.created_at).toLocaleString()} · Current revision ${a.revision||0}`]]);
   list('livestock-care',state.care,c=>[`${c.category} observation · ${c.target_kind} #${c.target_id}`,[new Date(c.observed_at).toLocaleString(),c.note,`Care record #${c.id} · Reported observation, not a diagnosis`]]);
-  const totals=state.totals;$('livestock-page').textContent=state.farm_id?`Page ${offset/100+1}. Saved totals: ${totals.groups||0} groups, ${totals.animals||0} animals, ${totals.care||0} care observations. Up to 100 of each per page.`:'';
+  const totals=state.totals;$('livestock-page').textContent=state.farm_id?`Page ${offset/100+1}. Saved totals: ${totals.groups||0} groups, ${totals.animals||0} animals, ${totals.care||0} care observations, ${totals.history||0} history entries. Up to 100 of each per page.`:'';
   $('livestock-previous').hidden=offset===0;$('livestock-next').hidden=!state.has_next;
  }
  async function load(){
   lock(true);say('Loading authorised livestock records…');$('livestock-editors').hidden=true;
-  ['livestock-groups','livestock-animals','livestock-care'].forEach(id=>$(id).replaceChildren());
+  ['livestock-groups','livestock-animals','livestock-care','livestock-history'].forEach(id=>$(id).replaceChildren());
   try{const q=new URLSearchParams({source:source.value,offset:String(offset)});if(farm.value)q.set('farm_id',farm.value);
    const response=await fetch('/api/livestock?'+q,{cache:'no-store'});const value=await response.json();if(!response.ok)throw Error(value.error||'Could not load records');state=value;
    const selected=farm.value;fill(farm,state.farms.map(f=>[f.id,f.name+' · '+f.role]));farm.value=selected;
-   render();say('Stored records loaded. Basic registration and care notes only.');
+   render();say('Stored records loaded. Basic registration, care notes and traceable history.');
   }catch(e){state=null;say(e.message+' Use Refresh records to retry.');}finally{lock(false);}
  }
  function discard(){if(!dirty())return true;if(!confirm('Discard unsaved livestock entries? They are not stored offline.'))return false;forms.forEach(f=>{f.reset();f.dataset.dirty='false';});pending.clear();return true;}
@@ -43,6 +46,12 @@
    if(kind==='group')values.group_type=values.species==='poultry'?'flock':values.species==='fish'?'batch':'herd';
    if(kind==='animal'){values.group_id=values.group_id?Number(values.group_id):null;values.born_on=values.born_on||null;}
    if(kind==='care'){const [type,id]=values.target.split(':');delete values.target;values.target_kind=type;values.target_id=Number(id);values.observed_at=values.observed_at?new Date(values.observed_at).toISOString():null;}
+   if(kind==='correction'||kind==='movement'){
+    values.animal_id=Number(values.animal_id);const animal=state.animals.find(a=>a.id===values.animal_id);if(!animal){say('Refresh and choose an accessible animal.');return;}
+    values.expected_revision=animal.revision||0;
+    if(kind==='movement')values.group_id=values.group_id==='unassigned'?null:Number(values.group_id);
+    else{values.changes={[values.field]:values.field==='born_on'?(values.value||null):values.value};delete values.field;delete values.value;}
+   }
    const payload={farm_id:Number(farm.value),source:source.value,kind,values};const key=JSON.stringify(payload);const old=pending.get(form);const request_id=old?.key===key?old.id:crypto.randomUUID();pending.set(form,{key,id:request_id});
    writing=true;lock(true);say('Saving the record…');
    try{const r=await fetch('/api/livestock',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-Nexus-CSRF':state.csrf},body:JSON.stringify({...payload,request_id})});const saved=await r.json();if(!r.ok)throw Error(saved.error||'Save failed');
