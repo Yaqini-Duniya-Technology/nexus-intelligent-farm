@@ -8,6 +8,7 @@ from contextlib import closing
 from datetime import date, datetime, timezone
 from nexus.farm_app import local_accounts, scoped_access as access
 from nexus.farm_app.account_admin import event
+from nexus.farm_app import livestock_intelligence as intelligence
 
 SPECIES=('cattle','goat','sheep','poultry','pig','rabbit','fish')
 CATEGORIES=('general','feeding','water','health','housing','breeding','production')
@@ -34,6 +35,7 @@ def initialize(db):
         for operation in ('UPDATE','DELETE'):
             statements.append(f"CREATE TRIGGER IF NOT EXISTS nexus_livestock_{table}_no_{operation.lower()} BEFORE {operation} ON nexus_livestock_{table} BEGIN SELECT RAISE(ABORT,'Livestock history is append-only'); END")
     for sql in statements:db.execute(sql)
+    intelligence.initialize(db)
 
 def positive(value):
     if type(value) is not int or value<1:raise ValueError('Choose a valid record')
@@ -67,8 +69,12 @@ def birth_date(value,now):
         if date.fromisoformat(value)>now.date():raise ValueError('Birth date cannot be in the future')
     return value
 
-def read(database,token,farm_id=None,*,source='actual',offset=0):
+def read(database,token,farm_id=None,*,source='actual',offset=0,include_intelligence=False,animal_id=None,include_snapshots=False):
     if source not in ('actual','test') or type(offset) is not int or not 0<=offset<=1_000_000:raise ValueError('Invalid livestock filters')
+    if type(include_intelligence) is not bool or type(include_snapshots) is not bool:raise ValueError('Invalid intelligence mode')
+    if animal_id is not None:
+        positive(animal_id)
+        if farm_id is None:raise ValueError('Choose a farm first')
     with closing(local_accounts.connect(database)) as db,db:
         db.execute('BEGIN')
         user=access.identity(db,token)
@@ -90,12 +96,13 @@ def read(database,token,farm_id=None,*,source='actual',offset=0):
                     row['changes']=json.loads(row['changes']);row['previous']=json.loads(row['previous'])
                 row.pop('actor_id',None)
             result[kind]=rows
+        if include_intelligence:result['intelligence']=intelligence.analyse(db,farm_id,source,animal_id,offset=offset,include_snapshots=include_snapshots)
         return result
 
 def save(database,token,csrf,data):
     if not isinstance(data,dict):raise ValueError('Expected a livestock record')
     allowed={'farm_id','source','kind','request_id','values'}
-    if set(data)!=allowed or data.get('kind') not in ('group','animal','care','correction','movement') or data.get('source') not in ('actual','test') or not isinstance(data.get('values'),dict):raise ValueError('Invalid livestock record fields')
+    if set(data)!=allowed or data.get('kind') not in ('group','animal','care','correction','movement')+intelligence.KINDS or data.get('source') not in ('actual','test') or not isinstance(data.get('values'),dict):raise ValueError('Invalid livestock record fields')
     request_id=data['request_id']
     if not isinstance(request_id,str) or not re.fullmatch(r'[a-zA-Z0-9-]{16,64}',request_id):raise ValueError('A stable save identifier is required')
     digest=hashlib.sha256(json.dumps(data,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
@@ -109,13 +116,15 @@ def save(database,token,csrf,data):
             if receipt['digest']!=digest:raise LivestockConflict('This save identifier already belongs to different content. Refresh and review.')
             return dict(id=receipt['record_id'],kind=receipt['kind'],reused=True)
         source=data['source'];kind=data['kind'];v=data['values'];now=datetime.now(timezone.utc);created=now.isoformat()
-        table={'animal':'animals','group':'groups','care':'care','correction':'history','movement':'history'}[kind]
+        table={'animal':'animals','group':'groups','care':'care','correction':'history','movement':'history',**{k:'entries' for k in intelligence.KINDS}}[kind]
         if db.execute('SELECT count(*) FROM nexus_livestock_'+table+' WHERE farm_id=? AND source=?',(farm,source)).fetchone()[0]>=1000:raise ValueError('This pilot supports up to 1,000 records of each type per farm and source')
         row=dict(farm_id=farm,source=source,created_at=created,actor_id=user['account_id'])
         if kind in ('animal','group'):
             if v.get('species') not in SPECIES:raise ValueError('Choose a supported species')
             row['species']=v['species']
-        if kind=='group':
+        if kind in intelligence.KINDS:
+            row.update(intelligence.prepare(db,farm,source,kind,v,now))
+        elif kind=='group':
             if set(v)!={'name','species','group_type'}:raise ValueError('Invalid group fields')
             expected='flock' if v['species']=='poultry' else 'batch' if v['species']=='fish' else 'herd'
             if v['group_type']!=expected:raise ValueError('Use flock for poultry, batch for fish or herd for other species')

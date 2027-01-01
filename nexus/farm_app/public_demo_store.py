@@ -1,4 +1,5 @@
 """Disposable, per-visitor synthetic databases; never opens a genuine farm path."""
+import json
 import secrets
 import shutil
 import sqlite3
@@ -60,6 +61,16 @@ def seed(directory,role):
         group=db.execute('INSERT INTO nexus_livestock_groups(farm_id,source,name,species,group_type,created_at,actor_id) VALUES (?,?,?,?,?,?,?)',(farm,'actual','DEMO goat herd','goat','herd',created,account)).lastrowid
         animal=db.execute('INSERT INTO nexus_livestock_animals(farm_id,source,identifier,name,species,breed,sex,born_on,group_id,created_at,actor_id) VALUES (?,?,?,?,?,?,?,?,?,?,?)',(farm,'actual','DEMO-GOAT-001','DEMO Amina','goat','Not verified','female',None,group,created,account)).lastrowid
         db.execute('INSERT INTO nexus_livestock_care(farm_id,source,target_kind,target_id,category,observed_at,note,created_at,actor_id) VALUES (?,?,?,?,?,?,?,?,?)',(farm,'actual','animal',animal,'general',created,'DEMO: Goat observed eating forage. Fictional report only; no health diagnosis.',created,account))
+        fixture_now=datetime.now(timezone.utc)
+        fixtures=[]
+        for days,kg,method in [(14,28,'scale'),(7,30,'scale'),(2,29,'scale'),(1,31,'estimate')]:
+            at=(fixture_now-timedelta(days=days)).isoformat()
+            fixtures.append(('weight',dict(kg=kg,method=method,observed_at=at,note='DEMO fictional weight; not a real measurement.'),at))
+        fixtures.append(('care_plan',dict(title='DEMO check water container',due_on=(fixture_now-timedelta(days=1)).date().isoformat(),note='Fictional farmer-defined plan, not veterinary advice.'),fixture_now.isoformat()))
+        observed=(fixture_now-timedelta(days=1)).date().isoformat()
+        fixtures.append(('production',dict(product='milk',quantity=2,unit='litres',observed_on=observed,note='DEMO fictional daily milk total; no sale or inventory movement.'),observed+'T00:00:00+00:00'))
+        for kind,values,occurred in fixtures:
+            db.execute('INSERT INTO nexus_livestock_entries(farm_id,source,animal_id,kind,values_json,occurred_at,created_at,actor_id) VALUES (?,?,?,?,?,?,?,?)',(farm,'actual',animal,kind,json.dumps(values),occurred,created,account))
     token,csrf=access.login(path,username,password)
     return path,token,csrf
 
@@ -151,7 +162,7 @@ class DemoManager:
         if instance.database.stat().st_size>=4*1024*1024:raise DemoLimit('This demo reached its storage limit. Start a fresh demo.')
         with closing(sqlite3.connect(instance.database.resolve().as_uri()+'?mode=ro',uri=True)) as db:
             names={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-            tracked={'fields','observations','tasks','task_actions','followups','field_inspections','crop_seasons','observation_season_history','resource_entries','nexus_scoped_notes','nexus_livestock_animals','nexus_livestock_groups','nexus_livestock_care','nexus_livestock_receipts','nexus_livestock_history'}
+            tracked={'fields','observations','tasks','task_actions','followups','field_inspections','crop_seasons','observation_season_history','resource_entries','nexus_scoped_notes','nexus_livestock_animals','nexus_livestock_groups','nexus_livestock_care','nexus_livestock_receipts','nexus_livestock_history','nexus_livestock_entries'}
             count=sum(db.execute('SELECT count(*) FROM '+name).fetchone()[0] for name in tracked&names)
         if count>=120:raise DemoLimit('This demo reached its record limit. Start a fresh demo.')
 

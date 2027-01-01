@@ -10,8 +10,8 @@ from nexus.farm_app import scoped_access as access, workspace_access, protected_
 from nexus.farm_app.product_registry import registry
 
 ASSETS=Path(__file__).with_name('product_assets')
-RELEASE='nexus-livestock-history-v1'
-FILES={'livestock.js':'text/javascript; charset=utf-8','feature-records.webp':'image/webp','feature-resources.webp':'image/webp','feature-animals.webp':'image/webp','feature-market.webp':'image/webp','feature-twin.webp':'image/webp','feature-offline.webp':'image/webp','roadmap-records.webp':'image/webp','roadmap-pilot.webp':'image/webp','roadmap-livestock.webp':'image/webp','roadmap-services.webp':'image/webp','home-mixed.webp':'image/webp','workspace-interface.js':'text/javascript; charset=utf-8','cattle-pasture.webp':'image/webp','poultry-house.webp':'image/webp','fonts/manrope-regular.woff2':'font/woff2','fonts/manrope-bold.woff2':'font/woff2','fonts/OFL-Manrope.txt':'text/plain; charset=utf-8','record-guidance.js':'text/javascript; charset=utf-8','design.css':'text/css; charset=utf-8','product.js':'text/javascript; charset=utf-8','resources.js':'text/javascript; charset=utf-8',
+RELEASE='nexus-livestock-intelligence-v1'
+FILES={'livestock-intelligence.js':'text/javascript; charset=utf-8','livestock.js':'text/javascript; charset=utf-8','feature-records.webp':'image/webp','feature-resources.webp':'image/webp','feature-animals.webp':'image/webp','feature-market.webp':'image/webp','feature-twin.webp':'image/webp','feature-offline.webp':'image/webp','roadmap-records.webp':'image/webp','roadmap-pilot.webp':'image/webp','roadmap-livestock.webp':'image/webp','roadmap-services.webp':'image/webp','home-mixed.webp':'image/webp','workspace-interface.js':'text/javascript; charset=utf-8','cattle-pasture.webp':'image/webp','poultry-house.webp':'image/webp','fonts/manrope-regular.woff2':'font/woff2','fonts/manrope-bold.woff2':'font/woff2','fonts/OFL-Manrope.txt':'text/plain; charset=utf-8','record-guidance.js':'text/javascript; charset=utf-8','design.css':'text/css; charset=utf-8','product.js':'text/javascript; charset=utf-8','resources.js':'text/javascript; charset=utf-8',
        'crop-fields.webp':'image/webp','crop-fields-small.webp':'image/webp','goat-paddock.webp':'image/webp','goat-paddock-small.webp':'image/webp','farm-hero.webp':'image/webp','farm-hero-small.webp':'image/webp','favicon.svg':'image/svg+xml'}
 CSP="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
 
@@ -59,6 +59,18 @@ def make_handler(database):
                 if parsed.path=='/robots.txt':
                     raw=b'User-agent: *\nDisallow: /\n';self.send_response(200);self.send_header('Content-Type','text/plain');self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw);return
                 if parsed.path=='/api/features':return self.respond(200,registry())
+                if parsed.path=='/api/livestock-intelligence':
+                    if set(query)-{'farm_id','source','offset','animal_id','snapshots'}:raise ValueError('Unknown intelligence filter')
+                    if query.get('snapshots','false') not in ('true','false'):raise ValueError('Invalid snapshot mode')
+                    def intel_number(key,default=None):
+                        value=query.get(key)
+                        if value is None:return default
+                        if not value.isascii() or not value.isdigit() or len(value)>9:raise ValueError('Invalid intelligence identifier')
+                        return int(value)
+                    return self.respond(200,livestock.read(database,self.token(),intel_number('farm_id'),source=query.get('source','actual'),offset=intel_number('offset',0),include_intelligence=True,animal_id=intel_number('animal_id'),include_snapshots=query.get('snapshots','false')=='true'))
+                if parsed.path=='/livestock-intelligence':
+                    workspace_access.read(database,self.token())
+                    return self.respond(200,product_pages.livestock_intelligence_workspace())
                 if parsed.path=='/api/livestock':
                     if set(query)-{'farm_id','source','offset'}:raise ValueError('Unknown livestock filter')
                     def livestock_number(key,default=None):
@@ -110,7 +122,7 @@ def make_handler(database):
                 if raw:return self.respond(200,raw)
                 return super().do_GET()
             except access.AccessError as error:
-                if parsed.path in ('/app','/protected-resources','/livestock') and error.status==401:
+                if parsed.path in ('/app','/protected-resources','/livestock','/livestock-intelligence') and error.status==401:
                     self.send_response(303);self.send_header('Location','/signin');self.send_header('Cache-Control','no-store');self.send_header('Content-Length','0');self.end_headers();return
                 return self.respond(error.status,{'error':str(error)})
             except (ValueError,TypeError,OverflowError):return self.respond(400,{'error':'Check the selected filters and try again'})

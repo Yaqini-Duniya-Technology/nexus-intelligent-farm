@@ -5720,6 +5720,82 @@
         }
       ],
       "example_notice": "Fictional format examples only. Do not treat educational notes or recorded symptoms as a veterinary diagnosis."
+    },
+    {
+      "id": "livestock-intelligence",
+      "title": "Use animal evidence and explainable signals",
+      "category": "Livestock farming",
+      "routes": [
+        {
+          "path": "/livestock-intelligence"
+        }
+      ],
+      "forms": [
+        "form[data-intel-kind=weight]",
+        "form[data-intel-kind=care_plan]",
+        "form[data-intel-kind=care_complete]",
+        "form[data-intel-kind=production]",
+        "form[data-intel-kind=intelligence_review]"
+      ],
+      "purpose": "Turn your stored animal records into descriptive weight trends, farmer-defined care plans, unit-specific production records and traceable human reviews.",
+      "steps": [
+        "Select your assigned farm, Actual or Test source and an animal. Use identification/name search to find a registered animal. Public demo records are always fictional.",
+        "For weight, enter positive kilograms, local observation time and Scale or Estimate. Explain instrument and conditions in the optional note. Estimates never enter the measured trend. Do not record a future time.",
+        "Read the endpoint formula: last minus first scale weight, divided by elapsed days. At least two scale readings spanning one day are needed. The chart/table shows the latest twenty scale readings; the formula uses all stored scale readings. No breed/age benchmark or prediction is produced.",
+        "Create an individual-animal care plan with a title and UTC calendar due date. The system stores your plan; it does not prescribe vaccination, treatment or feeding schedules or send notifications.",
+        "Choose an open plan and describe completed care. Completion is a new reported record at submission time, not independent verification. Exact save retries reuse the same receipt; a second new completion is rejected.",
+        "For production, enter one daily total per selected animal and product: milk in litres for cattle/goats/sheep, eggs in whole counts for poultry, or reported liveweight output in kg. These records do not change animal weight, inventory, sales or finance. Units are never summed together.",
+        "Review data gaps and attention rules. Overdue/today plans compare UTC dates. A lower scale reading is an observed difference with an unknown cause, not a disease diagnosis. No triggered rule is not an assurance of health.",
+        "Choose a human review outcome and explain your evidence. The engine version, profile, signals and evidence IDs are saved with the review. If evidence changed, refresh, review again and submit a new snapshot. Disagreement does not remove a signal or retrain a model.",
+        "Use timeline pages for earlier records. Download animal evidence JSON to retrieve all pages for the selected animal and saved reviews. The export is private, not a signed certificate; choose recipients deliberately. No adviser receives it automatically."
+      ],
+      "save_effect": "Appends a typed evidence record, reported plan completion or human review to the selected animal in the authorised farm/source. The original record remains intact. No physical action, prescription, external communication or financial transaction runs.",
+      "after_save": "Retrieve the stored timeline entry and check its values. New evidence records cannot yet be edited or voided, and duplicate daily production/weight instants are rejected: check carefully before saving. Record a clearly labelled care clarification and human disagreement if evidence is wrong; operator-supported correction/voiding is future work. Unsaved drafts stay in this tab only. On uncertain network responses, inspect saved records before manually retrying unchanged entries. A 409 stale review requires refresh and a new review.",
+      "fields": [
+        {
+          "selector": "input[name=kg]",
+          "label": "Kilograms",
+          "meaning": "Required positive numeric weight. Scale readings and estimates are distinct; a pilot input bound is not a species-specific health threshold.",
+          "example": "DEMO: 28.5"
+        },
+        {
+          "selector": "input[name=observed_at]",
+          "label": "Weight observation time",
+          "meaning": "Required local time converted to a timezone-aware timestamp. Duplicate instants for the same animal/source are rejected.",
+          "example": "DEMO: a past measurement time"
+        },
+        {
+          "selector": "input[name=title]",
+          "label": "Care plan title",
+          "meaning": "Required farmer-defined task; not personalised veterinary advice.",
+          "example": "DEMO: inspect the drinking-water container"
+        },
+        {
+          "selector": "input[name=due_on]",
+          "label": "Due date",
+          "meaning": "Required UTC calendar date. Overdue/today rules do not execute work.",
+          "example": "DEMO: 2027-01-08"
+        },
+        {
+          "selector": "select[name=plan_id]",
+          "label": "Open care plan",
+          "meaning": "Required plan for the selected animal; only uncompleted plans from the same farm/source appear.",
+          "example": "DEMO: water container check"
+        },
+        {
+          "selector": "input[name=quantity]",
+          "label": "Daily production total",
+          "meaning": "Required positive quantity. Whole counts for eggs. Exactly one animal/product total per date; enter the full total once.",
+          "example": "DEMO: 2 litres of milk"
+        },
+        {
+          "selector": "textarea[name=note]",
+          "label": "Evidence note",
+          "meaning": "Optional for weights/plans/production; required for completion and review. Avoid credentials, third-party personal data and unsupported diagnoses.",
+          "example": "DEMO: scale checked before weighing; value is a fictional example."
+        }
+      ],
+      "example_notice": "Fictional examples only. Educational notes and transparent rules are not a veterinary diagnosis or validated predictive intelligence. Seek a qualified professional when concerned."
     }
   ],
   "glossary": {
