@@ -101,3 +101,15 @@ Functional source `5ca23c55e48ae1b9283511b89cba96df2eaee977` is live as deploy `
 Hosted release verification passed 550 tests plus public/product/inspection browser gates. Live desktop browser inspection verified fictional farm selection, field summaries, saved record presentation and the livestock gallery. Windows jobs remained pending completion; physical-device and full accessibility audits remain outstanding. DESIGN.md records exact test scope, image provenance and licensing.
 
 Demo: https://nexus-ydtech-live-demo.onrender.com/demo . All records remain fictional, temporary and isolated. Offline saving/autosave/synchronisation are not implemented; livestock workflows remain Upcoming. No paid infrastructure, migrations or real farm records changed. Rollback functional source: `ea95e7a4d3402781e0c391fd00bba0479aa4d4df`. Auto-deploy remains off, so this documentation-only commit does not require runtime redeployment.
+
+
+## Illustrated feature directory and roadmap
+
+Live functional source: `65d8f08e2bf186babb84b1786507a508687769c7`, Render deploy `dep-dcraca8u01pc7389f0m0`. The feature directory has six image-led category cards. The roadmap has four illustrated stages with plain-language benefits, present scope, dependencies and next steps. Existing original project imagery is reused and labelled illustrative.
+
+550 local and 550 hosted tests passed. All nine portability/release jobs succeeded, including Windows/Linux Python 3.13/3.14 and three browser gates. The browser journey now checks all ten images and roadmap layouts at 360/390/768/1440px. Both pages were visually inspected live. No operational livestock, offline saving, real-farm pilot or external commercial services are implied. DESIGN.md records evidence and remaining accessibility limitations.
+
+Features: https://nexus-ydtech-live-demo.onrender.com/features
+Roadmap: https://nexus-ydtech-live-demo.onrender.com/roadmap
+
+Rollback functional source: `5ca23c55e48ae1b9283511b89cba96df2eaee977`. No migrations or paid infrastructure. This documentation-only follow-up does not require another runtime deployment.
