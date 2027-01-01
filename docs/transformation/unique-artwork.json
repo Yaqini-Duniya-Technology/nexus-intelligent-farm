@@ -1,0 +1,106 @@
+{
+  "created": "2027-01-01",
+  "source": "Original image generation",
+  "disclosure": "Illustrative fictional scenes, not customer photographs.",
+  "assets": [
+    {
+      "file": "home-mixed.webp",
+      "source": "exec-69651b20-5978-4ede-962f-0b28e182ba9a.png",
+      "placement": "home-mixed",
+      "dimensions": [
+        720,
+        480
+      ]
+    },
+    {
+      "file": "feature-records.webp",
+      "source": "exec-3efe7dab-d4a2-4d2e-b515-4e8873bdac2d.png",
+      "placement": "feature-records",
+      "dimensions": [
+        720,
+        480
+      ]
+    },
+    {
+      "file": "feature-market.webp",
+      "source": "exec-e72158ba-4184-485b-b676-80fa59a08031.png",
+      "placement": "feature-market",
+      "dimensions": [
+        720,
+        480
+      ]
+    },
+    {
+      "file": "roadmap-records.webp",
+      "source": "exec-c7144076-9d3e-4aac-b8a4-aa1e6ca34f1a.png",
+      "placement": "roadmap-records",
+      "dimensions": [
+        720,
+        480
+      ]
+    },
+    {
+      "file": "feature-twin.webp",
+      "source": "exec-5bb5c91f-44fc-490e-a23d-6ae091c634e5.png",
+      "placement": "feature-twin",
+      "dimensions": [
+        720,
+        480
+      ]
+    },
+    {
+      "file": "feature-resources.webp",
+      "source": "exec-da075948-0a8a-4214-85d7-09ebc3167add.png",
+      "placement": "feature-resources",
+      "dimensions": [
+        720,
+        480
+      ]
+    },
+    {
+      "file": "roadmap-livestock.webp",
+      "source": "exec-eb4d765e-f0dc-4f54-9a7c-ef1632d35082.png",
+      "placement": "roadmap-livestock",
+      "dimensions": [
+        720,
+        480
+      ]
+    },
+    {
+      "file": "roadmap-services.webp",
+      "source": "exec-d4ba84f0-2a7e-4d0e-8b37-556bcc336fa4.png",
+      "placement": "roadmap-services",
+      "dimensions": [
+        720,
+        480
+      ]
+    },
+    {
+      "file": "feature-offline.webp",
+      "source": "exec-c3ca3947-d087-410f-b449-45a95720c2c5.png",
+      "placement": "feature-offline",
+      "dimensions": [
+        720,
+        480
+      ]
+    },
+    {
+      "file": "roadmap-pilot.webp",
+      "source": "exec-12c522f4-8bde-47f0-96ab-e416612e2c8b.png",
+      "placement": "roadmap-pilot",
+      "dimensions": [
+        720,
+        480
+      ]
+    },
+    {
+      "file": "feature-animals.webp",
+      "source": "exec-9b2f9438-1836-4751-bfa1-034380b121fa.png",
+      "placement": "feature-animals",
+      "dimensions": [
+        720,
+        480
+      ]
+    }
+  ]
+}

@@ -11,7 +11,7 @@ from nexus.farm_app.product_registry import registry
 
 ASSETS=Path(__file__).with_name('product_assets')
 RELEASE='nexus-protected-resources-v1'
-FILES={'workspace-interface.js':'text/javascript; charset=utf-8','cattle-pasture.webp':'image/webp','poultry-house.webp':'image/webp','fonts/manrope-regular.woff2':'font/woff2','fonts/manrope-bold.woff2':'font/woff2','fonts/OFL-Manrope.txt':'text/plain; charset=utf-8','record-guidance.js':'text/javascript; charset=utf-8','design.css':'text/css; charset=utf-8','product.js':'text/javascript; charset=utf-8','resources.js':'text/javascript; charset=utf-8',
+FILES={'feature-records.webp':'image/webp','feature-resources.webp':'image/webp','feature-animals.webp':'image/webp','feature-market.webp':'image/webp','feature-twin.webp':'image/webp','feature-offline.webp':'image/webp','roadmap-records.webp':'image/webp','roadmap-pilot.webp':'image/webp','roadmap-livestock.webp':'image/webp','roadmap-services.webp':'image/webp','home-mixed.webp':'image/webp','workspace-interface.js':'text/javascript; charset=utf-8','cattle-pasture.webp':'image/webp','poultry-house.webp':'image/webp','fonts/manrope-regular.woff2':'font/woff2','fonts/manrope-bold.woff2':'font/woff2','fonts/OFL-Manrope.txt':'text/plain; charset=utf-8','record-guidance.js':'text/javascript; charset=utf-8','design.css':'text/css; charset=utf-8','product.js':'text/javascript; charset=utf-8','resources.js':'text/javascript; charset=utf-8',
        'crop-fields.webp':'image/webp','crop-fields-small.webp':'image/webp','goat-paddock.webp':'image/webp','goat-paddock-small.webp':'image/webp','farm-hero.webp':'image/webp','farm-hero-small.webp':'image/webp','favicon.svg':'image/svg+xml'}
 CSP="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
 
@@ -144,3 +144,4 @@ def main():
     finally:server.server_close()
 
 if __name__=='__main__':main()
+
