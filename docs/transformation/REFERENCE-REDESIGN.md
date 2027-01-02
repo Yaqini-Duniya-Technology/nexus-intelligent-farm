@@ -6,7 +6,7 @@ This additive presentation update preserves the authenticated APIs, forms, datab
 
 The recovered authoritative deployment source was `8de52761d5d7dfd0dde06b4d380765ae77038b9b` on `deploy/isolated-public-demo-2026-12-30`. Development is isolated on `feature/reference-redesign`.
 
-## Delivered locally
+## Delivered
 
 - One reusable network/leaf/field-line symbol, transparent/white/dark horizontal and stacked lockups, symbol and app icons; SVG paths do not require a font download.
 - Forest `#143B32`, sage `#97C7A3`, ivory `#F7F6F0`, gold `#D6A35A`, dark readable interface text; local Montserrat and Inter font assets.
@@ -22,7 +22,7 @@ A field schematic is not a geographic map. No sensor readings, health scores, di
 
 Existing Help includes module instructions and ten detailed livestock-intelligence worked examples. Broader contextual Help coverage and guided mobile capture remain subsequent work. The official YD Tech company logo was not supplied; company attribution remains the registered company name and official website link.
 
-This is a locally tested redesign candidate. It has not yet been published or deployed. Browser automation is not a WCAG certification; keyboard/screen-reader review and constrained-network performance measurement remain required.
+This release is deployed to the isolated public demonstration at https://nexus-ydtech-live-demo.onrender.com. Render deployment `dep-dcsdg4lckfvc73fec5cg` is live at source commit `bd3ae78ce137b96b3f874db8d44112e503a0b7d9`. The public website, demo entry, stored-data overview and animal registry were verified in a fresh unauthenticated browser session and its subsequently created fictional visitor session. Browser automation is not a WCAG certification; keyboard/screen-reader review and constrained-network performance measurement remain required.
 
 ## Asset provenance and rebuild
 
@@ -36,8 +36,36 @@ Rollback: revert the redesign commit as a unit. There are no schema migrations o
 
 ### Executed results
 
-- Full regression: `python -m unittest discover -s nexus/farm_app -t .` — **594 passed**, 158.008 seconds.
+- Full regression: `python -m unittest discover -s nexus/farm_app -t .` — **595 passed**, 117.848 seconds.
 - Public demo Playwright suite — passed all seven viewport widths and working owner/viewer journeys, including the new animal registry search/species filters. No uncaught page errors were reported.
 - Python compilation, JavaScript syntax checks and `git diff --check` — passed.
 - Desktop homepage/dashboard and mobile homepage/dashboard screenshots reviewed. Fixed image sizing inherited from HTML attributes, footer/sign-in contrast, hero overlay stacking and field tile text contrast.
-- No deployment performed and no cloud resources created or charged.
+- Existing free Render demo updated successfully. No new cloud resources or paid plans were created. Existing account quotas and hosting terms continue to apply.
+
+## Verified cloud release
+
+- All nine application release jobs passed: four Windows/Linux Python 3.13/3.14 combinations, protected core, product foundation, product browser, public-demo isolation browser and inspection browser.
+- Broader Python CI passed: **919 tests and 133 subtests**, 113.52 seconds. This includes the farm tests; these counts must not be added together. One existing collection warning concerns the `TestStore` helper class in `test_advisers.py`, which has a constructor.
+- Actual HTTPS verification passed: current homepage and assets, health, unauthenticated API denial, independent owner/viewer sessions, a persisted fictional field observation, a persisted fictional livestock care observation, viewer write denial, cross-farm denial, admin denial and logout revocation.
+- No application error logs were returned for the post-release query window. This is a bounded observation, not an uptime guarantee.
+- Initial access encountered the free-host startup period. The service subsequently woke and returned HTTP 200; free-service idle/wake delay remains a limitation.
+
+During cloud validation, a broad historic `.txt` ignore rule omitted local font licences from clean checkouts. The rule now explicitly retains redistributed font licences. All 64 gateway assets were checked as tracked files. Missing packaged gateway assets now return a generic 404; a regression test verifies this without revealing filesystem paths.
+
+The pre-redesign source is preserved at `rollback/pre-reference-redesign-2027-01-02` (`8de52761d5d7dfd0dde06b4d380765ae77038b9b`). The preceding live deployment was `dep-dcs9c7cs728c73evj92g`. No database schema or genuine records changed.
+
+Cloud evidence:
+- https://github.com/Yaqini-Duniya-Technology/nexus-intelligent-farm/actions/runs/53286710023
+- https://github.com/Yaqini-Duniya-Technology/nexus-intelligent-farm/actions/runs/53286709922
+
+Public entry points:
+- Website: https://nexus-ydtech-live-demo.onrender.com/
+- Demo: https://nexus-ydtech-live-demo.onrender.com/demo
+- Livestock entry: https://nexus-ydtech-live-demo.onrender.com/demo?workspace=livestock
+- Features: https://nexus-ydtech-live-demo.onrender.com/features
+- Roadmap: https://nexus-ydtech-live-demo.onrender.com/roadmap
+- Worked livestock examples: https://nexus-ydtech-live-demo.onrender.com/help?topic=livestock-intelligence
+
+## Next implementation boundaries
+
+Priorities remain a verified offline observation workflow with duplicate prevention and permission revalidation, clearer task-board and livestock form interactions, and progressive geographic field mapping based on actual authorised boundaries. Full offline sync, production farmer self-registration, supervised pilot applications, live commercial transactions, validated predictive intelligence and unsupervised agricultural actions are not delivered by this design release.
