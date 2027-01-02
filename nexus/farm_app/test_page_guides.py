@@ -14,6 +14,29 @@ class GuideTests(unittest.TestCase):
             self.assertTrue(topic['steps']);self.assertTrue(topic['save_effect']);self.assertIn('fictional',topic['example_notice'].lower())
             for route in topic['routes']:self.assertIn(topic,help.context(route['path'],route.get('view','')))
             self.assertTrue(help.standalone(topic['id']).startswith(b'<!doctype'))
+    def test_livestock_worked_examples_cover_all_ten_tools(self):
+        topic=help.topic_by_id('livestock-intelligence');examples=topic['worked_examples']
+        self.assertEqual(len(examples),10)
+        html=help.topic_html(topic)
+        self.assertEqual(html.count('class="nxh-worked-example"'),10)
+        for index,example in enumerate(examples,1):
+            self.assertTrue(example['title'].startswith(str(index)+'.'))
+            self.assertIn('FICTIONAL EXAMPLE',example['scenario'])
+            self.assertGreaterEqual(len(example['steps']),4)
+            self.assertIn('id="worked-example-'+str(index)+'"',html)
+            for key in ['required','optional','expected','common_mistake','troubleshooting','faq','privacy']:self.assertTrue(example[key].strip())
+        self.assertIn('0.2 kg/day',examples[2]['expected'])
+        self.assertIn('3.5',examples[5]['expected'])
+
+    def test_worked_examples_escape_html(self):
+        import copy
+        topic=copy.deepcopy(help.topic_by_id('livestock-intelligence'))
+        for key in ['title','scenario','required','optional','expected','common_mistake','troubleshooting','faq','privacy']:topic['worked_examples'][0][key]='<script>fixture</script>'
+        topic['worked_examples'][0]['steps']=['<img src=x onerror=fixture>']
+        html=help.topic_html(topic)
+        self.assertNotIn('<script>',html);self.assertNotIn('<img src=x',html)
+        self.assertIn('&lt;script&gt;fixture&lt;/script&gt;',html)
+
     def test_context_defaults_and_isolation(self):
         self.assertEqual(help.context('/evidence-studio')[0]['id'],'measurements')
         self.assertEqual(help.context('/evidence-studio','imports')[0]['id'],'csv-import')

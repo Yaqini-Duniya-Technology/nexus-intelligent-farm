@@ -5795,7 +5795,179 @@
           "example": "DEMO: scale checked before weighing; value is a fictional example."
         }
       ],
-      "example_notice": "Fictional examples only. Educational notes and transparent rules are not a veterinary diagnosis or validated predictive intelligence. Seek a qualified professional when concerned."
+      "example_notice": "Fictional examples only. Educational notes and transparent rules are not a veterinary diagnosis or validated predictive intelligence. Seek a qualified professional when concerned.",
+      "worked_examples": [
+        {
+          "title": "1. Find an animal and read its timeline",
+          "scenario": "FICTIONAL EXAMPLE: You want the history of goat DEMO-GOAT-001, named DEMO Amina, without mixing it with another animal.",
+          "required": "An active session, assigned farm, chosen Actual/Test source and an existing animal registration. Reading does not require owner/editor write permission.",
+          "optional": "A search term: identification, name or part of either.",
+          "steps": [
+            "Open Livestock intelligence. Choose your assigned farm and the source containing the record. In the public demo, both sources remain fictional.",
+            "Enter GOAT-001 in Search animal identification or name. Select DEMO-GOAT-001 in Animal profile.",
+            "Read the current name, species, group and revision. Scroll through Evidence timeline; use Next evidence for earlier pages.",
+            "Use Animal registrations and corrections to change supported identity fields. Return and refresh the evidence profile afterwards."
+          ],
+          "expected": "The selected animal profile and its own registration, animal care, corrections and evidence appear. Read-only reviewers can inspect them. A group care note is not automatically attributed to every member animal.",
+          "common_mistake": "Treating an empty view as proof the animal does not exist, or creating a duplicate before checking the source and search filter.",
+          "troubleshooting": "Clear the search, confirm the farm/source and refresh. If the animal still does not appear, ask your farm operator to check registration and membership. Do not try identifiers from another farm.",
+          "faq": "Why is an older name different in history? Corrections preserve the original registration while the current profile shows the latest supported correction.",
+          "privacy": "Use animal identifiers rather than personal identifiers. A shared screenshot or export can reveal private farm history."
+        },
+        {
+          "title": "2. Record a weight and its measurement method",
+          "scenario": "FICTIONAL EXAMPLE: DEMO-GOAT-001 weighed 28 kg on a checked scale on 1 December 2026 at 08:00 local time.",
+          "required": "Selected registered animal, owner/editor permission, positive kilograms, Scale reading or Estimate, and a past local observation time.",
+          "optional": "A conditions note, such as DEMO: scale checked; animal weighed before morning feeding.",
+          "steps": [
+            "Expand Record a weight. Enter 28 in Weight in kilograms.",
+            "Choose Scale reading. Enter 2026-12-01 08:00 as the illustrative local observation time; use the real past time for an actual record.",
+            "Add the optional conditions note. Check the selected animal/source and the decimal point before saving.",
+            "Select Save weight once. Retrieve the Weight entry in the timeline and check kg, method, time and note."
+          ],
+          "expected": "A dated 28 kg scale record is stored. If you choose Estimate instead, the record is retained but excluded from the measured growth calculation.",
+          "common_mistake": "Entering grams as kilograms, choosing Scale when the value was guessed, entering a future time, or saving the same animal/time twice.",
+          "troubleshooting": "Check units, time and source. A duplicate instant is rejected even with a new save request. After an uncertain response, inspect the timeline before retrying unchanged content. A saved weight cannot yet be edited or voided; document a care clarification and human disagreement if it is wrong.",
+          "faq": "Can I save an estimate? Yes. Choose Estimate explicitly. The engine does not silently convert it into a measured value.",
+          "privacy": "Do not put account credentials or unnecessary personal details in measurement notes."
+        },
+        {
+          "title": "3. Understand the measured weight trend",
+          "scenario": "FICTIONAL EXAMPLE: Scale readings are 28 kg on 1 December and 30 kg on 11 December, at the same local time. A later 35 kg estimate also exists.",
+          "required": "At least two scale readings for this animal/source spanning at least one elapsed day. No new save is needed to view the calculation.",
+          "optional": "The latest scale chart and its table can be expanded for inspection.",
+          "steps": [
+            "Select the animal and refresh after recording the readings.",
+            "Calculate the endpoint difference: 30 − 28 = 2 kg. Calculate elapsed time: 10 days.",
+            "Divide 2 by 10: the descriptive endpoint average is 0.2 kg/day. The 35 kg estimate does not enter this calculation.",
+            "Read sample count, excluded-estimate count, formula and limitations. Open View latest scale readings as a table to inspect exact values."
+          ],
+          "expected": "With only those two scale readings, the displayed average is 0.2 kg/day across 10 days, with one estimate excluded. If other scale readings exist, the earliest and latest stored scale readings determine the endpoint average.",
+          "common_mistake": "Calling this a predicted future weight, healthy growth rate or disease assessment. It is a descriptive difference; intermediate changes can be hidden by an endpoint average.",
+          "troubleshooting": "Insufficient evidence means fewer than two scale readings spanning a day. Check method, timestamps, source and animal. The chart shows the latest twenty scale readings; endpoints can come from older stored evidence.",
+          "faq": "Why does the chart dip while the endpoint average is positive? The animal can have a positive first-to-last difference even if its latest reading is below the preceding one.",
+          "privacy": "A chart shared outside your organisation may reveal production or management information; share deliberately."
+        },
+        {
+          "title": "4. Create a farmer-defined care plan",
+          "scenario": "FICTIONAL EXAMPLE: You want to check DEMO Amina’s drinking-water container on 6 January 2027.",
+          "required": "Selected animal, owner/editor permission, a clear care title and a UTC calendar due date.",
+          "optional": "A note explaining the intended check and who will review it, without unnecessary personal details.",
+          "steps": [
+            "Expand Create a care plan. Enter DEMO: check drinking-water container.",
+            "Choose 2027-01-06 as the example due date. For actual work, use your intended UTC calendar date.",
+            "Add DEMO: inspect cleanliness and water availability; record what is actually found.",
+            "Save once and verify that the plan appears in the selected animal timeline and open-plan list."
+          ],
+          "expected": "An open plan is saved for that individual animal. Its date can trigger a due-today or past-due rule when applicable. Nothing is physically checked and no external message is sent by saving.",
+          "common_mistake": "Treating a saved plan as completed work, applying it automatically to an entire herd, or treating a generic plan as a prescribed vaccination or treatment schedule.",
+          "troubleshooting": "Confirm animal/source and required fields. This phase supports individual-animal plans only. Incorrect plans cannot yet be edited/voided; ask the operator and document a clear clarification rather than claiming work happened.",
+          "faq": "Will NEXUS send an SMS or WhatsApp reminder? No. These are in-app date comparisons; external notifications are not enabled.",
+          "privacy": "Keep notes relevant to animal care. Avoid third-party contact details unless genuinely necessary and authorised."
+        },
+        {
+          "title": "5. Report completed care without losing the plan",
+          "scenario": "FICTIONAL EXAMPLE: The water-container check has been performed, and you want to record that report against its saved plan.",
+          "required": "Selected animal, an open plan for that animal/farm/source, owner/editor permission and a completion explanation.",
+          "optional": "Include observed facts and uncertainty within the explanation; avoid unsupported conclusions.",
+          "steps": [
+            "Expand Report completed care and select the water-container plan from Open care plan.",
+            "Enter DEMO: container inspected and cleaned; water present at this check. This describes the fictional example only.",
+            "Save care completion once. Inspect the new completion entry and the original plan in the timeline.",
+            "Confirm that the plan leaves the open-plan selector and that its overdue reminder clears, if it was overdue."
+          ],
+          "expected": "A reported completion is appended at submission time. The original plan remains. A second new completion for the same plan is rejected; an exact retry can confirm the earlier save.",
+          "common_mistake": "Completing a plan merely because its due date passed, completing a different animal’s plan, or assuming the report is independently verified.",
+          "troubleshooting": "If no open plan appears, verify animal/source and whether it is already completed. After an uncertain save response, inspect the timeline. Do not register a duplicate plan just to bypass the completion guard.",
+          "faq": "Can I backdate completion? Not in this release. You can describe when work reportedly happened in the note, but the completion itself is timestamped at submission.",
+          "privacy": "A completion is an attributable farm record. Record facts you are authorised to report and avoid exposing staff personal information."
+        },
+        {
+          "title": "6. Record daily production with the right units",
+          "scenario": "FICTIONAL EXAMPLE: A goat produced 2 litres of milk in the morning and 1.5 litres later on the same date.",
+          "required": "Selected compatible animal, owner/editor permission, product, positive daily total and a date that is not in the future. Product determines the unit.",
+          "optional": "A note describing the measurement and whether the daily total is complete.",
+          "steps": [
+            "Add the amounts first: 2 + 1.5 = 3.5 litres. Open Record daily production for the correct goat.",
+            "Choose Milk — litres, enter 3.5 and choose the production date. Add DEMO: full-day measured total.",
+            "Save the complete daily total once. The module allows one animal/product total per date; it does not add morning and evening updates to an existing daily record.",
+            "For poultry eggs, choose Eggs — count and enter a whole number such as 12. For reported liveweight output, choose kg; do not confuse output with the animal’s weight-reading form."
+          ],
+          "expected": "A 3.5-litre daily milk record appears in the timeline and contributes only to milk-litre totals. Egg counts and output kilograms remain separate.",
+          "common_mistake": "Submitting the morning amount then trying to submit the evening amount as another daily total; entering 12.5 eggs; recording milk against a poultry identity; or assuming the entry changes sales/inventory.",
+          "troubleshooting": "Review product, species, date and unit. Duplicate daily totals and incompatible units/species are rejected. Existing production evidence cannot yet be edited/voided, so verify the full total before saving.",
+          "faq": "Does milk recording require a sale? No. Production is separate from sales, stock dispatch and revenue; those actions are not executed.",
+          "privacy": "Production totals can be commercially sensitive. Share screenshots and exports only with intended recipients."
+        },
+        {
+          "title": "7. Read herd, flock and farm evidence summaries",
+          "scenario": "FICTIONAL EXAMPLE: Two goat identities are registered, one is assigned to DEMO goat herd, and saved milk records total 3.5 litres.",
+          "required": "An authorised farm and selected source. No new record is needed to read the overview.",
+          "optional": "Select an animal afterwards to inspect the records behind a particular history.",
+          "steps": [
+            "Choose the farm/source and read Stored identities. In this example, two goat registrations should be counted.",
+            "Read the group line: one stored member assignment means one registered animal currently points to that group.",
+            "Read Your care plans and the UTC evaluation date. Open/overdue numbers concern saved individual-animal plans.",
+            "Read All saved production totals. In this example milk totals 3.5 litres across the relevant saved daily records; eggs and kg are separate lines."
+          ],
+          "expected": "The overview reflects stored registrations, current assignments and all saved production dates in the selected source. Moving a registered animal between groups changes its current assignment count without deleting its history.",
+          "common_mistake": "Treating two registered animals as a verified physical headcount, assuming a flock record contains a number of birds, or combining milk litres and egg counts into one number.",
+          "troubleshooting": "If totals look wrong, check source, missing registrations and saved production dates. Refresh after writes. No date-range filter or population-normalised productivity rate is available in this overview.",
+          "faq": "Does a zero production total mean no production occurred? No. With no saved records, NEXUS has no evidence of an amount; it must not infer real output.",
+          "privacy": "Farm-level summaries should remain within the scope of your assigned access and intended business sharing."
+        },
+        {
+          "title": "8. Use data-quality checks without guessing missing values",
+          "scenario": "FICTIONAL EXAMPLE: A goat has no recorded birth date, recorded sex is Unknown and only one scale weight exists.",
+          "required": "Selected registered animal and authorised read access. Checks use stored fields and evidence.",
+          "optional": "Verified information can later be supplied through supported registration corrections; never invent optional details.",
+          "steps": [
+            "Read Data quality and uncertainty. The example should explain unknown birth date/sex and insufficient scale evidence.",
+            "Treat the messages as limitations of the data, not as judgements about the animal’s condition.",
+            "If an actual birth date or sex becomes known, use Animal registrations and corrections, explain the correction and refresh.",
+            "If a recorded weight predates the recorded birth date, check both records. A wrong weight cannot yet be removed from the calculation; document the issue and human review."
+          ],
+          "expected": "The engine identifies missing context and a supported chronological contradiction. It does not fill values automatically or produce an accuracy/health score.",
+          "common_mistake": "Guessing a birthday to remove a warning, treating a nonempty breed field as verified breed evidence, or assuming no warnings proves every record is correct.",
+          "troubleshooting": "If a gap remains after a supported correction, verify the selected farm/source/animal and refresh. Ask the operator about unsupported evidence corrections rather than creating a second animal.",
+          "faq": "Is breed required? No. It is optional context, and a written breed value is not independently verified by the engine.",
+          "privacy": "Do not use personal identity documents to resolve an animal-data gap; collect only relevant animal/farm information."
+        },
+        {
+          "title": "9. Interpret explainable attention signals",
+          "scenario": "FICTIONAL EXAMPLE: On a UTC evaluation date of 2 January 2027, an uncompleted care plan was due 1 January. The latest scale readings are 30 kg and then 29 kg.",
+          "required": "Selected animal and relevant saved evidence. The engine version and evaluation date identify the rule context.",
+          "optional": "Use the referenced record IDs to inspect the supporting timeline entries before deciding what to do.",
+          "steps": [
+            "Read the care-overdue-v1 explanation and its Care plan reference. The rule compares the saved due date with the current UTC calendar date and checks reported completion.",
+            "Inspect the plan. If the work actually happened, record a truthful reported completion; if not, the rule does not perform it for you.",
+            "Read recorded-weight-decrease-v1 and inspect the two Weight references. Here the difference is −1 kg between the last two scale readings.",
+            "Check identification, scale, timing and recording conditions. The cause is unknown. Seek qualified assessment when concerned; do not treat the rule as a diagnosis or treatment recommendation."
+          ],
+          "expected": "The overdue signal clears after a valid reported completion. A weight-decrease signal is separate and is not removed merely because someone acknowledged it. A due-today rule uses the UTC date; no external message is sent.",
+          "common_mistake": "Interpreting a lower reading as a named disease, assuming all possible problems are checked, or treating no triggered rule as proof of health or safety.",
+          "troubleshooting": "If an overdue rule seems wrong, check UTC date and completion history. For a weight rule, check that both referenced records are scale readings for the selected animal/source. Read newer evidence before acting.",
+          "faq": "Why can the overall trend be positive while a decrease is flagged? The trend compares first and last scale values; this rule compares the latest two. They answer different descriptive questions.",
+          "privacy": "Signals and their supporting evidence may reveal farm conditions. Share only the context needed by an authorised recipient."
+        },
+        {
+          "title": "10. Save a human review and download an evidence pack",
+          "scenario": "FICTIONAL EXAMPLE: After checking the two scale readings, a farmer wants a follow-up review and a private evidence file for a trusted professional.",
+          "required": "Selected current profile; owner/editor permission, outcome and explanation to save a review. A permitted read-only reviewer can inspect/export authorised records but cannot create the farm review.",
+          "optional": "Download JSON when you intentionally need a private copy. Sharing with a professional is a separate decision; NEXUS sends nothing automatically.",
+          "steps": [
+            "Open Review this evidence snapshot. Choose Follow-up needed and enter DEMO: confirm scale conditions before interpreting the recorded decrease.",
+            "Save evidence review. Retrieve its timeline entry, review outcome and snapshot identifier. The server saves the current profile, engine version, evaluation date and evidence references.",
+            "If evidence changes while you draft the review, the save is rejected as stale. Refresh, deliberately discard/re-enter the draft when prompted, inspect the new profile and submit a fresh review.",
+            "Select Download animal evidence JSON. The export retrieves all timeline/entry pages for this animal and includes saved review snapshots. Keep the file private and choose a trusted recipient yourself."
+          ],
+          "expected": "A versioned human review is preserved without deleting earlier evidence or clearing rules. The downloaded JSON contains the selected animal’s authorised records and snapshots, not session/CSRF credentials or unrelated animals. If data changes during export, an inconsistent pack is not downloaded.",
+          "common_mistake": "Calling the digest a digital signature, treating the pack as a veterinary certificate, expecting Disagreed to remove a weight, or assuming the file was sent to an adviser.",
+          "troubleshooting": "For a stale review, refresh and review the changed evidence. For a failed export, confirm connectivity/session, refresh and retry. Do not assume a partial or failed download is complete. New evidence correction/voiding is still pending.",
+          "faq": "Does my review train an AI model? No. It is stored human feedback with evidence provenance; no model training or automatic farm action runs.",
+          "privacy": "The JSON contains private farm notes and history. Do not upload it publicly. Public-demo exports are fictional; genuine local exports require deliberate, authorised sharing."
+        }
+      ]
     }
   ],
   "glossary": {

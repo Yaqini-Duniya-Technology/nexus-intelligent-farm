@@ -87,3 +87,8 @@ Manual live browser verification launched a fictional farmer session through the
 The separate NEXUS Python workflow 53183273640 also completed successfully. All nine portability/release jobs passed; there are no pending Windows checks in this recorded release evidence. The existing free service, one-worker architecture, temporary-session boundaries and resource limits were retained. No paid infrastructure or genuine farmer database was introduced or modified.
 
 Unauthenticated HTTPS `/healthz` returned HTTP 200 with release `nexus-public-demo-livestock-intelligence-v1`. A bounded Render application-error query from deployment through live verification returned no error entries; this is not a security certification.
+
+
+## Detailed Help examples
+
+The shared livestock intelligence guide now contains ten separate expandable worked examples, one per upgrade. Each includes a fictional scenario, required/optional information, practical steps, expected result, common mistake, troubleshooting, FAQ and privacy notes. Examples include the 28-to-30 kg over ten days calculation (0.2 kg/day, estimates excluded), a combined 3.5-litre daily milk total, care completion, UTC date rules, missing-data interpretation and versioned review/export. Help remains read-only and does not prefill forms. New rendering escapes example content.

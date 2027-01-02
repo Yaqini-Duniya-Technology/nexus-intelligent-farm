@@ -16,6 +16,11 @@ def catalog():
     if len(set(ids))!=len(ids):raise ValueError('Duplicate help topic')
     for topic in data['topics']:
         if not all(topic.get(k) for k in ('id','title','category','routes','purpose','steps','save_effect','after_save')):raise ValueError('Incomplete help topic')
+        examples=topic.get('worked_examples',[])
+        if not isinstance(examples,list):raise ValueError('Invalid worked examples')
+        for example in examples:
+            if not all(isinstance(example.get(k),str) and example[k].strip() for k in ('title','scenario','required','optional','expected','common_mistake','troubleshooting','faq','privacy')):raise ValueError('Incomplete worked example')
+            if not isinstance(example.get('steps'),list) or not example['steps'] or not all(isinstance(step,str) and step.strip() for step in example['steps']):raise ValueError('Incomplete example steps')
         for field in topic['fields']:
             if not all(isinstance(field.get(k),str) and field[k].strip() for k in ('selector','label','meaning','example')):raise ValueError('Incomplete field help')
     return data
@@ -52,6 +57,15 @@ def topic_html(topic):
     content+='<p class="nxh-example-notice">'+t(topic['example_notice'])+'</p>'
     for field in topic['fields']:
         content+='<section class="nxh-field-guide"><h4>'+t(field['label'])+'</h4><p>'+t(field['meaning'])+'</p><details><summary>Show a fictional example</summary><p class="nxh-example">'+t(field['example'])+'</p></details></section>'
+    examples=topic.get('worked_examples',[])
+    if examples:
+        content+='<h3>Worked examples for each tool</h3><p>These fictional examples explain the workflow. They are never inserted into forms or saved as farm data.</p>'
+        for index,example in enumerate(examples,1):
+            content+='<details class="nxh-worked-example" id="worked-example-'+str(index)+'"><summary>'+t(example['title'])+'</summary><p>'+t(example['scenario'])+'</p>'
+            for label,key in [('Required information and access','required'),('Optional information','optional')]:content+='<h4>'+label+'</h4><p>'+t(example[key])+'</p>'
+            content+='<h4>Try the steps</h4><ol>'+''.join('<li>'+t(step)+'</li>' for step in example['steps'])+'</ol>'
+            for label,key in [('Expected result','expected'),('Common mistake','common_mistake'),('Troubleshooting','troubleshooting'),('Frequently asked question','faq'),('Privacy and sharing','privacy')]:content+='<h4>'+label+'</h4><p>'+t(example[key])+'</p>'
+            content+='</details>'
     return content+'<h3>After using this page</h3><p>'+t(topic['after_save'])+'</p></article>'
 
 
@@ -102,3 +116,4 @@ def inject(raw,request_path):
     injection=assets+fallback
     html=html[:pos]+injection+html[pos:] if pos>=0 else html+injection
     return html.encode('utf-8')
+
