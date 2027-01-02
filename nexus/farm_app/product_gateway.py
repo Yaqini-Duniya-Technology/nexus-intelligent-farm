@@ -89,7 +89,9 @@ def make_handler(database):
                 if parsed.path.startswith('/product-assets/'):
                     name=parsed.path.removeprefix('/product-assets/')
                     if name not in FILES:return self.respond(404,{'error':'Asset unavailable'})
-                    raw=(ASSETS/name).read_bytes();self.send_response(200)
+                    try:raw=(ASSETS/name).read_bytes()
+                    except FileNotFoundError:return self.respond(404,{'error':'Asset unavailable'})
+                    self.send_response(200)
                     self.send_header('Content-Type',FILES[name]);self.send_header('Content-Length',str(len(raw)))
                     self.send_header('Cache-Control','public, max-age=300');self.send_header('X-Content-Type-Options','nosniff')
                     self.send_header('Content-Security-Policy',CSP);self.end_headers();self.wfile.write(raw);return

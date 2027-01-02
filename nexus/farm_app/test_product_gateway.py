@@ -2,6 +2,9 @@
 import json
 import threading
 import unittest
+from unittest.mock import patch
+from tempfile import TemporaryDirectory
+from pathlib import Path
 from http.server import ThreadingHTTPServer
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError
@@ -60,6 +63,13 @@ class ProductGatewayTests(unittest.TestCase):
         for path in ['/product-assets/../local_accounts.py','/product-assets/feature_registry.json','/api/state','/api/studio/state','/api/market/state','/workbench','/resources','/market']:
             with call(path,'owner') as response:self.assertEqual(response.status,404,path)
         with call('/account','owner') as response:self.assertIn('reset-token',response.read().decode())
+
+    def test_missing_packaged_asset_returns_safe_not_found(self):
+        call=self.start()
+        with TemporaryDirectory() as directory, patch.object(product_gateway,'ASSETS',Path(directory)):
+            with call('/product-assets/reference.css') as response:
+                self.assertEqual(response.status,404)
+                self.assertEqual(json.load(response),{'error':'Asset unavailable'})
 
     def test_protected_core_still_enforces_tenant_role_csrf_and_session(self):
         call=self.start()
