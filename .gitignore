@@ -41,3 +41,6 @@ backup-*-code-*/
 *.m4a
 *.safetensors
 
+
+# Preserve licenses for redistributed interface fonts
+!nexus/farm_app/product_assets/fonts/OFL-*.txt
