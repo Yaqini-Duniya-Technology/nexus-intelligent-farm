@@ -1,0 +1,92 @@
+[
+  {
+    "asset": "reference-hero.webp",
+    "origin": "Original AI-generated illustrative image, 2 January 2027; not a customer photograph",
+    "source_filename": "exec-6e5d0ef4-937a-4728-a200-f088b340e18b.png",
+    "licensing": "Generated for this NEXUS project; no third-party stock licence",
+    "width": 1200,
+    "height": 800,
+    "bytes": 122604,
+    "sha256": "3251702c0c6cd045be165602141c40c1cdb5c18cd0db2ccd43578f5700363a3f"
+  },
+  {
+    "asset": "home-crops.webp",
+    "origin": "Original AI-generated illustrative image, 2 January 2027; not a customer photograph",
+    "source_filename": "exec-d17f3577-bafe-4a4e-ab7d-81bb8659e123.png",
+    "licensing": "Generated for this NEXUS project; no third-party stock licence",
+    "width": 720,
+    "height": 480,
+    "bytes": 83788,
+    "sha256": "49a33d362fe32df98cae338b678f297d9e87c5433bdfbab006d1eaf3894f1c9c"
+  },
+  {
+    "asset": "home-livestock.webp",
+    "origin": "Original AI-generated illustrative image, 2 January 2027; not a customer photograph",
+    "source_filename": "exec-f5b7c500-eae4-4f8e-a5a6-2ed2f4e391b4.png",
+    "licensing": "Generated for this NEXUS project; no third-party stock licence",
+    "width": 720,
+    "height": 480,
+    "bytes": 64816,
+    "sha256": "dca01b9448f4c46544767027c4d8e6b6e23969cc7c3e4ae32cec110797faf610"
+  },
+  {
+    "asset": "home-intelligence.webp",
+    "origin": "Original AI-generated illustrative image, 2 January 2027; not a customer photograph",
+    "source_filename": "exec-22525a15-9570-42d2-be9a-ffbf882367f4.png",
+    "licensing": "Generated for this NEXUS project; no third-party stock licence",
+    "width": 720,
+    "height": 480,
+    "bytes": 124440,
+    "sha256": "dcbda7940ac0823a8d687996a3810e4495083a46f1cd8000265206f2b41ea24f"
+  },
+  {
+    "asset": "home-operations.webp",
+    "origin": "Original AI-generated illustrative image, 2 January 2027; not a customer photograph",
+    "source_filename": "exec-7fc32549-3232-47da-8112-7d125a0ab16b.png",
+    "licensing": "Generated for this NEXUS project; no third-party stock licence",
+    "width": 720,
+    "height": 480,
+    "bytes": 92266,
+    "sha256": "0876f951962b9053633dc46141bca0cd085e1e9d8447b2509692ae1af464b9fa"
+  },
+  {
+    "asset": "home-resources.webp",
+    "origin": "Original AI-generated illustrative image, 2 January 2027; not a customer photograph",
+    "source_filename": "exec-29a7d243-6940-4ec1-9312-20373ce2fd68.png",
+    "licensing": "Generated for this NEXUS project; no third-party stock licence",
+    "width": 720,
+    "height": 480,
+    "bytes": 81548,
+    "sha256": "9121aa7b9711da8bbede2a4ae248d3315cbfe725bd3ed09bf3e76b37040f2046"
+  },
+  {
+    "asset": "home-market.webp",
+    "origin": "Original AI-generated illustrative image, 2 January 2027; not a customer photograph",
+    "source_filename": "exec-3457c62d-b979-400d-8589-f32822c64f51.png",
+    "licensing": "Generated for this NEXUS project; no third-party stock licence",
+    "width": 720,
+    "height": 480,
+    "bytes": 91766,
+    "sha256": "8d4c468e793ff2891895f74f5be33188bcd5d280fac5a836e3253b6b11396488"
+  },
+  {
+    "asset": "home-evidence.webp",
+    "origin": "Original AI-generated illustrative image, 2 January 2027; not a customer photograph",
+    "source_filename": "exec-41624933-48ea-47ee-a6fa-23d0032cd990.png",
+    "licensing": "Generated for this NEXUS project; no third-party stock licence",
+    "width": 720,
+    "height": 480,
+    "bytes": 99912,
+    "sha256": "8018fac9907c59931eb2bc8ded9bf6d27c522a623f6a838771199685c6756507"
+  },
+  {
+    "asset": "home-offline.webp",
+    "origin": "Original AI-generated illustrative image, 2 January 2027; not a customer photograph",
+    "source_filename": "exec-f0be0c62-3efa-4add-aff7-3f0dcba3766f.png",
+    "licensing": "Generated for this NEXUS project; no third-party stock licence",
+    "width": 720,
+    "height": 480,
+    "bytes": 82330,
+    "sha256": "009f43b7766dd478357b25a4b6752f6b04b7e761c92f56509bbb37367932773a"
+  }
+]

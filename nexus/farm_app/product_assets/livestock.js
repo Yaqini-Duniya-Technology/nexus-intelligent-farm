@@ -10,9 +10,22 @@
  function option(select,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o);}
  function fill(select,values){const previous=select.value;select.replaceChildren();option(select,'','Choose…');for(const [id,label] of values)option(select,String(id),label);if(values.some(([id])=>String(id)===previous))select.value=previous;}
  function list(id,rows,render){const box=$(id);box.replaceChildren();if(!rows.length){const p=document.createElement('p');p.className='empty';p.textContent='No records on this page. Create a record if you have permission, or check another page/source.';box.append(p);return;}for(const row of rows){const article=document.createElement('article');article.className='record-card';const [title,details]=render(row);const h=document.createElement('h3');h.textContent=title;article.append(h);for(const line of details){const p=document.createElement('p');p.textContent=line;article.append(p);}box.append(article);}}
+ function renderAnimals(){
+  const box=$('livestock-animals');box.replaceChildren();if(!state)return;
+  const q=$('livestock-search').value.trim().toLowerCase(),species=$('livestock-filter').value;
+  const animals=state.animals.filter(a=>(!species||a.species===species)&&(!q||[a.identifier,a.name,a.breed].some(v=>String(v||'').toLowerCase().includes(q))));
+  $('livestock-filter-count').textContent=`${animals.length} of ${state.animals.length} animals on this page. Filters do not change saved records.`;
+  if(!animals.length){const p=document.createElement('p');p.className='empty';p.textContent='No matching animals on this page. Clear the filters or check another page/source.';box.append(p);return;}
+  const table=document.createElement('table');table.className='animal-registry';const caption=document.createElement('caption');caption.textContent='Registered animals · current saved identity';table.append(caption);
+  const head=document.createElement('thead'),tr=document.createElement('tr');for(const title of ['Identification','Species','Breed','Sex','Birth date','Group','History']){const th=document.createElement('th');th.scope='col';th.textContent=title;tr.append(th);}head.append(tr);table.append(head);const body=document.createElement('tbody');
+  for(const a of animals){const row=document.createElement('tr');const group=state.groups.find(g=>g.id===a.group_id);for(const text of [a.identifier+(a.name?' · '+a.name:''),a.species,a.breed||'Not recorded',a.sex,a.born_on||'Not recorded',a.group_id?(group?.name||'Group #'+a.group_id):'Unassigned',`Animal #${a.id} · revision ${a.revision||0}`]){const cell=document.createElement('td');cell.textContent=text;row.append(cell);}body.append(row);}table.append(body);box.append(table);
+ }
+ $('livestock-search').addEventListener('input',renderAnimals);
+ $('livestock-filter').addEventListener('change',renderAnimals);
  function render(){
   $('livestock-editors').hidden=!state.can_write;
   $('livestock-scope').textContent=state.farm_id?`${source.value==='test'?'Test':'Actual'} record view · ${state.can_write?'Owner/editor: you can add records.':'Viewer: read only.'} Record counts describe saved entries, not a physical headcount.`:'Choose an assigned farm. No farm activity is assumed.';
+  const selectedSpecies=$('livestock-filter').value;const filter=$('livestock-filter');filter.replaceChildren();option(filter,'','All species');state.species.forEach(s=>option(filter,s,s));filter.value=selectedSpecies;
   const species=state.species.map(s=>[s,s]);root.querySelectorAll('select[name=species]').forEach(s=>fill(s,species));
   fill($('animal-group'),state.groups.map(g=>[g.id,`${g.name} · ${g.species} · group #${g.id}`]));
   fill($('care-target'),[...state.animals.map(a=>['animal:'+a.id,`${a.identifier} · animal #${a.id}`]),...state.groups.map(g=>['group:'+g.id,`${g.name} · group #${g.id}`])]);
@@ -20,7 +33,7 @@
   fill($('movement-group'),[['unassigned','No group assigned'],...state.groups.map(g=>[g.id,`${g.name} · ${g.species} · group #${g.id}`])]);
   list('livestock-history',state.history||[],h=>[`${h.kind==='movement'?'Group reassignment':'Correction'} · animal #${h.animal_id} · revision ${h.revision}`,[new Date(h.created_at).toLocaleString(),...Object.entries(h.changes).map(([key,value])=>`${({name:'Animal name',breed:'Breed',sex:'Recorded sex',born_on:'Birth date',group_id:'Group assignment'})[key]||key}: ${h.previous[key]===null?'not recorded':String(h.previous[key])||'not recorded'} → ${value===null?'not recorded':String(value)||'not recorded'}`),`Reason: ${h.reason}`,`History record #${h.id} · Original registration preserved`]]);
   list('livestock-groups',state.groups,g=>[g.name,[`${g.group_type} · ${g.species} · group #${g.id}`,`Registered ${new Date(g.created_at).toLocaleString()}`]]);
-  list('livestock-animals',state.animals,a=>[a.identifier+(a.name?' · '+a.name:''),[`${a.species} · Breed: ${a.breed||'not recorded'} · Sex: ${a.sex}`,`Animal #${a.id} · ${a.group_id?'Group #'+a.group_id:'No group assigned'} · Birth date: ${a.born_on||'unknown'}`,`Registered ${new Date(a.created_at).toLocaleString()} · Current revision ${a.revision||0}`]]);
+  renderAnimals();
   list('livestock-care',state.care,c=>[`${c.category} observation · ${c.target_kind} #${c.target_id}`,[new Date(c.observed_at).toLocaleString(),c.note,`Care record #${c.id} · Reported observation, not a diagnosis`]]);
   const totals=state.totals;$('livestock-page').textContent=state.farm_id?`Page ${offset/100+1}. Saved totals: ${totals.groups||0} groups, ${totals.animals||0} animals, ${totals.care||0} care observations, ${totals.history||0} history entries. Up to 100 of each per page.`:'';
   $('livestock-previous').hidden=offset===0;$('livestock-next').hidden=!state.has_next;
