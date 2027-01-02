@@ -52,3 +52,8 @@ The registry now has 261 capabilities and Help has 94 guides. Registration corre
 ## Livestock history phase
 
 The following additive phase provides bounded animal corrections and same-farm group reassignment. Original registrations remain unchanged. See [LIVESTOCK-HISTORY.md](LIVESTOCK-HISTORY.md) for the current API, scope, verification and rollback semantics. Earlier release evidence above remains a historical snapshot.
+
+
+## Livestock evidence engine — ten upgrades
+
+The shared workbench now connects animal profiles, weights, descriptive trends, farmer-defined plans, reported completion, daily unit-specific production, summaries, quality checks, explainable signals and human evidence review/export. See [LIVESTOCK-INTELLIGENCE.md](LIVESTOCK-INTELLIGENCE.md) for exact scope, API, executed tests, deployment evidence, limitations and rollback. No trained predictive-model, diagnosis, offline-capture or genuine-pilot claim is introduced.

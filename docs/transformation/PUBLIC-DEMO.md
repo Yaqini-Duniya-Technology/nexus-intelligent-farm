@@ -124,3 +124,8 @@ Basic livestock records are now deployed at https://nexus-ydtech-live-demo.onren
 ## Livestock history phase
 
 The livestock history phase adds reasoned corrections and same-farm group assignment history to the existing isolated demo. Temporary-session limits, reviewer restrictions and actual/test separation remain in place. No genuine pilot database is exposed. See [LIVESTOCK-HISTORY.md](LIVESTOCK-HISTORY.md).
+
+
+## Livestock evidence engine — ten upgrades
+
+The shared workbench now connects animal profiles, weights, descriptive trends, farmer-defined plans, reported completion, daily unit-specific production, summaries, quality checks, explainable signals and human evidence review/export. See [LIVESTOCK-INTELLIGENCE.md](LIVESTOCK-INTELLIGENCE.md) for exact scope, API, executed tests, deployment evidence, limitations and rollback. No trained predictive-model, diagnosis, offline-capture or genuine-pilot claim is introduced.

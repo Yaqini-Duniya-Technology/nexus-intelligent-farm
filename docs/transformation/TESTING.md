@@ -63,3 +63,8 @@ Livestock foundation release: 14 new targeted tests passed; final full suite 564
 ## Livestock history phase
 
 Final local suite: 573 passed in 113.314 seconds. Hosted isolated-public-demo suite: 573 passed in 86.189 seconds, followed by successful expanded Chromium regression checks. Live breed correction and group unassignment were manually saved and retrieved at revisions 1 and 2. Windows portability and the separate simulation workflow remained running at release verification. See [LIVESTOCK-HISTORY.md](LIVESTOCK-HISTORY.md) for exact source, deployment, limitations and rollback.
+
+
+## Livestock evidence engine — ten upgrades
+
+The shared workbench now connects animal profiles, weights, descriptive trends, farmer-defined plans, reported completion, daily unit-specific production, summaries, quality checks, explainable signals and human evidence review/export. See [LIVESTOCK-INTELLIGENCE.md](LIVESTOCK-INTELLIGENCE.md) for exact scope, API, executed tests, deployment evidence, limitations and rollback. No trained predictive-model, diagnosis, offline-capture or genuine-pilot claim is introduced.

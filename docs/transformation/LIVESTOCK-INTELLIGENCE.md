@@ -64,3 +64,26 @@ Pre-phase source: `01e62e5374b54742e77480a69a5ba9811aa1a488`; associated documen
 Baseline before implementation: 573 tests passed. Final release results and identifiers are recorded after execution below. The expanded browser journey saves weights/plans/completion/production/review, checks calculations/literal text/viewer isolation/mobile layouts and reads a downloaded evidence pack. Service tests cover formulas, uncertainty, concurrency, retry, source/farm/animal boundaries, malformed values/dates/units, immutable history, stale snapshots, backup and audit rollback; adapter tests cover local and public request boundaries and quota tracking.
 
 New evidence cannot yet be edited/voided. Enter full daily totals carefully; report an incorrect record through a clearly labelled care clarification and human disagreement, but note that it remains in the descriptive calculation. Reviewed evidence correction/voiding is a priority before broader pilot use. Group plans, population-level production rates, disease inference, model training, sensor feeds, financial workflows, durable self-service accounts and offline capture are outside this scope. Future predictive claims require representative consented data, held-out evaluation, calibration/uncertainty testing, professional review and monitoring. Existing simulation/research modules remain separate from real-farm inference.
+
+
+## Executed release evidence
+
+- Baseline: 573 tests passed before implementation.
+- New targeted service/HTTP checks: 19 passed in 28.344 seconds. Existing livestock regression subset: 23 passed. Help suite: 12 passed.
+- Local complete suite: 592 passed in 148.301 seconds. Python compilation, Node syntax and whitespace checks passed.
+- Final candidate `85998b1e4ae32e521e1f25b04835e90f0185a87b`: all nine jobs in [Farm workspace portability run 53183273571](https://github.com/Yaqini-Duniya-Technology/nexus-intelligent-farm/actions/runs/53183273571) completed successfully, including Linux/Windows Python 3.13/3.14, product and inspection browser jobs, account release and isolated public demo.
+- Hosted public-demo full suite: 592 passed in 117.398 seconds, followed by the expanded Chromium journey. It saved weights, a care plan, reported completion, daily production and a human review; verified a 2 kg/day descriptive calculation, literal text, viewer/visitor isolation and 360/390/768/1440 pixel layouts; downloaded and parsed a selected-animal evidence pack without session/CSRF/actor IDs.
+- Local browser download was unavailable; browser acceptance above comes from executed hosted Chromium tests, not a local browser claim.
+
+The registry contains 270 capabilities with individual readiness labels, and Help contains 95 guides. This does not mean every registered capability is operational.
+
+
+## Public release — 2 January 2027
+
+Render deploy `dep-dcs8rpivcj2c739boa3g` reached `live` at 06:41:26 Africa/Lagos, running verified source `85998b1e4ae32e521e1f25b04835e90f0185a87b`. Dedicated entry: https://nexus-ydtech-live-demo.onrender.com/demo?workspace=intelligence . Protected workspace: `/livestock-intelligence`; contextual guide: `/help?topic=livestock-intelligence`.
+
+Manual live browser verification launched a fictional farmer session through the dedicated entry, selected the assigned farm and goat, and retrieved its three scale readings, excluded estimate, endpoint trend, data-quality gap and evidence-linked attention signals. A reported completion saved as entry #7; the open/overdue counts fell from one to zero and the overdue signal cleared while the original plan remained in history. A follow-up review then saved as entry #8 with its snapshot identifier and appeared in the retrieved timeline. These records are fictional and temporary.
+
+The separate NEXUS Python workflow 53183273640 also completed successfully. All nine portability/release jobs passed; there are no pending Windows checks in this recorded release evidence. The existing free service, one-worker architecture, temporary-session boundaries and resource limits were retained. No paid infrastructure or genuine farmer database was introduced or modified.
+
+Unauthenticated HTTPS `/healthz` returned HTTP 200 with release `nexus-public-demo-livestock-intelligence-v1`. A bounded Render application-error query from deployment through live verification returned no error entries; this is not a security certification.
